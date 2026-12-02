@@ -1,15 +1,17 @@
 """Tests for the issue #47 direct change measurements (numpy only; no simulation needed)."""
 
 import csv
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from scripts.measure_behavior_change import (analyze_batch, churn_metrics, exact_sign_flip_p, paired_comparison,
-                                             read_cell_events, snapshot_metrics)
+                                             main, read_cell_events, snapshot_metrics)
 
 HEADER = ["completed_update", "occupied_before", "occupied_after", "net_gains", "net_losses", "colonization_gains",
           "colonization_losses", "colonization_replacements", "cull_replacements"]
@@ -96,19 +98,28 @@ class BatchTests(unittest.TestCase):
     def build(self, root, faster_extra=0, snapshots=False):
         root.mkdir(parents=True, exist_ok=True)
         planned = []
+        configs = {c: {"steps": 20, "shape": 6, "seed": 1, "env": "trail", "backend": "cpu", "device": "cpu",
+                       "env_options": {"shift_interval": 0 if c == "fixed" else 5, "shift_cells": 2},
+                       "screenshot_interval": 5, "save_frame_states": True, "frame_state_format": "npz"}
+                   for c in ("fixed", "faster")}
         for condition in ("fixed", "faster"):
             for seed in (1, 2, 3, 4, 5):
                 planned.append({"run_id": f"{condition}/seed_{seed}", "condition": condition, "seed": seed})
                 churn = 4 + seed % 2 + (faster_extra if condition == "faster" else 0)
                 run = root / "runs" / condition / f"seed_{seed}" / "run"
                 write_events(run / "cell_events.csv", [churn] * 20, [churn] * 20)
+                config = dict(configs[condition], seed=seed)
+                (run / "config.json").write_text(json.dumps(config))
+                (run / "meta.json").write_text(json.dumps({"completed_steps": 20, "start_step": 0,
+                    "seed": seed, "shape": [6, 6], "resumed_from": None, "effective_config": config}))
                 if snapshots:
                     (run / "frame_states").mkdir(parents=True)
-                    for update in range(0, 200, 50):
+                    for update in range(0, 21, 5):
                         state = np.full((1, 14, 6, 6), -1.0)
-                        state[0, 13, 0, (update // 50) % 6] = 3.0     # one occupied cell that moves each snapshot
+                        state[0, 13, 0, (update // 5) % 6] = 3.0     # one occupied cell that moves each snapshot
                         np.savez(run / "frame_states" / f"update_{update:07d}.npz", state=state, completed_update=update)
-        (root / "batch_manifest.json").write_text(json.dumps({"planned_runs": planned}))
+        (root / "batch_manifest.json").write_text(json.dumps({"planned_runs": planned,
+            "condition_configs": configs, "resolved_parameters": {"steps": 20, "shape": 6, "capture_interval": 5}}))
 
     def test_a_real_difference_is_found_and_matches_the_hand_computation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -142,9 +153,130 @@ class BatchTests(unittest.TestCase):
             self.build(Path(tmp), snapshots=True)
             metrics = snapshot_metrics(Path(tmp) / "runs" / "fixed" / "seed_1" / "run")
             result, _ = analyze_batch(tmp, include_snapshots=True)
-        self.assertEqual(metrics["snapshots"], 4)
+        self.assertEqual(metrics["snapshots"], 5)
         self.assertAlmostEqual(metrics["snapshot_late_change"], 2 / 36)         # one cell vacated, one occupied, per step
         self.assertTrue(all("snapshot_late_change" in row for row in result["per_run"]))
+
+    def test_uniformly_truncated_event_files_are_rejected_against_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root)
+            for path in root.rglob("cell_events.csv"):
+                path.write_text("\n".join(path.read_text().splitlines()[:5]) + "\n")
+            with self.assertRaisesRegex(ValueError, "expected 20"):
+                analyze_batch(root, include_snapshots=False)
+
+    def test_metadata_and_both_configurations_must_match_the_planned_run(self):
+        cases = [
+            ("meta.json", "completed_steps", 19),
+            ("meta.json", "start_step", 1),
+            ("meta.json", "seed", 99),
+            ("meta.json", "shape", [7, 7]),
+            ("meta.json", "resumed_from", "old-checkpoint"),
+            ("meta.json", "effective_config", {}),
+            ("config.json", "seed", 99),
+            ("config.json", "env_options", {"shift_interval": 99}),
+        ]
+        for name, key, value in cases:
+            with self.subTest(file=name, key=key), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.build(root)
+                path = root / "runs/fixed/seed_1/run" / name
+                data = json.loads(path.read_text())
+                data[key] = value
+                path.write_text(json.dumps(data))
+                with self.assertRaisesRegex(ValueError, "Invalid run records"):
+                    analyze_batch(root, include_snapshots=False)
+
+    def test_missing_identity_files_and_duplicate_manifest_entries_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root)
+            (root / "runs/fixed/seed_1/run/meta.json").unlink()
+            with self.assertRaisesRegex(ValueError, "Invalid run records"):
+                analyze_batch(root, include_snapshots=False)
+            self.build(root)
+            path = root / "batch_manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["planned_runs"].append(manifest["planned_runs"][0])
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                analyze_batch(root, include_snapshots=False)
+
+    def test_resolved_capture_schedule_must_match_condition_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root)
+            path = root / "batch_manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["resolved_parameters"]["capture_interval"] = 4
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "recording schedule"):
+                analyze_batch(root, include_snapshots=False)
+
+    def test_missing_initial_final_or_interior_snapshots_are_rejected(self):
+        for update in (0, 10, 20):
+            with self.subTest(update=update), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.build(root, snapshots=True)
+                (root / "runs/fixed/seed_1/run/frame_states" / f"update_{update:07d}.npz").unlink()
+                with self.assertRaisesRegex(ValueError, "capture schedule"):
+                    analyze_batch(root)
+
+    def test_snapshot_timestamp_shape_and_values_are_checked(self):
+        for problem in ("timestamp", "missing_timestamp", "shape", "nonfinite"):
+            with self.subTest(problem=problem), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.build(root, snapshots=True)
+                path = root / "runs/fixed/seed_1/run/frame_states/update_0000005.npz"
+                state = np.zeros((1, 14, 7 if problem == "shape" else 6, 6))
+                if problem == "nonfinite":
+                    state[0, 0, 0, 0] = np.nan
+                payload = {"state": state}
+                if problem != "missing_timestamp":
+                    payload["completed_update"] = 999 if problem == "timestamp" else 5
+                np.savez(path, **payload)
+                with self.assertRaises(ValueError):
+                    analyze_batch(root)
+                # Explicit snapshot opt-out remains supported; completion and identity still apply.
+                result, _ = analyze_batch(root, include_snapshots=False)
+                self.assertEqual(result["n_runs"], 10)
+
+    def test_duplicate_snapshot_formats_do_not_silently_choose_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, snapshots=True)
+            (root / "runs/fixed/seed_1/run/frame_states/update_0000005.pt").touch()
+            with self.assertRaisesRegex(ValueError, "Duplicate snapshot"):
+                analyze_batch(root)
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Legacy PT captures require Torch")
+    def test_legacy_pt_snapshots_use_companion_completed_update(self):
+        import torch
+        with tempfile.TemporaryDirectory() as tmp:
+            frames = Path(tmp) / "frame_states"
+            frames.mkdir()
+            for update in [0, 5, 10]:
+                state = torch.full((1, 14, 2, 2), -1.0)
+                state[0, 13, 0, update // 5 % 2] = 1
+                torch.save(state, frames / f"update_{update:07d}.pt")
+                torch.save({"completed_update": update}, frames / f"resource_{update:07d}.pt")
+            result = snapshot_metrics(tmp, expected_updates=[0, 5, 10], expected_shape=2, frame_format="pt")
+            self.assertEqual(result["snapshots"], 3)
+            torch.save({"completed_update": 999}, frames / "resource_0000005.pt")
+            with self.assertRaisesRegex(ValueError, "completed_update"):
+                snapshot_metrics(tmp)
+
+    def test_output_collision_cannot_modify_existing_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root)
+            marker = root / "protocol.json"
+            marker.write_text("original evidence")
+            with patch("sys.argv", ["measure_behavior_change.py", "--batch-dir", tmp, "--output-dir", tmp]):
+                with self.assertRaises(FileExistsError):
+                    main()
+            self.assertEqual(marker.read_text(), "original evidence")
 
 
 if __name__ == "__main__":

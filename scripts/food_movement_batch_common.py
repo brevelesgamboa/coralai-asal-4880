@@ -25,8 +25,9 @@ for path in (str(ROOT), str(CORALAI_PKG), str(NEAT_PKG), str(CORAL_DEV_DIR)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-from coralai.provenance import effective_configuration, simulator_fingerprint  # noqa: E402
+from coralai.provenance import simulator_fingerprint  # noqa: E402
 from environments import make_env  # noqa: E402
+from scripts.food_movement_records import expected_captures, validate_run_identity  # noqa: E402
 
 
 SERIAL_ENV = {
@@ -80,13 +81,6 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
-
-
-def expected_captures(steps, capture_interval):
-    updates = list(range(0, steps + 1, capture_interval))
-    if updates[-1] != steps:
-        updates.append(steps)
-    return updates
 
 
 def expected_checkpoints(steps, checkpoint_interval):
@@ -250,30 +244,10 @@ def verify_run_directory(run_dir, expected_cfg, *, capture_interval, checkpoint_
         return "missing", {"reason": "run directory absent"}
 
     steps = int(expected_cfg["steps"])
-    shape = int(expected_cfg["shape"])
-    expected_eff = effective_configuration(expected_cfg)
-
-    meta_path = run_dir / "meta.json"
-    cfg_path = run_dir / "config.json"
-    if not meta_path.is_file() or not cfg_path.is_file():
-        return "incomplete", {"reason": "missing meta.json or config.json"}
-
     try:
-        meta = read_json(meta_path)
-        actual_cfg = read_json(cfg_path)
-        require(isinstance(meta, dict) and isinstance(actual_cfg, dict), "Metadata/config must be JSON objects")
-        actual_eff = effective_configuration(actual_cfg)
-    except Exception as exc:
-        return "incomplete", {"reason": f"corrupt metadata JSON: {exc}"}
-
-    if actual_eff != expected_eff:
-        return "incomplete", {"reason": "effective config mismatch"}
-    if meta.get("completed_steps") != steps or meta.get("start_step") != 0:
-        return "incomplete", {"reason": f"completed_steps={meta.get('completed_steps')} expected {steps}"}
-    if meta.get("shape") != [shape, shape] or meta.get("seed") != expected_cfg["seed"]:
-        return "incomplete", {"reason": "shape or seed mismatch in meta.json"}
-    if meta.get("resumed_from") is not None:
-        return "incomplete", {"reason": "unexpected resumed_from value"}
+        meta = validate_run_identity(run_dir, expected_cfg)
+    except ValueError as error:
+        return "incomplete", {"reason": str(error)}
 
     if not (run_dir / "initial_state.pt").is_file():
         return "incomplete", {"reason": "missing initial_state.pt"}

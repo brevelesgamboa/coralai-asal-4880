@@ -3,9 +3,10 @@
 CSC 4880 work on Coralai ecosystems and ASAL image scoring. The food-movement batch, fresh-seed confirmation, and saved-state rendering study are completed supporting experiments; development continues.
 
 - Start with the [combined analysis, essential figures and reproduction guide](docs/food_movement_batch.md).
+- Use the [development entry points and environments](docs/food_movement_batch.md#development-entry-points-and-environments) and [experiment index](docs/food_movement_batch.md#experiment-index) to find active workflows and evidence.
 - [Archived experimental evidence](docs/food_movement_batch.md#archived-evidence-and-protocol) retains original reports, CSV/JSON, configurations and fingerprints.
 
-Use the existing `.venv` for CPU simulation/analysis. CLIP and SigLIP use separate pinned environments and cached weights; see the guide. Raw run directories stay local; manifests, summaries, and figures record their provenance. Never overwrite historical evidence when reproducing results.
+Use Python 3.11 and the existing `.venv` for CPU simulation/analysis. ASAL search and its CLIP scorer require `.venv-novelty`, including JAX and evosax; `.venv` alone is not the search environment. Historical CLIP/SigLIP studies use their recorded pinned environments and cached weights; see the guide. Raw run directories stay local; manifests, summaries, and figures record their provenance. Never overwrite historical evidence when reproducing results.
 
 The current historical scoring view is energy/infrastructure/**rotation**. Genome-colored headless screenshots are a different representation. “Branching colonies” is a morphology target; occupancy and genome entropy are separate ecosystem measurements.
 
