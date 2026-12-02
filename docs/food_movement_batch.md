@@ -191,6 +191,20 @@ JAX_PLATFORMS=cpu HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 Raw simulations remain in `.cache/same_world_event_recording`. The [compact records](../results/week14/issue47_event_recording/analysis/records/) preserve exact configurations, metadata, event CSVs, new embeddings, commands/logs, contracts, timestamped genome maps, capture hashes and exported-artifact fingerprints. [Paired results](../results/week14/issue47_event_recording/analysis/paired_by_seed.csv), [execution summaries](../results/week14/issue47_event_recording/analysis/executions.csv), [paired figure](../results/week14/issue47_event_recording/analysis/paired_metrics.png) and [interval figure](../results/week14/issue47_event_recording/analysis/interval_diagnostics.png) are retained without duplicating large checkpoint/population files.
 
+### Visual review pack
+
+The [five short MP4 comparisons](../results/week14/visual_review_pack_20261202/) use existing NEAT Coralai captures only. Each labels configuration, seed, completed update, occupancy/reserve renderer, capture interval and playback rate. [manifest.json](../results/week14/visual_review_pack_20261202/manifest.json) records source hashes, transparent selection rules, fixed reversal crop, frame counts and rates; the pack includes an unfavorable near-tie case and high/low turnover examples. Clips are 5.25–6.25 seconds, about 1.55 MB total. Raw data is read in place, with no interpolated states, simulations or atlas/dashboard work.
+
+```bash
+.venv-novelty/bin/python scripts/build_visual_review_pack.py \
+  --food-batch-dir ../coralai-asal-4880/results/week14/food_movement_batch \
+  --reversal-dir ../coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118 \
+  --event-recording-dir .cache/same_world_event_recording \
+  --output-dir .cache/reproduction/visual_review_pack
+```
+
+Use the corresponding restored raw-result directories on another machine and a fresh output destination. Existing `ffmpeg`/`ffprobe` are required.
+
 ## Archived evidence and protocol
 
 The original reports are archived **in place**, preserving paths, data and fingerprints: [exploratory report](../results/week14/food_movement_batch/report/report.md), [follow-up report](../results/week14/food_movement_followup/report/followup_report.md), [confirmation report](../results/week14/food_movement_followup/confirmation/report/report.md), and [rendering report](../results/week14/rendering_sensitivity/report.md). Use this guide for the current interpretation; the follow-up's direct genome-color explanation is superseded above. CSV/JSON and figures remain reproducibility evidence. Raw runs/checkpoints stay local and must be restored alongside these records for full saved-state validation; they are not included in Git.

@@ -1,0 +1,2226 @@
+{
+  "clips": [
+    {
+      "name": "01_fixed_faster_seed1101.mp4",
+      "title": "Fixed versus faster food | exploratory matched seed",
+      "updates": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "capture_interval": 50,
+      "fps": 4,
+      "tile": 400,
+      "selection": "Lowest shared exploratory seed; chosen before viewing, not maximum treatment effect.",
+      "note": "Matched seed and scale. Food movement is reserve motion, not cell locomotion.",
+      "sources": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/food_movement_batch/runs/fixed/seed_1101/run",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/food_movement_batch/runs/faster/seed_1101/run"
+      ],
+      "ffprobe": {
+        "width": 848,
+        "height": 1032,
+        "avg_frame_rate": "4/1",
+        "duration": "5.250000",
+        "nb_read_frames": "21"
+      },
+      "bytes": 944288,
+      "sha256": "d7b3835de99859fc98b27b587b452edf7084fcbc6f630d90064ca0bd569e5031",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "848x1032",
+        "-r",
+        "4",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "results/week14/visual_review_pack_20261202/01_fixed_faster_seed1101.mp4"
+      ]
+    },
+    {
+      "name": "02_continue_reverse_seed42.mp4",
+      "title": "Continuing versus reversing food | intervention close-up",
+      "updates": [
+        400,
+        425,
+        450,
+        475,
+        500,
+        525,
+        550,
+        575,
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750,
+        775,
+        800,
+        825,
+        850,
+        875,
+        900,
+        925,
+        950,
+        975,
+        1000
+      ],
+      "capture_interval": 25,
+      "fps": 4,
+      "tile": 400,
+      "roi": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "selection": "Only recorded reversal seed; previously audited fixed ROI. Window brackets the intervention.",
+      "note": "Reversal enabled at update 500; first reversed shift 625. Fixed crop, no camera tracking.",
+      "sources": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118/local/continues/run",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118/local/reverses/run"
+      ],
+      "ffprobe": {
+        "width": 848,
+        "height": 1032,
+        "avg_frame_rate": "4/1",
+        "duration": "6.250000",
+        "nb_read_frames": "25"
+      },
+      "bytes": 199778,
+      "sha256": "544ca0e70d00725cf628d5149ce5b6b6184f98281e80e23c2175907c3963e2f3",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "848x1032",
+        "-r",
+        "4",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "results/week14/visual_review_pack_20261202/02_continue_reverse_seed42.mp4"
+      ]
+    },
+    {
+      "name": "03_hand_selected_seed101.mp4",
+      "title": "Hand versus selected | first existing evaluation seed",
+      "updates": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "capture_interval": 20,
+      "fps": 2,
+      "tile": 384,
+      "selection": "First pre-existing evaluation seed. Selected image novelty is better but occupancy turnover is lower.",
+      "note": "Fresh event-recorded trajectories; occupancy is a diagnostic view, not RGB morphology.",
+      "sources": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_101/hand/run",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_101/selected/run"
+      ],
+      "ffprobe": {
+        "width": 816,
+        "height": 1000,
+        "avg_frame_rate": "2/1",
+        "duration": "5.500000",
+        "nb_read_frames": "11"
+      },
+      "bytes": 138951,
+      "sha256": "965d2a0d9b95a264cc7786cb5ed0833a0d4c9427ee91ecc13b16e5b863ce3e7d",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "816x1000",
+        "-r",
+        "2",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "results/week14/visual_review_pack_20261202/03_hand_selected_seed101.mp4"
+      ]
+    },
+    {
+      "name": "04_hand_selected_seed202_near_tie.mp4",
+      "title": "Hand versus selected | closest turnover pair; image result unfavorable",
+      "updates": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "capture_interval": 20,
+      "fps": 2,
+      "tile": 384,
+      "selection": "Minimum absolute paired turnover difference across the three seeds; selected has worse image loss. Descriptive near tie, not statistical equivalence.",
+      "note": "Near tie in normalized event turnover; selected image loss is worse. Same update times.",
+      "sources": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/hand/run",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/selected/run"
+      ],
+      "ffprobe": {
+        "width": 816,
+        "height": 1000,
+        "avg_frame_rate": "2/1",
+        "duration": "5.500000",
+        "nb_read_frames": "11"
+      },
+      "bytes": 132576,
+      "sha256": "a01168e49579d042f8f080353be4f0eaaeeaf9630040d6595009055f5401e3f0",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "816x1000",
+        "-r",
+        "2",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "results/week14/visual_review_pack_20261202/04_hand_selected_seed202_near_tie.mp4"
+      ]
+    },
+    {
+      "name": "05_high_low_turnover.mp4",
+      "title": "High versus low turnover | descriptive extrema among six executions",
+      "updates": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ],
+      "capture_interval": 20,
+      "fps": 2,
+      "tile": 384,
+      "selection": "Maximum/minimum scored-window event churn among ALL six fresh executions. Different seeds and configs; not a paired treatment effect.",
+      "note": "Different seeds/configurations. Extremes illustrate turnover, not useful behavior or complexity.",
+      "sources": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_101/hand/run",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_404/selected/run"
+      ],
+      "ffprobe": {
+        "width": 816,
+        "height": 1000,
+        "avg_frame_rate": "2/1",
+        "duration": "5.500000",
+        "nb_read_frames": "11"
+      },
+      "bytes": 131729,
+      "sha256": "faa718fb90ea6408baedac825703bf94b060e2dbb1a390268fa2f9c03313765e",
+      "encoder_argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-s",
+        "816x1000",
+        "-r",
+        "2",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "results/week14/visual_review_pack_20261202/05_high_low_turnover.mp4"
+      ]
+    }
+  ],
+  "sources": {
+    "food/fixed/1101": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/food_movement_batch/runs/fixed/seed_1101/run",
+      "label": "fixed",
+      "config": {
+        "steps": 1000,
+        "shape": 400,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 1101,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.02,
+          "shift_interval": 0,
+          "shift_cells": 2
+        },
+        "infra_decay": 0.0,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 100,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 50,
+        "log_interval": 10,
+        "screenshot_interval": 50,
+        "max_screenshots": 21,
+        "save_frame_states": true,
+        "frame_state_format": "npz",
+        "log_resource_metrics": true,
+        "log_cell_events": true,
+        "save_initial_checkpoint": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "7c3ceefce22206f3781fd6a10662588067230a34734145649c00a875385f1bd6",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "2b0605cf5444a9fbe7748c034fee6f01cd565dba84a8d1f05d4200b3c6917b9c",
+        "meta.json": "b592adf75e4b28983f39cb15ec9f55912322b0e89912ca4dd453fd5f66eab8a3",
+        "frame_states/update_0000000.npz": "920a8fbe84f9fcc1ed1ad459bb82de6ffc53b38f09436dedd1bd3b6bb17d0d15",
+        "frame_states/resource_0000000.npz": "7373ff40f975a264b156db47356ea9f0aa82571a47d76ce3d7e4f16399b48baf",
+        "frame_states/update_0000050.npz": "7a06d2e5696ac31e35f33a7f7bbccbc6113e3b21718597f9866aac1706c9a1c7",
+        "frame_states/resource_0000050.npz": "b09452e7757820c2aecb6a2b8bcd8c5b3c8f231ec931cc36148b3c99bd4bac52",
+        "frame_states/update_0000100.npz": "2e3a3ccee8583b13d5ec8d96b346f1f75181b5fb1a7c7e44b01fac273b4c9839",
+        "frame_states/resource_0000100.npz": "e6915e96c9d6cfee3ef184176754a77bb8f784c40e7e121038db3375e8e47356",
+        "frame_states/update_0000150.npz": "c176fcee182f9cc0024065c6f4245d871c00df9c18a5d258a739dd0d4285f1d7",
+        "frame_states/resource_0000150.npz": "98b8466bfedc1552de61b71e20030f5fdc1ccc11cc51ad8d19997de1d58e74b1",
+        "frame_states/update_0000200.npz": "e8f489f08da64e76727b904f868e48736605b312f096d7589a4806db1d8854e7",
+        "frame_states/resource_0000200.npz": "863176d77411f6a0cc31256de7ee8cc301ed434b5a43770c8015435e9e7ced17",
+        "frame_states/update_0000250.npz": "882470c464deb8cd485dfd3248d89738782174b6e29652ca18532fdbd15a3537",
+        "frame_states/resource_0000250.npz": "13f2da093ed97a8c5c30f2ff4809b01bac6673f9d9739f0c4f7010424adf59ec",
+        "frame_states/update_0000300.npz": "2d9489a0873be7ce6c8567f902b0ac24c71a5f71c0ad0f4cb329f31e43d68bd9",
+        "frame_states/resource_0000300.npz": "5502a4538b42326c2cba5a58f9e11fd48f94639a538b2ee860e5e52b54a1563e",
+        "frame_states/update_0000350.npz": "a74c96570abac230a5b46296ffd8fba15fa708f555ba78285b64413f45d63c47",
+        "frame_states/resource_0000350.npz": "2397161d768459a6129eb2b7d9c7af7108ca562f60adac2a22cee1fc16abbd31",
+        "frame_states/update_0000400.npz": "26ab027e40dfcac8b95e4204e1d8e6169bd5c93542e474f3a4d5f5189f06d911",
+        "frame_states/resource_0000400.npz": "cbe284977b71601312b948082c3c0bb74e0852b2e7802dd1d5e0a86692cec09d",
+        "frame_states/update_0000450.npz": "0d7c15bdaaca2c80356a85b6de84ad8d6ceb6e638d90dbe1e7de4eb2950ca947",
+        "frame_states/resource_0000450.npz": "e2116203ecfc372853ef0818e457c55bc66b431b2684e9427448522d3ae434c3",
+        "frame_states/update_0000500.npz": "46aeef6914de5d90f56f1981154ca00fa84266fa1a59c0c0fc85a10bd8c19296",
+        "frame_states/resource_0000500.npz": "5a5501bead0af2dc9e1b20a4588b3a59e646809c8036a7d2b29d2cd3fd31a7b2",
+        "frame_states/update_0000550.npz": "bbb1e37ac74f2df49195e1a7160fb714eccedf04db1b6f0ec162c64b0e75dfa1",
+        "frame_states/resource_0000550.npz": "891682a266cf38eda43f194181c0e727de7e4c555e5632c83d4aaf4a24b42beb",
+        "frame_states/update_0000600.npz": "7db23b6a2f9da9778d05fcfbfb2df588ebb5cd5b9ce13f6c9d947d299530e040",
+        "frame_states/resource_0000600.npz": "8c011cce449ed9bd8b0b99ecc34a3e8b63bdb59ffcb31e4ced952fbe721898e9",
+        "frame_states/update_0000650.npz": "609b79053aa7a4d1b1c6fe0031fbb652be7c32ed5cf23c17742b59bd74f08fb8",
+        "frame_states/resource_0000650.npz": "fc07eeb16686ce8734f6376b3af61e55e66028909e48dc25f4c78fa0e6f47c13",
+        "frame_states/update_0000700.npz": "3336f975775d922761e699dd32c3c2b629763668b2c599b2debfcd69b6b7eb0b",
+        "frame_states/resource_0000700.npz": "1f1607a92d1a57c3992bcae095244326c7376e44b176c2dbca75478fb5b3adc6",
+        "frame_states/update_0000750.npz": "4a68b0f52c8f51c19fb580649fbe952e4834ac06997c5ea45bae1c0e29e426e1",
+        "frame_states/resource_0000750.npz": "f3b77880c03baf4acf8df6373665992619ed4c13b1a9f5dc7c0759a1061ee187",
+        "frame_states/update_0000800.npz": "bcfa6cf9a1e30f3c5f5b7668c3d32579cab7debda07c3c50de118738ee70d446",
+        "frame_states/resource_0000800.npz": "dc4a9f958e063ada07996ae5bfc1231f3e5b87a06be08a472324cef37589f8e6",
+        "frame_states/update_0000850.npz": "b89c914e4f94cfa7d6312f74d80f0895deb993395eea19744d7c0a16cebcb051",
+        "frame_states/resource_0000850.npz": "e64189953c1757c9677217a9689d85f197438946aec3247932a470713ebc50a0",
+        "frame_states/update_0000900.npz": "ef45a719fcd7eed11967dac424750d4da1f906a30716ff1cea2c3342b0cb82ff",
+        "frame_states/resource_0000900.npz": "c92ff6ce91e3c54e4a3b8904889fcf411be4f9800f23636c7e752cef999c4a67",
+        "frame_states/update_0000950.npz": "d418668f456b9c3f8ca71f3c68fc59e4ea3e7177948ff64d8f1cc518054fd7d9",
+        "frame_states/resource_0000950.npz": "92c04f25bda746ab9871c5e264ca77eb449eca55d74e8be3f61f304c33d6e92f",
+        "frame_states/update_0001000.npz": "5df8b76e54fdf0da39297b271eb695000edf53f513977f6fee82d16b40c1daca",
+        "frame_states/resource_0001000.npz": "2c666ecb1022d0c9570db6ef72747d013ab5980c425f62a73746023d3df88f21"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 31938
+        },
+        "50": {
+          "embedded_completed_update": 50,
+          "occupied_cells_full_grid": 24908
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 23530
+        },
+        "150": {
+          "embedded_completed_update": 150,
+          "occupied_cells_full_grid": 23881
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 24494
+        },
+        "250": {
+          "embedded_completed_update": 250,
+          "occupied_cells_full_grid": 24972
+        },
+        "300": {
+          "embedded_completed_update": 300,
+          "occupied_cells_full_grid": 25478
+        },
+        "350": {
+          "embedded_completed_update": 350,
+          "occupied_cells_full_grid": 26099
+        },
+        "400": {
+          "embedded_completed_update": 400,
+          "occupied_cells_full_grid": 26849
+        },
+        "450": {
+          "embedded_completed_update": 450,
+          "occupied_cells_full_grid": 27567
+        },
+        "500": {
+          "embedded_completed_update": 500,
+          "occupied_cells_full_grid": 28261
+        },
+        "550": {
+          "embedded_completed_update": 550,
+          "occupied_cells_full_grid": 29275
+        },
+        "600": {
+          "embedded_completed_update": 600,
+          "occupied_cells_full_grid": 30112
+        },
+        "650": {
+          "embedded_completed_update": 650,
+          "occupied_cells_full_grid": 30771
+        },
+        "700": {
+          "embedded_completed_update": 700,
+          "occupied_cells_full_grid": 31754
+        },
+        "750": {
+          "embedded_completed_update": 750,
+          "occupied_cells_full_grid": 32667
+        },
+        "800": {
+          "embedded_completed_update": 800,
+          "occupied_cells_full_grid": 33331
+        },
+        "850": {
+          "embedded_completed_update": 850,
+          "occupied_cells_full_grid": 34082
+        },
+        "900": {
+          "embedded_completed_update": 900,
+          "occupied_cells_full_grid": 34711
+        },
+        "950": {
+          "embedded_completed_update": 950,
+          "occupied_cells_full_grid": 35325
+        },
+        "1000": {
+          "embedded_completed_update": 1000,
+          "occupied_cells_full_grid": 35935
+        }
+      }
+    },
+    "food/faster/1101": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/food_movement_batch/runs/faster/seed_1101/run",
+      "label": "faster",
+      "config": {
+        "steps": 1000,
+        "shape": 400,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 1101,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.02,
+          "shift_interval": 125,
+          "shift_cells": 2
+        },
+        "infra_decay": 0.0,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 100,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 50,
+        "log_interval": 10,
+        "screenshot_interval": 50,
+        "max_screenshots": 21,
+        "save_frame_states": true,
+        "frame_state_format": "npz",
+        "log_resource_metrics": true,
+        "log_cell_events": true,
+        "save_initial_checkpoint": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "7c3ceefce22206f3781fd6a10662588067230a34734145649c00a875385f1bd6",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "be17e1bc89947cb899dd8f72488667c31d9e372c2c15dc39e2a950ee5a0dace4",
+        "meta.json": "ae35fe576c8e5ec57f9633dbf6247afdf5a9504121afacd849a4d162a264d79a",
+        "frame_states/update_0000000.npz": "920a8fbe84f9fcc1ed1ad459bb82de6ffc53b38f09436dedd1bd3b6bb17d0d15",
+        "frame_states/resource_0000000.npz": "7373ff40f975a264b156db47356ea9f0aa82571a47d76ce3d7e4f16399b48baf",
+        "frame_states/update_0000050.npz": "7a06d2e5696ac31e35f33a7f7bbccbc6113e3b21718597f9866aac1706c9a1c7",
+        "frame_states/resource_0000050.npz": "b09452e7757820c2aecb6a2b8bcd8c5b3c8f231ec931cc36148b3c99bd4bac52",
+        "frame_states/update_0000100.npz": "2e3a3ccee8583b13d5ec8d96b346f1f75181b5fb1a7c7e44b01fac273b4c9839",
+        "frame_states/resource_0000100.npz": "e6915e96c9d6cfee3ef184176754a77bb8f784c40e7e121038db3375e8e47356",
+        "frame_states/update_0000150.npz": "1d37c03e01172ca6c6aee6308582a48e54171b66e86622e20ff59df5796ce8d2",
+        "frame_states/resource_0000150.npz": "ad2ad1777d9c3f429efe1abef4d86d987f656176e2339e5c8e64c03d29b207aa",
+        "frame_states/update_0000200.npz": "25f5b4701503e76f321dea97a8da1f9111d5a5cfcdd528cb2da11e1df30de986",
+        "frame_states/resource_0000200.npz": "85662a21d49a1daa86272050e99ebba41816c55124d4476b50960878be2f89e6",
+        "frame_states/update_0000250.npz": "66268dc82d5daee7e18b5d950f3b9eafcb1710b93ff279fb53787da9c041ede0",
+        "frame_states/resource_0000250.npz": "da026f6b25bc652fcadc8261119b09ce1a8205945667411cfc2951d76dcd780d",
+        "frame_states/update_0000300.npz": "1e9b673521282af3d94ccce4231d12a82eba7e4c6ff0d939623a5cac91dc281b",
+        "frame_states/resource_0000300.npz": "8f0fd721ce6b0a2490b531cdbd0115adbb726a7564ae5329f2bccbdc10c602ec",
+        "frame_states/update_0000350.npz": "ffbd9058f98dbb9aa2081a4e493d2380231276d82ca4e65e40473dcf8156e18e",
+        "frame_states/resource_0000350.npz": "1319f9e664f5bfd5103682aca4585eeec509d88aa248a957223de2ce744449ad",
+        "frame_states/update_0000400.npz": "7c5a1f5a16bcd79bbad6ce6c5547c8aa9702ea6a1b115b4e20aba46a07f5d1c7",
+        "frame_states/resource_0000400.npz": "ff2a42f357e4bd72c54f642d461bf120187d410e33d9eccda435a5aaf2b5c6de",
+        "frame_states/update_0000450.npz": "2f7b2a36fd600fa0769b7486a5e9cee446b247f4e514d251d95146a46cf9b9c2",
+        "frame_states/resource_0000450.npz": "505bd3351dbb57b0db12b7169d0444478017d6ab595dc181fe93cf48cee057e6",
+        "frame_states/update_0000500.npz": "b1488953d02e5ab8de0557fac8692f756fb06063adcdebb3a1558ca73f1cdb25",
+        "frame_states/resource_0000500.npz": "01e322663457921e71bc3fe8dcd4a38959c6951bfcbf84dc2209b76d513b7f6f",
+        "frame_states/update_0000550.npz": "a9f17ef4babd1350db8b77d5dc387a051d376796bc5b978da8d2e90fbf6fe710",
+        "frame_states/resource_0000550.npz": "e170bb52ff4b2b1dc34d47970e808c045697a6903923f408682c95efaf9122a9",
+        "frame_states/update_0000600.npz": "54cb4e798cac3c604d784854184c6dc043aa3928088e2e441ad8e38cb7021bbe",
+        "frame_states/resource_0000600.npz": "4c22c0c5c397f1882348727906c8372f4fef63b055f8ec5a0a22b51bcec32896",
+        "frame_states/update_0000650.npz": "52df2d5f1521fe2c63874e6d95734643edce4f880592250d71cbc9ba74c2d1a4",
+        "frame_states/resource_0000650.npz": "6d8bee888f098fc32687714ed5c92efd08ad93a6c526685a4469d410a8eae848",
+        "frame_states/update_0000700.npz": "66564d950a2026381727da73e624324d2d7b5d7e9bc6b7e6e5fbf36bd80ab6fc",
+        "frame_states/resource_0000700.npz": "c69648392cab2f06878578d975974b9aacff501355b9681553c36927a5c7be93",
+        "frame_states/update_0000750.npz": "d264b2d924e1f3a6be07ba61f28009f92bcb9af9252dafeb123b8981c8e03b5c",
+        "frame_states/resource_0000750.npz": "ec3490edcb41537b58e72f6c4798201028400c3199b444fd8237e29b93bf4497",
+        "frame_states/update_0000800.npz": "282e40259af538b42919e358cee88719864a9f00bbbbd0bbdf1475d40ec52de2",
+        "frame_states/resource_0000800.npz": "5182ac7a2ead65c49f0142a09401a37b7c2b6e2be64dd304f527745987d6ac2c",
+        "frame_states/update_0000850.npz": "23d2d88de5db73f423d6c9bb3d9b295b9d979cd84c0302072d891a2c23f39f09",
+        "frame_states/resource_0000850.npz": "06ccc3ba017eafd5a226d7ace49d3d1e6df24293f07d086b89c84e6b5eccb504",
+        "frame_states/update_0000900.npz": "9e024ef535a8624e2901770ca5ef1aca48ab1b7d1d5a35e339d599bae7c458fe",
+        "frame_states/resource_0000900.npz": "e8b7d082ff5e3b57386ca1d828ae7ba18b552ea3cc89bfe2b74184e09c0c9e17",
+        "frame_states/update_0000950.npz": "fd9747816f869349043c271cab79c609bcc011f7e4b4ce90531092245929ab45",
+        "frame_states/resource_0000950.npz": "3201e64f705010876b5bfdc2a9fbe8b29bb4e6afc9c5fe2e6ea95aa8bd6b0fe5",
+        "frame_states/update_0001000.npz": "8e6ae4a85ae095ed7a0d4677ce45b0ad13efd2226bcf1433a87d355dd2a918f7",
+        "frame_states/resource_0001000.npz": "c24b61f477bf682913b43ce00dffedc41f07a8863372a3040a67c08e408fc1b3"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 31938
+        },
+        "50": {
+          "embedded_completed_update": 50,
+          "occupied_cells_full_grid": 24908
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 23530
+        },
+        "150": {
+          "embedded_completed_update": 150,
+          "occupied_cells_full_grid": 24003
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 24622
+        },
+        "250": {
+          "embedded_completed_update": 250,
+          "occupied_cells_full_grid": 25204
+        },
+        "300": {
+          "embedded_completed_update": 300,
+          "occupied_cells_full_grid": 25955
+        },
+        "350": {
+          "embedded_completed_update": 350,
+          "occupied_cells_full_grid": 26537
+        },
+        "400": {
+          "embedded_completed_update": 400,
+          "occupied_cells_full_grid": 27461
+        },
+        "450": {
+          "embedded_completed_update": 450,
+          "occupied_cells_full_grid": 28123
+        },
+        "500": {
+          "embedded_completed_update": 500,
+          "occupied_cells_full_grid": 28960
+        },
+        "550": {
+          "embedded_completed_update": 550,
+          "occupied_cells_full_grid": 29950
+        },
+        "600": {
+          "embedded_completed_update": 600,
+          "occupied_cells_full_grid": 30764
+        },
+        "650": {
+          "embedded_completed_update": 650,
+          "occupied_cells_full_grid": 31705
+        },
+        "700": {
+          "embedded_completed_update": 700,
+          "occupied_cells_full_grid": 32483
+        },
+        "750": {
+          "embedded_completed_update": 750,
+          "occupied_cells_full_grid": 33216
+        },
+        "800": {
+          "embedded_completed_update": 800,
+          "occupied_cells_full_grid": 34251
+        },
+        "850": {
+          "embedded_completed_update": 850,
+          "occupied_cells_full_grid": 35069
+        },
+        "900": {
+          "embedded_completed_update": 900,
+          "occupied_cells_full_grid": 36142
+        },
+        "950": {
+          "embedded_completed_update": 950,
+          "occupied_cells_full_grid": 36811
+        },
+        "1000": {
+          "embedded_completed_update": 1000,
+          "occupied_cells_full_grid": 37463
+        }
+      }
+    },
+    "reversal/continues": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118/local/continues/run",
+      "label": "continues",
+      "config": {
+        "steps": 1000,
+        "shape": 400,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 42,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.02,
+          "shift_interval": 125,
+          "shift_cells": 2
+        },
+        "infra_decay": 0.0,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 100,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 1000,
+        "log_interval": 10,
+        "screenshot_interval": 25,
+        "max_screenshots": 41,
+        "save_frame_states": true,
+        "frame_state_format": "npz",
+        "log_resource_metrics": true,
+        "log_cell_events": true,
+        "save_initial_checkpoint": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "5dd579e45cd3e87d65ccdab7986e3a3e3b42081885c1e5f3c23669f82627f53e",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "7c3ceefce22206f3781fd6a10662588067230a34734145649c00a875385f1bd6",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "3d2d52691e4a2c6b935d10703156c6765cec76b4a13053b5f5c4f31727a75af0",
+        "meta.json": "753c45b204497818b1035e77d5d2e1cfb997d9a2ee211351b27850ef1bbc3c39",
+        "frame_states/update_0000400.npz": "25361e986ffd0485d43f6c382888f6342b106af18e643d6ad5e0648bfe88c89a",
+        "frame_states/resource_0000400.npz": "6fd79268b9cb8dbef01360cd5016769b453c3e72621fa600cb5dd5616d772bef",
+        "frame_states/update_0000425.npz": "b43b725aa2449466c7ec7764bc175cf38c119393681f0d3d78f7387a91ead5af",
+        "frame_states/resource_0000425.npz": "756bd6a7ecbac18936e47be040fef7b231c5a22ccabcb9c0dccc63967e85ec5b",
+        "frame_states/update_0000450.npz": "1275686fb23b9c08f1a88301ab373c0140c4235534edbef66aaa583edb94b958",
+        "frame_states/resource_0000450.npz": "a2d2b9407b81a333b5c45daf01835193872b8ddbb55dd4e178666156268ff2ca",
+        "frame_states/update_0000475.npz": "01978a7df115471c6a811ccfe359fdb201f6f1d579e687bac1f951c09fb3cdef",
+        "frame_states/resource_0000475.npz": "6d88046b2fd3f0a75b12436a9df527fd0d3438ff30f911dba75bcc40bd169877",
+        "frame_states/update_0000500.npz": "c9f37470a19ee8d109ef0c903a1ede34e60d03946685466fd92c24ed1e7d776e",
+        "frame_states/resource_0000500.npz": "52b8d80c2f9e806706eebd26d263ef5d53e893b6b3438f6d3e0e2d1ea095dad6",
+        "frame_states/update_0000525.npz": "c8cf5c9fd1b8c8f115a6f7c13f5d2ec828f5130f787b771e39c44da1cda0f95d",
+        "frame_states/resource_0000525.npz": "1af322057ab4f0ace5152883326b483f8d161b6bd5c62d82d2bf30082221a48d",
+        "frame_states/update_0000550.npz": "5ac8ae0752fdb1c9e233b2871980c98500badad339df1b8852035e6f6d9d7331",
+        "frame_states/resource_0000550.npz": "0c6371d6394922858d22447f7e2e68e90506c4258dc73491ee3c9406036012b4",
+        "frame_states/update_0000575.npz": "ef28e8d41de47291fabff1741e5f9aebf9c2aee25027289742f81806736928ce",
+        "frame_states/resource_0000575.npz": "d352ed622a28d14f7ad473d32a2a02004fb89cc14c2decfd5018f09387e6880c",
+        "frame_states/update_0000600.npz": "2434158564c7d48558bed2f3717c88427f5916f094c97898f328b2eaaa24a4bd",
+        "frame_states/resource_0000600.npz": "dc23458f2aada167d01d04de3d5b5ae0509a862cc91582bcfb13853c0abc2f9e",
+        "frame_states/update_0000625.npz": "6c5a9f97c0acbbe4bbbe50697f54faa9763e70f7700e4dd6116f2ad3c8cfe83e",
+        "frame_states/resource_0000625.npz": "0da77f5c887c62c39ddbd45714395c5bf9c501be718f88d2a9899d5b8f0227b0",
+        "frame_states/update_0000650.npz": "1e524d362b32d9036d7aa7435f86ea1022415451b3715ff03ef50fb4584f1640",
+        "frame_states/resource_0000650.npz": "94bcaf42eb29e8112d55cb74f912197664a8465ef945b39126d35dc8532ade13",
+        "frame_states/update_0000675.npz": "77820a1af278bf041f6f14a1f645dc54359143c8bfed344d01b2a7cf86f7b4e1",
+        "frame_states/resource_0000675.npz": "b1a4e49554a68dc21b44ba825d5a53b2087a889e188113af397e824074c582ac",
+        "frame_states/update_0000700.npz": "26657aa3b30a2631c6c93a9bd2924e879c4ae33c0e851930c4e847192e7f4b4b",
+        "frame_states/resource_0000700.npz": "598319a36bcdd4b6d38df21494fee8cabf4142bd7ef18ce9032f18296d6d09b4",
+        "frame_states/update_0000725.npz": "c5a4915b9c1550aa9a45daaf69369882321af8842c63735b91e7592c55914c12",
+        "frame_states/resource_0000725.npz": "9213cbaf6becaf6b3afaffaff2399b205e4f827b5dfb1f5e8cf033749e51d813",
+        "frame_states/update_0000750.npz": "934383f59544da01aeba403fedfd31e90312bea0874d9b858566b3a0a6d245e0",
+        "frame_states/resource_0000750.npz": "b8121a25f0b3abae4ad671678802da30ef29008f428875f6c619cff13f2b734f",
+        "frame_states/update_0000775.npz": "d138f197b080a5b46e626b69d0ef756abfe45d4ded02b4ab5da9cd006c28d63c",
+        "frame_states/resource_0000775.npz": "25eb36667bc0eec60b9544b39bcff3865a93bb1c34b531b8fb51d18783c314a9",
+        "frame_states/update_0000800.npz": "ee26662c1a373efddff87be2c135595dcb1037b480bac21d9b4fe41d0984b9c3",
+        "frame_states/resource_0000800.npz": "7d68192442f53890d11956c0f8d330fca6304948c2fa357b4b4070fb1b0a2ada",
+        "frame_states/update_0000825.npz": "7f141da701695b596b661fca2882ef2098adc9342ef1f1d37652294d3734df91",
+        "frame_states/resource_0000825.npz": "3dbfb27c1e4bc0bc49d73a90fbb54fec22018b50132721151be719924842a451",
+        "frame_states/update_0000850.npz": "d1490f79deacfb0b34bc1fd12af34cc77f30ca58791304ad857c29400fce5c14",
+        "frame_states/resource_0000850.npz": "848df907b3fb3e241ba06c75c5fdf787223736d43c3be8844b3f213ebad651cf",
+        "frame_states/update_0000875.npz": "7f24288069fc034ce7f007f043a94a4468cc9725e820b07d8d769ce978942965",
+        "frame_states/resource_0000875.npz": "690835d59cb54096bc3f7ac9a6220134a25b686681c139e587a4d7d26dd86562",
+        "frame_states/update_0000900.npz": "99a86cab43ebe327135e8c2cc1dba1078cea84c839cfe5e0e31ce334dd66a601",
+        "frame_states/resource_0000900.npz": "41ea556be77d8d1f7c73fb8108eca5cda34cd9079a070de73c0d9bd344580019",
+        "frame_states/update_0000925.npz": "338616128c1723efcbfe0531ce792d6cbe9f51e7b15c965712bd0b210b2bbba1",
+        "frame_states/resource_0000925.npz": "242b912afa6bed83a670e8b44c00c2727182c55902aad653450eedb13869eedb",
+        "frame_states/update_0000950.npz": "f840e13580bbbdb6bbd046eb18b4aaf85e18ecb32b367c8b59b8381f4e90e66f",
+        "frame_states/resource_0000950.npz": "14ea92500c4df95596307bedcad7a3c72edabb414723fdc4dd4324407a27e8cc",
+        "frame_states/update_0000975.npz": "33559924b00de9cbd0a7b035c21814866d6e836839d4bee499aa9877af862b17",
+        "frame_states/resource_0000975.npz": "d6eb2a01b37a88b33bfb520421516aa9740752def6e2409964c00a99a5bb87fd",
+        "frame_states/update_0001000.npz": "2a28a7f6953d582e7d01c9ad67fa99fb4579635caaa456c2a6e639d14bc1179e",
+        "frame_states/resource_0001000.npz": "3b2ded05633f92c64ca7239556c8afdd9135f5286c332efdb4077063c8a32c84"
+      },
+      "captures": {
+        "400": {
+          "embedded_completed_update": 400,
+          "occupied_cells_full_grid": 25385
+        },
+        "425": {
+          "embedded_completed_update": 425,
+          "occupied_cells_full_grid": 25231
+        },
+        "450": {
+          "embedded_completed_update": 450,
+          "occupied_cells_full_grid": 25068
+        },
+        "475": {
+          "embedded_completed_update": 475,
+          "occupied_cells_full_grid": 24385
+        },
+        "500": {
+          "embedded_completed_update": 500,
+          "occupied_cells_full_grid": 23983
+        },
+        "525": {
+          "embedded_completed_update": 525,
+          "occupied_cells_full_grid": 23582
+        },
+        "550": {
+          "embedded_completed_update": 550,
+          "occupied_cells_full_grid": 23428
+        },
+        "575": {
+          "embedded_completed_update": 575,
+          "occupied_cells_full_grid": 22869
+        },
+        "600": {
+          "embedded_completed_update": 600,
+          "occupied_cells_full_grid": 22722
+        },
+        "625": {
+          "embedded_completed_update": 625,
+          "occupied_cells_full_grid": 22368
+        },
+        "650": {
+          "embedded_completed_update": 650,
+          "occupied_cells_full_grid": 22946
+        },
+        "675": {
+          "embedded_completed_update": 675,
+          "occupied_cells_full_grid": 23034
+        },
+        "700": {
+          "embedded_completed_update": 700,
+          "occupied_cells_full_grid": 22961
+        },
+        "725": {
+          "embedded_completed_update": 725,
+          "occupied_cells_full_grid": 23047
+        },
+        "750": {
+          "embedded_completed_update": 750,
+          "occupied_cells_full_grid": 23048
+        },
+        "775": {
+          "embedded_completed_update": 775,
+          "occupied_cells_full_grid": 22920
+        },
+        "800": {
+          "embedded_completed_update": 800,
+          "occupied_cells_full_grid": 23402
+        },
+        "825": {
+          "embedded_completed_update": 825,
+          "occupied_cells_full_grid": 23603
+        },
+        "850": {
+          "embedded_completed_update": 850,
+          "occupied_cells_full_grid": 23579
+        },
+        "875": {
+          "embedded_completed_update": 875,
+          "occupied_cells_full_grid": 23739
+        },
+        "900": {
+          "embedded_completed_update": 900,
+          "occupied_cells_full_grid": 24376
+        },
+        "925": {
+          "embedded_completed_update": 925,
+          "occupied_cells_full_grid": 24052
+        },
+        "950": {
+          "embedded_completed_update": 950,
+          "occupied_cells_full_grid": 23904
+        },
+        "975": {
+          "embedded_completed_update": 975,
+          "occupied_cells_full_grid": 24393
+        },
+        "1000": {
+          "embedded_completed_update": 1000,
+          "occupied_cells_full_grid": 24382
+        }
+      }
+    },
+    "reversal/reverses": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118/local/reverses/run",
+      "label": "reverses",
+      "config": {
+        "steps": 1000,
+        "shape": 400,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 42,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.02,
+          "shift_interval": 125,
+          "shift_cells": 2,
+          "reverse_after_update": 500
+        },
+        "infra_decay": 0.0,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 100,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 1000,
+        "log_interval": 10,
+        "screenshot_interval": 25,
+        "max_screenshots": 41,
+        "save_frame_states": true,
+        "frame_state_format": "npz",
+        "log_resource_metrics": true,
+        "log_cell_events": true,
+        "save_initial_checkpoint": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "5dd579e45cd3e87d65ccdab7986e3a3e3b42081885c1e5f3c23669f82627f53e",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "7c3ceefce22206f3781fd6a10662588067230a34734145649c00a875385f1bd6",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "63862c53fc6f21f6d599875649ec1fbee64e6bfe762c20021e267cc14c2cc70d",
+        "meta.json": "14bedbaac178a803e8c7227ed878761c01bd844fcfc450d8933cd4ce01c010e2",
+        "frame_states/update_0000400.npz": "25361e986ffd0485d43f6c382888f6342b106af18e643d6ad5e0648bfe88c89a",
+        "frame_states/resource_0000400.npz": "6fd79268b9cb8dbef01360cd5016769b453c3e72621fa600cb5dd5616d772bef",
+        "frame_states/update_0000425.npz": "b43b725aa2449466c7ec7764bc175cf38c119393681f0d3d78f7387a91ead5af",
+        "frame_states/resource_0000425.npz": "756bd6a7ecbac18936e47be040fef7b231c5a22ccabcb9c0dccc63967e85ec5b",
+        "frame_states/update_0000450.npz": "1275686fb23b9c08f1a88301ab373c0140c4235534edbef66aaa583edb94b958",
+        "frame_states/resource_0000450.npz": "a2d2b9407b81a333b5c45daf01835193872b8ddbb55dd4e178666156268ff2ca",
+        "frame_states/update_0000475.npz": "01978a7df115471c6a811ccfe359fdb201f6f1d579e687bac1f951c09fb3cdef",
+        "frame_states/resource_0000475.npz": "6d88046b2fd3f0a75b12436a9df527fd0d3438ff30f911dba75bcc40bd169877",
+        "frame_states/update_0000500.npz": "c9f37470a19ee8d109ef0c903a1ede34e60d03946685466fd92c24ed1e7d776e",
+        "frame_states/resource_0000500.npz": "52b8d80c2f9e806706eebd26d263ef5d53e893b6b3438f6d3e0e2d1ea095dad6",
+        "frame_states/update_0000525.npz": "c8cf5c9fd1b8c8f115a6f7c13f5d2ec828f5130f787b771e39c44da1cda0f95d",
+        "frame_states/resource_0000525.npz": "1af322057ab4f0ace5152883326b483f8d161b6bd5c62d82d2bf30082221a48d",
+        "frame_states/update_0000550.npz": "5ac8ae0752fdb1c9e233b2871980c98500badad339df1b8852035e6f6d9d7331",
+        "frame_states/resource_0000550.npz": "0c6371d6394922858d22447f7e2e68e90506c4258dc73491ee3c9406036012b4",
+        "frame_states/update_0000575.npz": "ef28e8d41de47291fabff1741e5f9aebf9c2aee25027289742f81806736928ce",
+        "frame_states/resource_0000575.npz": "d352ed622a28d14f7ad473d32a2a02004fb89cc14c2decfd5018f09387e6880c",
+        "frame_states/update_0000600.npz": "2434158564c7d48558bed2f3717c88427f5916f094c97898f328b2eaaa24a4bd",
+        "frame_states/resource_0000600.npz": "dc23458f2aada167d01d04de3d5b5ae0509a862cc91582bcfb13853c0abc2f9e",
+        "frame_states/update_0000625.npz": "74a9c464489d187e25609694123a1bbcf212928d153008ae2cffa2d1e365cb4b",
+        "frame_states/resource_0000625.npz": "ceffc45272039d80d8f15cf7ed582b054f51c7dcf79cdc3384e47014400eed54",
+        "frame_states/update_0000650.npz": "e0950bde7bfc959a3a6884a2ff75f5eb578b913932afc2f55d6611074c082aca",
+        "frame_states/resource_0000650.npz": "b014010533a81b70b1d2665c74651120111567b3b8263665b972892cecb83274",
+        "frame_states/update_0000675.npz": "e7997f91b031a9091d0ae930b400b21a48482231e29c7f003fcf3baa5ecca64b",
+        "frame_states/resource_0000675.npz": "2fdf1e69faac7ecc7cb54d96f95a7427bdf620a336fd204601aff5b2010032ab",
+        "frame_states/update_0000700.npz": "89092337f9bc53c9281882863f69359955853afe4f9cb4131045a507f0d7616f",
+        "frame_states/resource_0000700.npz": "1396c84042f2ff68f76d24ef4c90e92ac35b44282ebe00a4a9e24a5584a7cbbc",
+        "frame_states/update_0000725.npz": "c23141a8c9f1e239dca3218f4b60b5788fb31c59fe98510a718b2491a81937a6",
+        "frame_states/resource_0000725.npz": "46ed698c0a713a4e235c6afa9e162077c6afa94190ed8196369d87caaaba0086",
+        "frame_states/update_0000750.npz": "ab3e70af2ad15dc9bd1466102451643ed19abc30f117c14181ce400aa93212c5",
+        "frame_states/resource_0000750.npz": "81d105f895f8c961ec37e214e6855607eafb749d90e44be55e7aa79ef2a065a7",
+        "frame_states/update_0000775.npz": "1cd52fca69a4ff0a83b5b570b9a9f4d8b78be02aa26dba29440b333656046b0e",
+        "frame_states/resource_0000775.npz": "c86be89f00889d4930bb81a544ebdceabba35950377119d8542a5213ef0f7325",
+        "frame_states/update_0000800.npz": "98e9cb0c5f1fd2ade5ecf0eb44d5b9d4d5622059e78e4f2d3997d3e97b27eeca",
+        "frame_states/resource_0000800.npz": "d6f950a0b5bb59a811e9ff88fa244a5212ae10027d1a2ff1f4767fa27b23d848",
+        "frame_states/update_0000825.npz": "364512b6458e1c25689e34bf63a45003bc600fc1bce47e03e359209a7e4c98a3",
+        "frame_states/resource_0000825.npz": "f4e65c0e6a265d4a2c22522ea45e55f4695641ce0ec000924efa2002fb744bc3",
+        "frame_states/update_0000850.npz": "bdef562190d9948e899bccbac5e072075d3b83223dba3c72492bb7a107cc9481",
+        "frame_states/resource_0000850.npz": "549586ced05df12f6e3849d6b50bbc0a5022aa706e6f80ef0dea07a136c50d76",
+        "frame_states/update_0000875.npz": "4ee0b25e84231714d2a01eae2c7474904b238b595d02a11c60846c379ec84250",
+        "frame_states/resource_0000875.npz": "d77ae4f6d1f09feb8a91f5841e8aba792a689f15f4045284b6ca7f3674f58b9d",
+        "frame_states/update_0000900.npz": "6090e1e91b3a9427987660faf46ff9b2e699c8c1d963be2373ed3824affde988",
+        "frame_states/resource_0000900.npz": "d181e6789ccb8308746d204187a2500edb21fb55b93bfc9d4d3c3802a9224806",
+        "frame_states/update_0000925.npz": "8058d44c3e9cc7881674a7ffd962bb15d5a02630d32741423d155304d952a77f",
+        "frame_states/resource_0000925.npz": "255390cb368b5c33efa61e7fe9073f2631a1f059e28874bc20e034f84f47fab9",
+        "frame_states/update_0000950.npz": "5e1d86bc3ad3ac84ca85ed9f471f6864fcecd30e5177ec3fd8eac04c27ecc31d",
+        "frame_states/resource_0000950.npz": "0dfe23665bd0ec1eee0609af7c625ab426648a7e391dfc0b0a55d91f3b0e9849",
+        "frame_states/update_0000975.npz": "ff2e1810278d1610c8c033d6993109682c455c7a73373765945d1d9e8c8dc3c6",
+        "frame_states/resource_0000975.npz": "ca5174bc7c47dd6c10c589e800c259f74d6d720028f950c90ed230e6cf2ef9cc",
+        "frame_states/update_0001000.npz": "692b897e9d324b0a6c22ba661383a504bab0933c5265b6d41f395d524e67aca8",
+        "frame_states/resource_0001000.npz": "903f99d52e79d3b5550a33c7dde4d55fddc0e620c76ebe2af02be756ff8e2b8d"
+      },
+      "captures": {
+        "400": {
+          "embedded_completed_update": 400,
+          "occupied_cells_full_grid": 25385
+        },
+        "425": {
+          "embedded_completed_update": 425,
+          "occupied_cells_full_grid": 25231
+        },
+        "450": {
+          "embedded_completed_update": 450,
+          "occupied_cells_full_grid": 25068
+        },
+        "475": {
+          "embedded_completed_update": 475,
+          "occupied_cells_full_grid": 24385
+        },
+        "500": {
+          "embedded_completed_update": 500,
+          "occupied_cells_full_grid": 23983
+        },
+        "525": {
+          "embedded_completed_update": 525,
+          "occupied_cells_full_grid": 23582
+        },
+        "550": {
+          "embedded_completed_update": 550,
+          "occupied_cells_full_grid": 23428
+        },
+        "575": {
+          "embedded_completed_update": 575,
+          "occupied_cells_full_grid": 22869
+        },
+        "600": {
+          "embedded_completed_update": 600,
+          "occupied_cells_full_grid": 22722
+        },
+        "625": {
+          "embedded_completed_update": 625,
+          "occupied_cells_full_grid": 22368
+        },
+        "650": {
+          "embedded_completed_update": 650,
+          "occupied_cells_full_grid": 22944
+        },
+        "675": {
+          "embedded_completed_update": 675,
+          "occupied_cells_full_grid": 22887
+        },
+        "700": {
+          "embedded_completed_update": 700,
+          "occupied_cells_full_grid": 22708
+        },
+        "725": {
+          "embedded_completed_update": 725,
+          "occupied_cells_full_grid": 22645
+        },
+        "750": {
+          "embedded_completed_update": 750,
+          "occupied_cells_full_grid": 22921
+        },
+        "775": {
+          "embedded_completed_update": 775,
+          "occupied_cells_full_grid": 22975
+        },
+        "800": {
+          "embedded_completed_update": 800,
+          "occupied_cells_full_grid": 23050
+        },
+        "825": {
+          "embedded_completed_update": 825,
+          "occupied_cells_full_grid": 23341
+        },
+        "850": {
+          "embedded_completed_update": 850,
+          "occupied_cells_full_grid": 23157
+        },
+        "875": {
+          "embedded_completed_update": 875,
+          "occupied_cells_full_grid": 23117
+        },
+        "900": {
+          "embedded_completed_update": 900,
+          "occupied_cells_full_grid": 23421
+        },
+        "925": {
+          "embedded_completed_update": 925,
+          "occupied_cells_full_grid": 23446
+        },
+        "950": {
+          "embedded_completed_update": 950,
+          "occupied_cells_full_grid": 23056
+        },
+        "975": {
+          "embedded_completed_update": 975,
+          "occupied_cells_full_grid": 22976
+        },
+        "1000": {
+          "embedded_completed_update": 1000,
+          "occupied_cells_full_grid": 22928
+        }
+      }
+    },
+    "seed_101/hand": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_101/hand/run",
+      "label": "hand",
+      "config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 101,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 25,
+          "shift_cells": 4
+        },
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "save_frame_states": true,
+        "log_cell_events": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "a57a6aee36ee00ec2b59e641aedc71edd17f43711f7f22f0c944aca1cda172c0",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "0a81d7d28b984543bb6d9d482b2b6e09b73fc77e462d36156ced2d4b6870897a",
+        "meta.json": "dd9c64580d668b967b6e3653152ddb8d5909f8278b88ef3fff4409e477d4259b",
+        "frame_states/update_0000000.pt": "5861345dc69fd345314911d0d49b73e318d316c234c644ca2cb8bcf604278637",
+        "frame_states/resource_0000000.pt": "d6c84d9b26f8af0f60e56f4dc670daf92358d9902ffb8114f689d0919ba38535",
+        "frame_states/update_0000020.pt": "cce0e7e3fda250779914d9cecef46188f752da712feb847ba472ed54b8c8e6fa",
+        "frame_states/resource_0000020.pt": "43ad351d041f36d8b43c93f00e2ba17ad7abef27730bf7bd2d33c6d587467ed0",
+        "frame_states/update_0000040.pt": "eb7a6ec845899a2526ef1f1e67bb7ef8c3e42357c055ba45b2fde62b45514518",
+        "frame_states/resource_0000040.pt": "bf84a52073d4438dde2a9eb74b7ac10e498257e2f5ef11746dcc7d4720b02ed1",
+        "frame_states/update_0000060.pt": "adea14dc3dd5bfcd545e030830dd3fa20e0d9f3ea3545bc44f956b67ed410d40",
+        "frame_states/resource_0000060.pt": "95b2edf8d3c1a09c972a0decc3f8bc3e4f4de8d8ae8f36e51d2e139982fba054",
+        "frame_states/update_0000080.pt": "e540e57454463f3c294c6b573c43cd1e4710ae6cf38423e5311a220ffe465dfc",
+        "frame_states/resource_0000080.pt": "fc5745b6da417159862331efe9d7ebdf6c58416e6d5c0422eb7ab0392ce8424e",
+        "frame_states/update_0000100.pt": "0da04781d6590e352a3a6fafa644a8dd4a7d1ca96091069de8f9dbf28f81983d",
+        "frame_states/resource_0000100.pt": "5b21eb8714c7d32f18c3d3a1fab95d06fdd5120e5658a9633e03126fb36bd653",
+        "frame_states/update_0000120.pt": "6e8c7dec393f84a04e6ba9e6ae6100636a77c9f1e29351d67a7b7d93278880f6",
+        "frame_states/resource_0000120.pt": "b183556fb542050e7d76adc6ffb9815563e6d956ddddfc501909be5afddc2317",
+        "frame_states/update_0000140.pt": "e6e83f7f4b4fce1a3c7f76b0aeca1d621505b5c983ce259f117a41f6f46fe233",
+        "frame_states/resource_0000140.pt": "032ff56387e169bcf8624907a5cc1f12d3292beb23bc9e11c090a930e90308b2",
+        "frame_states/update_0000160.pt": "00779192895b534f2914bfcfaeee654326ddc9908a7ad1aff12bdc423a6f946e",
+        "frame_states/resource_0000160.pt": "39fb0ca3d30af5c2283babc44a2f696338f45b2fa5ae01236b1ed3be315bec2a",
+        "frame_states/update_0000180.pt": "8422e25e864c75836746c1f2878796898a50b3e619fa27011429a7a46c9064b7",
+        "frame_states/resource_0000180.pt": "8d978bc063b75c0685d2158ff094138fdf6ea8c7e43d011339fe85cd8f77bd98",
+        "frame_states/update_0000200.pt": "89eda26744a0d66ea9ffeaec400811e41dbe0594bbcade1a918e4049697d6cab",
+        "frame_states/resource_0000200.pt": "651f356edd509b1f18782cbeb62481be6c6a907d710b9e765089ace2cafec7e5"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 440
+        },
+        "20": {
+          "embedded_completed_update": 20,
+          "occupied_cells_full_grid": 360
+        },
+        "40": {
+          "embedded_completed_update": 40,
+          "occupied_cells_full_grid": 459
+        },
+        "60": {
+          "embedded_completed_update": 60,
+          "occupied_cells_full_grid": 487
+        },
+        "80": {
+          "embedded_completed_update": 80,
+          "occupied_cells_full_grid": 372
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 358
+        },
+        "120": {
+          "embedded_completed_update": 120,
+          "occupied_cells_full_grid": 301
+        },
+        "140": {
+          "embedded_completed_update": 140,
+          "occupied_cells_full_grid": 301
+        },
+        "160": {
+          "embedded_completed_update": 160,
+          "occupied_cells_full_grid": 371
+        },
+        "180": {
+          "embedded_completed_update": 180,
+          "occupied_cells_full_grid": 375
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 347
+        }
+      }
+    },
+    "seed_101/selected": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_101/selected/run",
+      "label": "selected",
+      "config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 101,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 26,
+          "shift_cells": 6
+        },
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "save_frame_states": true,
+        "log_cell_events": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "a57a6aee36ee00ec2b59e641aedc71edd17f43711f7f22f0c944aca1cda172c0",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "4e9444d7a82a01ddda889cac13c84708eecdbe9972ae612dcfd22d7907c9e4d9",
+        "meta.json": "8a4a81488734ce4dd8a775c594fcf47f62e69930c46dd8924aaf9b7ffc0bd767",
+        "frame_states/update_0000000.pt": "5861345dc69fd345314911d0d49b73e318d316c234c644ca2cb8bcf604278637",
+        "frame_states/resource_0000000.pt": "d6c84d9b26f8af0f60e56f4dc670daf92358d9902ffb8114f689d0919ba38535",
+        "frame_states/update_0000020.pt": "cce0e7e3fda250779914d9cecef46188f752da712feb847ba472ed54b8c8e6fa",
+        "frame_states/resource_0000020.pt": "43ad351d041f36d8b43c93f00e2ba17ad7abef27730bf7bd2d33c6d587467ed0",
+        "frame_states/update_0000040.pt": "05c2fa2d3e0d761b5f52760f49cbe468a38c5fb47ee4581e84967bccd4fcc6af",
+        "frame_states/resource_0000040.pt": "6070a3b8f59236144dba0de1c587ba9273a1867d023fa981a2042db301c8a99f",
+        "frame_states/update_0000060.pt": "3e1e75d8d83967256bbe97abc1619ffb37914ea15bed1d887db096aa02d3c78c",
+        "frame_states/resource_0000060.pt": "14554f11e74cc3724a6d287a41b1548ff1966074e5702b38c97fa1d79c540dfc",
+        "frame_states/update_0000080.pt": "41dffe7ebdd2194dc336a6e5493225420cd68da4bfe9dbf573ea090fa9ef4e7a",
+        "frame_states/resource_0000080.pt": "ba996646193d17031103efe00d45a35fc25cd5466b55dafed36827e45afd605a",
+        "frame_states/update_0000100.pt": "6b6c5159b34e9560bedb89a66f5dcfefb51a91501d0b6680dbb0b8170dd70804",
+        "frame_states/resource_0000100.pt": "04db3e0c7f75d4c9f861f65a8469a8571c060e96daf8a1687237f70a82e410c8",
+        "frame_states/update_0000120.pt": "236d275719a7915a2c37378cfe62c11a7062632853483fadad8cd8d10ba929ab",
+        "frame_states/resource_0000120.pt": "65869a792bcf09518c11e8eb5a36e47a325a7da0970b9466a9d85c642fcf9e9a",
+        "frame_states/update_0000140.pt": "1a809551a4e00f490ce3d8258902156838bb2349f6890bfd64a3ceeaa5befcdf",
+        "frame_states/resource_0000140.pt": "c2b4f74febb59fee1a0ebef25530a605f0a0785385b3f6bddcf14ec615a907cd",
+        "frame_states/update_0000160.pt": "eeceb2885a867881d90ea86017656e7c0f185bd315aaee3a70b7a4874d5c2ad7",
+        "frame_states/resource_0000160.pt": "09e270d3c86ef9325e10cd6fcba50439ddc7aa432f680781d8377edd08daaee7",
+        "frame_states/update_0000180.pt": "e413496ffa406e67ecea0ff3a38a7fd29aeeb7d7a578dcd577b669ab25b2b7fe",
+        "frame_states/resource_0000180.pt": "3c9e3af44877abf2dba23d55d7b6ec1046935e996c7b8ea55a41322f1cd271a0",
+        "frame_states/update_0000200.pt": "0c1226810203093bb1bff3b1760f73bc829c5c4093dea411dda1cccce1ad133e",
+        "frame_states/resource_0000200.pt": "e1001ad17bb569575096b0896bdc43ab83a556fc7bd72659114a114649bd0b67"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 440
+        },
+        "20": {
+          "embedded_completed_update": 20,
+          "occupied_cells_full_grid": 360
+        },
+        "40": {
+          "embedded_completed_update": 40,
+          "occupied_cells_full_grid": 445
+        },
+        "60": {
+          "embedded_completed_update": 60,
+          "occupied_cells_full_grid": 492
+        },
+        "80": {
+          "embedded_completed_update": 80,
+          "occupied_cells_full_grid": 428
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 356
+        },
+        "120": {
+          "embedded_completed_update": 120,
+          "occupied_cells_full_grid": 342
+        },
+        "140": {
+          "embedded_completed_update": 140,
+          "occupied_cells_full_grid": 357
+        },
+        "160": {
+          "embedded_completed_update": 160,
+          "occupied_cells_full_grid": 359
+        },
+        "180": {
+          "embedded_completed_update": 180,
+          "occupied_cells_full_grid": 384
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 350
+        }
+      }
+    },
+    "seed_202/hand": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/hand/run",
+      "label": "hand",
+      "config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 202,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 25,
+          "shift_cells": 4
+        },
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "save_frame_states": true,
+        "log_cell_events": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "a57a6aee36ee00ec2b59e641aedc71edd17f43711f7f22f0c944aca1cda172c0",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "a79e59af81eff248b7c92918ff0bcbf3cb9e0f0248f119b2196b4dcb649f53e5",
+        "meta.json": "be2f8f82233d7b0ca80e17639d6dc2d09e13a60250e54a9067552c973ef034c9",
+        "frame_states/update_0000000.pt": "ecf596f9a7ffff418e9ab3072964cc42d3760706ec314506f813fa467d9a17d6",
+        "frame_states/resource_0000000.pt": "d6c84d9b26f8af0f60e56f4dc670daf92358d9902ffb8114f689d0919ba38535",
+        "frame_states/update_0000020.pt": "6f8f8da5aca204648d4683ce066e6ebe1ad41602196c550d91e98a6a2269ddeb",
+        "frame_states/resource_0000020.pt": "53cd35e0236eac877cbace95947925a432cda6b2ec16d21c999d8df19b8d7928",
+        "frame_states/update_0000040.pt": "5bcaa56eb6a1c50f7a771ab331a76274789d4e5a009f45deb46a4781b19bb48a",
+        "frame_states/resource_0000040.pt": "9d298d75e8dd934b84d3f9a3ab205fbcf116527b1243d4b6d5b0213bbbf03cfc",
+        "frame_states/update_0000060.pt": "16e4f57edecc03bf042312eb0720fa7949104918a5f6eff222c4e2e55afa1685",
+        "frame_states/resource_0000060.pt": "681fdcad939ad8e2708dcbd2496158a862c55cacfaf6907e5d88eab67fee68d9",
+        "frame_states/update_0000080.pt": "8da707d4d866eec7da94bec614d76c7c8e9b19aa817ef282bf858ae45684f257",
+        "frame_states/resource_0000080.pt": "26be98dfc59505dde176648d2b87c7b19e7fb5f11cab52fe06a6577d8c3e59ab",
+        "frame_states/update_0000100.pt": "c627c0207d15efa71b431226ffb7223af9de09db05bf044dbc02ebdc15b9a46a",
+        "frame_states/resource_0000100.pt": "1b381e405c3011f6ac7028f9e71ebe27242474934fdd8d4ad68efe6867a36613",
+        "frame_states/update_0000120.pt": "fd398b2c5b82204a8960e0a65f84b0e53522936d3bff217b72e7b94302161c7d",
+        "frame_states/resource_0000120.pt": "dbffca2880783e97d6db86ab4ec5ea65d03396ea9e9c721d7eba4d5109968ef2",
+        "frame_states/update_0000140.pt": "7b5e67075f68473254fca0149280236ae8f35a8546d14f754ddd4d417c5bbe4d",
+        "frame_states/resource_0000140.pt": "6b333f01036e4b7906271c37c82491190a03bae24a712c4cd21b1f69c162dc45",
+        "frame_states/update_0000160.pt": "ed72aa6112a03de5cb1e94fc3c6d798ace91ebb6b5b3054db1fb35085128418c",
+        "frame_states/resource_0000160.pt": "063ee9a20fa9ed51f9cea92ca0c11911c1107021d3c55ade5aaf99c2099a9e3a",
+        "frame_states/update_0000180.pt": "5d46a132c9015515d0a700c8011bc8df57d3654987b360c752c6f189070f2854",
+        "frame_states/resource_0000180.pt": "a8aa65594bb54c78d23506de1a10d37ad6a47f07a5a4f62bad2d26f65f11e78f",
+        "frame_states/update_0000200.pt": "530ff4b6753361bcf5975b913c7ca6e8abd0e39b17ff2010bed3ab23bdd8f8c7",
+        "frame_states/resource_0000200.pt": "70c255bdef80aedcc79f8b335cfcc7f89e86043f5b1e9e38eeee6a847dae5d49"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 458
+        },
+        "20": {
+          "embedded_completed_update": 20,
+          "occupied_cells_full_grid": 387
+        },
+        "40": {
+          "embedded_completed_update": 40,
+          "occupied_cells_full_grid": 538
+        },
+        "60": {
+          "embedded_completed_update": 60,
+          "occupied_cells_full_grid": 644
+        },
+        "80": {
+          "embedded_completed_update": 80,
+          "occupied_cells_full_grid": 862
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 976
+        },
+        "120": {
+          "embedded_completed_update": 120,
+          "occupied_cells_full_grid": 1022
+        },
+        "140": {
+          "embedded_completed_update": 140,
+          "occupied_cells_full_grid": 1103
+        },
+        "160": {
+          "embedded_completed_update": 160,
+          "occupied_cells_full_grid": 1116
+        },
+        "180": {
+          "embedded_completed_update": 180,
+          "occupied_cells_full_grid": 1143
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 1192
+        }
+      }
+    },
+    "seed_202/selected": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/selected/run",
+      "label": "selected",
+      "config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 202,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 26,
+          "shift_cells": 6
+        },
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "save_frame_states": true,
+        "log_cell_events": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "a57a6aee36ee00ec2b59e641aedc71edd17f43711f7f22f0c944aca1cda172c0",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "55931f46e6ce582629ae64a5a94ebc3631df7797ce8bdb721b14fba80641ebea",
+        "meta.json": "523bd8686c77c6582cf55fa0e2121ed9806fb5dc7dbbacd5a5076cd9b269e3e1",
+        "frame_states/update_0000000.pt": "ecf596f9a7ffff418e9ab3072964cc42d3760706ec314506f813fa467d9a17d6",
+        "frame_states/resource_0000000.pt": "d6c84d9b26f8af0f60e56f4dc670daf92358d9902ffb8114f689d0919ba38535",
+        "frame_states/update_0000020.pt": "6f8f8da5aca204648d4683ce066e6ebe1ad41602196c550d91e98a6a2269ddeb",
+        "frame_states/resource_0000020.pt": "53cd35e0236eac877cbace95947925a432cda6b2ec16d21c999d8df19b8d7928",
+        "frame_states/update_0000040.pt": "ebe94c5719ed206bb178228ea35a53c7adfcc2903e634a9466a7a0dc920bbfea",
+        "frame_states/resource_0000040.pt": "28a64440329f418d7b13cab2ab09721460ed944a304ef1db947110a6bb5908cb",
+        "frame_states/update_0000060.pt": "eddffbadf119b1e5fecda878b23311550fbb9fbfb0702b15afecd73a3f232085",
+        "frame_states/resource_0000060.pt": "f163901f84e7c606ab9dca393d345e5ea4ad87665bd11b1926e7c2b20133d8b8",
+        "frame_states/update_0000080.pt": "13e8d5935083c330e1d5371cf4e56bd9ba7440a050a0fd2976930584e5495202",
+        "frame_states/resource_0000080.pt": "8dedfb71f532d2b950664b4b6368c7cac4cc0f4e84950fc3e8cf149c27c9b486",
+        "frame_states/update_0000100.pt": "c12d767b84b42cadf528771debf28e30e289ca67bad9a718925c3d2d89f19afe",
+        "frame_states/resource_0000100.pt": "a2a916c3d4ee7857bdbb40e44ef9f1cf324ae6c8893d84af9e4d707cfc636dc1",
+        "frame_states/update_0000120.pt": "10c042d8d535288f999a7754ea89b70882dcba91e911602cf353bc711f10969e",
+        "frame_states/resource_0000120.pt": "83a155b6e31bea92352483cfee1e89e52415c57f202c7d40eb44f554f98d83e1",
+        "frame_states/update_0000140.pt": "0e228d65baa163f14252938cde2ad87793cf340a112411d106759d08989cab85",
+        "frame_states/resource_0000140.pt": "c5b83f887f6a3cf17d1be1af00639c81722946244064b756e816907951b4e4cd",
+        "frame_states/update_0000160.pt": "6ec6146bf5899084ca37da9b9c61651214fdd709e880ad6dd2efc7cab7484b04",
+        "frame_states/resource_0000160.pt": "4af1833105c1256c8ded5206a9b6b612491abc6a44fc8eafc2166dd898ca4cd1",
+        "frame_states/update_0000180.pt": "e6c5fe7b458347c952005c4eb8f1cef9e5d45121e2fdb773b6a944a5582dec64",
+        "frame_states/resource_0000180.pt": "7a5dd8b9b368967822c4d3c2f1cfb1efb82130a565ae9ea865d40a87e8e289f9",
+        "frame_states/update_0000200.pt": "2a515091c5fe291af2a89f6c67abc2a1f094b1871220bf930ac3886dc3bb1515",
+        "frame_states/resource_0000200.pt": "02e32ce48e7bad69f1948324604e5d9f132fe9c3ac34ae9f88200f88dcc28586"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 458
+        },
+        "20": {
+          "embedded_completed_update": 20,
+          "occupied_cells_full_grid": 387
+        },
+        "40": {
+          "embedded_completed_update": 40,
+          "occupied_cells_full_grid": 501
+        },
+        "60": {
+          "embedded_completed_update": 60,
+          "occupied_cells_full_grid": 611
+        },
+        "80": {
+          "embedded_completed_update": 80,
+          "occupied_cells_full_grid": 849
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 946
+        },
+        "120": {
+          "embedded_completed_update": 120,
+          "occupied_cells_full_grid": 989
+        },
+        "140": {
+          "embedded_completed_update": 140,
+          "occupied_cells_full_grid": 1122
+        },
+        "160": {
+          "embedded_completed_update": 160,
+          "occupied_cells_full_grid": 1079
+        },
+        "180": {
+          "embedded_completed_update": 180,
+          "occupied_cells_full_grid": 1178
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 1257
+        }
+      }
+    },
+    "seed_404/selected": {
+      "run": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_404/selected/run",
+      "label": "selected",
+      "config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 404,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 26,
+          "shift_cells": 6
+        },
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "save_frame_states": true,
+        "log_cell_events": true
+      },
+      "simulator": "NEAT Coralai coral_dev",
+      "simulator_provenance": {
+        "schema_version": 1,
+        "source_sha256": {
+          "coralai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/channel.py": "38c68c7197810b50b169cdc4c9c2d663830b82d8e3818dd5468f0c556ac6b24a",
+          "coralai/checkpointer.py": "8e2f9fe5eec450c2c422efbd6f2d70187b4e332092d5e65a1454aa23526e666a",
+          "coralai/dependencies/PyTorch-NEAT/examples/adaptive/main.py": "8f7b913f6c39ce30bf6f8d745a94490794fa434e3a41a219d4ddc26bd7adec50",
+          "coralai/dependencies/PyTorch-NEAT/examples/simple/main.py": "81e08b3cfd91180859d536f0ef92a6c5d2c57c0188476a4de73a835a09dea336",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/activations.py": "e1a5a0c5f73486492502cd6a7efeaf28e5f114292e70be485ec85bce014b436a",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_linear_net.py": "e9d2efa25dc5c705169ebad9c9b0ca9b5af679d4f5e70262f5be30627e084ae0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/adaptive_net.py": "9b9d72f9798817c3351a8d76cd0d773b19a1520727114da6de80c259089662ab",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/aggregations.py": "860efde4fb98f67c3813c33dee77cca63de2378715176578c827df4cbd4e60e0",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/cppn.py": "6cc613e56b443b84f919e86620ef81a91a1e91b637f3ea91cded31686d6de27d",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/dask_helpers.py": "c95c4608a4200b1a21ebc9467092184f9bf70d6c19ba93e167a5fb67e29b861e",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/linear_net.py": "179d9124ea02b2789578c44677e0dbd3c969c680ad3a693bb2da3d1c4fc061a9",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/maze.py": "ab393da2873f8685c98b6b34019617ef096aad26c8031039690c50a1eb612ab8",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/multi_env_eval.py": "676e9cbb7294148a856bf46cfee19acc416c3d5b312939cf665fb17c791cd142",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/neat_reporter.py": "2419866cb8064219e2fb266ca5b5a424de392901861395b4c3b5c1d39318fc56",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/recurrent_net.py": "9ad3e3ef3f771d3d6661f22177810952db17e4eb4a2d7762de32ddf302e6c7b2",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/strict_t_maze.py": "0f2c1831a8f3d005884e55db0e1cbb8c89b44379fc5b20b29e0eecedfce1f0a1",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/t_maze.py": "0681d14e1dc3d27f386772ed56abfbb1abe436a5b1893aace7fb0b0c29e7b595",
+          "coralai/dependencies/PyTorch-NEAT/pytorch_neat/turning_t_maze.py": "7e66e1ae2dfbd25036af3122d11d282a66ead087e7dc71c7b751e4b0078e38cc",
+          "coralai/dependencies/PyTorch-NEAT/setup.py": "05e8c5e07b988b12f421a28c882d90f233d6d7fcc2700e1a64c84cdd37d6a071",
+          "coralai/dependencies/PyTorch-NEAT/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_adaptive_linear.py": "8a4b1e99865ebc53ab448c6b59da9430d95dab7837432ca0de9ded78fe37384c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_cppn.py": "f92d349aa0e6fdc453ffccd5fe832921aef9eb4f9fa33916b7eba3c4a1f3a3de",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_maze.py": "67dbcfe8023b6b829fee79224d716c21e5604210eb9fa2440cbf8ff06e361904",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_multi_env_eval.py": "e8a3179968c10320b2ab3b24f4bf1eb0f91a72b5ded751a41cd46902d000105a",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_recurrent.py": "d5114603084f2b982043aca040f20c8291c2f2ca38cf87c6baece7492129a4eb",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_strict_t_maze.py": "6c5fb114e85fa4ba4a8340abf7fca29eb73c40fbee5b1222b0bc1a927db6ab2c",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_t_maze.py": "9579f027a3f13e4b8bac4083d155f4aff4c9a794e0670ea4a1bd2a56a26a4392",
+          "coralai/dependencies/PyTorch-NEAT/tests/test_turning_t_maze.py": "fc4f333165b92633a8e4c83c2394db824a36016e51f5ff72349b21afd815afb2",
+          "coralai/environment.py": "459e3cf8a51991c68e50f81a4b745c23c20d94ede1398b8ad26f137a13923434",
+          "coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+          "coralai/experiment.py": "0291b3e5df9a5f570a33bbaabe95bf5348f26e4f042027b53fefa051b3f78c4a",
+          "coralai/nn_lib.py": "fc0588673472d6df08f7d6244002e8a229bc8cc477b6cd55b842640edc8d8d7e",
+          "coralai/provenance.py": "956536e00da188ada1847e14030a184891d8c4042ffa0ecf7ea2b953a813a2dd",
+          "coralai/replay.py": "293c1f6a2a3eb42803c89b89643f38a8889ab30097d150f400c2eccefbf0ba24",
+          "coralai/replay_utils.py": "095febcf36009084ac589824f1e39a0e74c3ad184b463cd1d4cc1ea1c4663556",
+          "coralai/substrate.py": "f019b64a54a8d55794ba354f2651d898df8c56aced501eeeb62d6da88f9c1a0d",
+          "coralai/substrate_index.py": "5f1cd6851942e7d0560d9c774efe92c135ef4fa6600e68e1d4bb734b2e5174e9",
+          "coralai/utils/ti_struct_factory.py": "12259559fc6d27e0439667dff6bc243f3b0fcd11a372afc6f564727d5912cae2",
+          "coralai/visualization.py": "ceac6695dff5f72aa1157a5cdbb3f872eefd29b1f4d3dd3fd251db2a74393086",
+          "experiments/coral_dev/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "experiments/coral_dev/cell_events.py": "653e28b37d45c05e7536a348df964c49ea2738e9694b08e9ecb250ea8c649f27",
+          "experiments/coral_dev/environments.py": "03d23128c820127d3fc3c839da87b43dc46b98cc5bebed09bf4165e1d52eb92b",
+          "experiments/coral_dev/evolution.py": "acffa23f748d172fbbb420081c03843d02bb7ab8816a380ed4118ea8388878cd",
+          "experiments/coral_dev/experiment.py": "86408eee6795fd3d112f27ee112d274fb03c503ead835e2d3344f55def8b96ff",
+          "experiments/coral_dev/headless_coral.py": "a57a6aee36ee00ec2b59e641aedc71edd17f43711f7f22f0c944aca1cda172c0",
+          "experiments/coral_dev/neat.config": "a1f39a6254e9f21ee802ce79f71158776e7837bb475e254c1d28d1080bb16a8d",
+          "experiments/coral_dev/physics.py": "811bd13c2c8b8ceeb35cda757f0da4fc2852c5550bd78c3bd9a254f768b5c966",
+          "experiments/coral_dev/run.py": "b31ac66a8bd5d50cb5b18e511f892d95609446a7b3debcca64951d021dd726a3"
+        },
+        "package_versions": {
+          "torch": "2.7.1+cpu",
+          "taichi": "1.7.4",
+          "neat-python": "0.92",
+          "numpy": "2.2.1"
+        },
+        "python_version": [
+          3,
+          11,
+          18
+        ]
+      },
+      "input_sha256": {
+        "config.json": "682c81602089af9e3fd0379e70ec10f8b915542ea3de89360a5240a24bd7c1cd",
+        "meta.json": "567046a8274de58717868962e816e8c1905a130928d812b94ae1f25b6fd0282c",
+        "frame_states/update_0000000.pt": "9257460edcee2568944f3309d1f3ffbef479e204130bc19b9a14814f04f973bf",
+        "frame_states/resource_0000000.pt": "d6c84d9b26f8af0f60e56f4dc670daf92358d9902ffb8114f689d0919ba38535",
+        "frame_states/update_0000020.pt": "3058fb1568b9a08210a72869e4cecc10a694047d15bd5d0584278e154e037c26",
+        "frame_states/resource_0000020.pt": "2531d58cea564d511ad1935aeaf2f31d1d6be1339df1523b077621ed60d70dcb",
+        "frame_states/update_0000040.pt": "ffcf93981887dbf2225ed009c85e627e50223063248545cfb52a89e8f94644d6",
+        "frame_states/resource_0000040.pt": "5c63a2b76359baeacaa32d4aed2fcc07f908593dc34e1be5db25018e32b5e4cb",
+        "frame_states/update_0000060.pt": "6f956808f177dd85ba227451612ff5fbed5d2cfd3b4d77e839606713f480d759",
+        "frame_states/resource_0000060.pt": "8cea1d56a7bd76663668fdfb7def72827fdf242b99573014d33268d30d5589eb",
+        "frame_states/update_0000080.pt": "c018c66d51c0d92a9682970cead0f5ca69c1b158f2c37efd375d5646a7cf5593",
+        "frame_states/resource_0000080.pt": "2ae79bb7a16607fbeb147a0d7655be208783c16832bd8449994e870593e8a49a",
+        "frame_states/update_0000100.pt": "ff52587d127fd0bb41567d46da7f60486af64dd65280a5b10343e491b8387cba",
+        "frame_states/resource_0000100.pt": "d80eca3e8dc1805eb518876e086376b1b3b9528c573572bcd980582985033af2",
+        "frame_states/update_0000120.pt": "b7c6aa46313f9c96aed87cddac6c8f6d89d9faf6b03776b25004da7688176af0",
+        "frame_states/resource_0000120.pt": "ba84e503af9df621784c0732252e931428b6e5a1a7a6e9795fc1d1c2c2dbb956",
+        "frame_states/update_0000140.pt": "7197aa0969b7523f6b38c3ed4c31a0918274ec4a9679da29cff4e15fdec463d4",
+        "frame_states/resource_0000140.pt": "ffcc1cf87b34a651c9dcd026dfb751bbe0c668d452a207b23e059d6ebebcf952",
+        "frame_states/update_0000160.pt": "e1c4bcc1692dbef6a13050a57140d4a0c735ab0ba6c856ea81b1f57e88493af7",
+        "frame_states/resource_0000160.pt": "9ae8801cbe21b353e62b1ac011d10f8fc5209de3236ed7bf352839dd6526844e",
+        "frame_states/update_0000180.pt": "8a3b7e07797c2c22fea8fd94abd4725b6517a8d498fef8cc1df7891d638a5309",
+        "frame_states/resource_0000180.pt": "9be5554d946bd158a13918199ac6d388641b792172945c8e5c801255c1ed74b9",
+        "frame_states/update_0000200.pt": "089ed6b2ec11405378a50dfc7badf6f6afc68be86fdf633cb246b813d8650661",
+        "frame_states/resource_0000200.pt": "19ab9dfba3a8e9d0796a22b7254aae5cc6f7cd35d7e82195833c4fff3acfb726"
+      },
+      "captures": {
+        "0": {
+          "embedded_completed_update": 0,
+          "occupied_cells_full_grid": 422
+        },
+        "20": {
+          "embedded_completed_update": 20,
+          "occupied_cells_full_grid": 637
+        },
+        "40": {
+          "embedded_completed_update": 40,
+          "occupied_cells_full_grid": 1086
+        },
+        "60": {
+          "embedded_completed_update": 60,
+          "occupied_cells_full_grid": 1125
+        },
+        "80": {
+          "embedded_completed_update": 80,
+          "occupied_cells_full_grid": 1250
+        },
+        "100": {
+          "embedded_completed_update": 100,
+          "occupied_cells_full_grid": 1408
+        },
+        "120": {
+          "embedded_completed_update": 120,
+          "occupied_cells_full_grid": 1388
+        },
+        "140": {
+          "embedded_completed_update": 140,
+          "occupied_cells_full_grid": 1512
+        },
+        "160": {
+          "embedded_completed_update": 160,
+          "occupied_cells_full_grid": 1477
+        },
+        "180": {
+          "embedded_completed_update": 180,
+          "occupied_cells_full_grid": 1582
+        },
+        "200": {
+          "embedded_completed_update": 200,
+          "occupied_cells_full_grid": 1674
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/build_visual_review_pack.py": "251bc6fa8a22fd72a11672c88198a2c715d39a1d47886362b941ed42b2234e6d",
+    "scripts/compare_trail_reference.py": "d927770a19224be9536d86b784e64caff793f3d634b47e957dea9f36caec4538",
+    "scripts/compare_temporal_direct.py": "9d4ace3ebe442aa8576e68dbe4f3d745184edd2b04eb45ecaaa99f900772bb8f",
+    "scripts/measure_behavior_change.py": "036125686114f62ce31bbfe5ca5d2c995a5e2de6002075e876c51e6b851a3b8b",
+    "scripts/coralai_rendering.py": "97a3046677597728bd2a8869995f0dcc80fb767d7e3f12791bb87a648cf2f235"
+  },
+  "selection_inputs_sha256": {
+    "../coralai-asal-4880/results/week14/food_movement_batch/batch_manifest.json": "af145059d3f899eef4e220275722548718ad1d8ebbfa53987068a19486538a2e",
+    "results/week14/issue47_event_recording/protocol.json": "f71b67ea84626d68f6a8c271c4dcb7aa5eb0b1785710d124bf15627aa537948f",
+    "results/week14/issue47_event_recording/analysis/executions.csv": "79e783aa4db9c8599c82060a4a9829f399430e80c32bfc52d2c1f990f2b4be99",
+    "results/week14/issue47_event_recording/analysis/paired_by_seed.csv": "96bfee472eafd691662d26346702407ecf5d9436fcdb6c364576655d50b1c321"
+  },
+  "interpretation": "Review examples from existing NEAT recordings, not the separate JAX atlas. Reserve view uses physical shared scale 0..60 and occupancy is binary cyan. Cropped reversal omits global context. Sparse saved frames cannot show intermediate dynamics.",
+  "command_argv": [
+    "scripts/build_visual_review_pack.py",
+    "--food-batch-dir",
+    "../coralai-asal-4880/results/week14/food_movement_batch",
+    "--reversal-dir",
+    "../coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118",
+    "--event-recording-dir",
+    ".cache/same_world_event_recording",
+    "--output-dir",
+    "results/week14/visual_review_pack_20261202"
+  ]
+}
