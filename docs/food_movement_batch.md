@@ -13,7 +13,7 @@ The primary simulator is the NEAT Coralai headless runner at [headless_coral.py]
 | Historical food-study image scoring | [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py); [score_rendering_sensitivity.py](../scripts/score_rendering_sensitivity.py) for renderer controls | Separate recorded CLIP/SigLIP interpreters and weight caches, described below; use their explicit overrides on another machine |
 | Saved ecosystem analysis | [analyze_food_movement_batch.py](../scripts/analyze_food_movement_batch.py), [analyze_food_movement_followup.py](../scripts/analyze_food_movement_followup.py), [analyze_rendering_sensitivity.py](../scripts/analyze_rendering_sensitivity.py) | `.venv`; NumPy, Torch where needed for PT captures, Pillow, Matplotlib. No model inference. |
 | #47 diagnostics | [analyze_novelty_sampling.py](../scripts/analyze_novelty_sampling.py), [measure_behavior_change.py](../scripts/measure_behavior_change.py) | `.venv`; NumPy for calculations, Matplotlib for figures, Torch only for legacy PT captures. These do not change the search objective. |
-| Same-execution temporal validation | [compare_temporal_direct.py](../scripts/compare_temporal_direct.py) | `.venv-novelty`; reuses the canonical renderer through the existing substrate package, which imports evosax. `--score-controls` uses pinned cached CLIP offline; no simulation or search. |
+| Same-execution temporal validation | [compare_temporal_direct.py](../scripts/compare_temporal_direct.py); [analyze_temporal_event_recording.py](../scripts/analyze_temporal_event_recording.py) for the bounded event follow-up | `.venv-novelty`; reuses the canonical renderer through the existing substrate package, which imports evosax. `--score-controls` uses pinned cached CLIP offline. Both analysis CLIs read saved data; neither launches simulation or search. |
 | Separate JAX atlas and replay/export | [main_illuminate.py](../main_illuminate.py), [illumination_results/res.py](../illumination_results/res.py) | `.venv-novelty`; saved model identity/cache for replay, no model inference for gallery export |
 
 Reuse existing environments; no dependency upgrade is required for these entry points. A base `.venv` can run #47 diagnostics while failing to import evosax for search. Check the intended interpreter first:
@@ -86,7 +86,7 @@ Direct faster-minus-fixed late-churn differences are +0.002438 in exploration (f
 
 Direct analysis now checks the manifest's expected completion count, seed/configuration identity in both config and metadata, the exact capture schedule including initial/final states, snapshot shape/finite values, and embedded completed-update timestamps. PT state tensors use their timestamped companion resource captures. Invalid present runs fail rather than producing a normal-looking late-run summary. Missing event files remain explicitly listed in `missing_or_skipped`. `--skip-snapshots` deliberately omits snapshot checks/metrics but still validates run identity and event completion; use a fresh output directory for the retry. Undefined constant-input rank correlations are JSON null/empty CSV fields, not perfect agreement.
 
-The same-execution snapshot comparison below now supplies direct validation on the saved temporal candidates. Event-level validation remains blocked by missing historical records. Controlled food/growth/persistence questions in [#36](https://github.com/brevelesgamboa/coralai-asal-4880/issues/36) remain distinct; completed batches do not need repeating without a specific experimental reason.
+The same-execution snapshot comparison below supplies direct validation on the saved temporal candidates. The historical runs lack event records; the separate six-run event follow-up below now supplies them for fresh executions on the previously evaluated seeds. Controlled food/growth/persistence questions in [#36](https://github.com/brevelesgamboa/coralai-asal-4880/issues/36) remain distinct.
 
 ### Same-execution temporal validation
 
@@ -110,9 +110,9 @@ Synthetic identical-frame and food/energy-display controls produce identical sco
 No replay is needed for this snapshot comparison. Missing historical events cannot be reconstructed from checkpoints. The smallest new recording is one fresh, fully paired execution with `log_cell_events=true`, newly computed embeddings and timestamped captures. To compare hand versus selected across the existing held-out seed plan, use **six fresh 200-update executions**, with no optimization. Required event fields are `completed_update`, `occupied_before`, `occupied_after`, `net_gains`, `net_losses`, and `{colonization,resource_death,chunk_death,radiation,cleanup,cull}_replacements`; the existing logger also saves each phase's gains/losses. Keep effective config, source/model fingerprints and state/image/embedding hashes. These would be new executions, never extensions of the old embeddings.
 
 <details>
-<summary>Future bounded recording command (launches six simulations; not run for this validation)</summary>
+<summary>Bounded recording command (six simulations; completed in the follow-up below)</summary>
 
-Run only when new recording is authorized. This reuses the existing evaluator and the same comparison helpers; the fresh destination refuses overwrite.
+This is the bounded evaluator command used for the event follow-up, staged after the first pair with protocol and schema checks. For any separately authorized reproduction, change the destination to a fresh directory; the command refuses overwrite. It launches six simulations without optimization.
 
 ```bash
 JAX_PLATFORMS=cpu HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 \
@@ -148,6 +148,49 @@ PY
 
 </details>
 
+### Bounded event-recording follow-up
+
+[Evidence](../results/week14/issue47_event_recording/) was recorded after checkpoint `f8bcc40`. **All six fresh executions completed**, hand/selected on existing evaluation seeds **101/202/404**. These are repeat recordings on previously evaluated seeds, not a new unseen confirmation set. The **200-completed-update horizon matches the original search and held-out evaluation**. Both configurations use the same 48×48 CPU NEAT simulator and trail settings; hand has `shift_interval=25, shift_cells=4`, selected `26,6`. Only event recording was enabled relative to the original evaluation configurations; both already used capture interval 20. The unchanged occupancy renderer, nearest-224 preprocessing, pinned cached CLIP and ASAL temporal objective were reused. Embeddings were computed anew for each execution.
+
+The [protocol](../results/week14/issue47_event_recording/protocol.json) retains configurations, seeds, versions, environment, original/current simulator fingerprints and exact model/source hashes. The historical source differs in two files: inactive reversal/feeding extensions in `environments.py` (`reverse_after_update=0`, `release_schedule=None`) and a screenshot docstring in `headless_coral.py`. The fingerprints were **not treated as equal**. Every fresh execution matched its current runtime contract exactly, and rendering/scoring source hashes matched the established path. This preserves the original horizon/design without claiming identical historical source. About 422 GiB was available against a conservative 256 MiB budget; raw output used 13.5 MB and compact analysis about 1.0 MB. Existing `.venv-novelty` and cached weights were reused, without downloads or upgrades.
+
+The [first-pair gate](../results/week14/issue47_event_recording/first_pair_validation.json) passed before the four remaining simulations started. Total validation covered **1,200 event rows, 66 timestamped captures and 60 new embeddings**, with configuration/seed identity, all event columns, nonnegative counters, phase/net occupancy balance, paired initial-state equality and hash-bound scoring images. Recomputed image losses differ from stored float32 losses by at most 8.68e−8. No cached trajectories or historical embeddings were reused.
+
+All comparisons below use scored frames **20–200** and event updates **21–200**, not the unscored warm-up. Loss is lower-is-more-image-novel. Turnover/replacement rates are means of per-update counts divided by `max(occupied_before,1)`; counts can revisit cells and rates are not ratios of interval totals.
+
+| Seed | Image loss hand → selected | Occupancy turnover rate hand → selected | Phase replacement rate hand → selected |
+| --- | --- | --- | --- |
+| 101 | 0.888191 → 0.887105 | 0.566113 → 0.520493 | 0.012481 → 0.014388 |
+| 202 | 0.892006 → 0.892928 | 0.026259 → 0.026117 | 0.005362 → 0.004216 |
+| 404 | 0.892344 → 0.893254 | 0.012255 → 0.011224 | 0.003224 → 0.002956 |
+
+| Seed / configuration | Net gains | Net losses | Phase genome-ID replacements | First-to-final occupancy XOR |
+| --- | ---: | ---: | ---: | ---: |
+| 101 hand | 19,346 | 19,359 | 873 | 0.240885 |
+| 101 selected | 18,900 | 18,910 | 1,042 | 0.236979 |
+| 202 hand | 2,482 | 1,677 | 941 | 0.468316 |
+| 202 selected | 2,452 | 1,582 | 697 | 0.471354 |
+| 404 hand | 1,988 | 809 | 814 | 0.561198 |
+| 404 selected | 1,712 | 675 | 690 | 0.510851 |
+
+Selected has less occupancy turnover on all three seeds but greater image novelty on only seed 101; replacement rates increase on 101 and decrease on 202/404. Mean selected-minus-hand turnover is −0.015598, while mean image novelty gain is −0.000249 (selected worse). The descriptive mean replacement-rate difference is +0.000164 despite lower mean replacement counts: population normalization and very different seed dynamics matter, so retain the per-seed table. These diagnostics measure different aspects of trajectories; disagreement does not by itself make either wrong or make greater turnover useful behavior.
+
+Event data exposes repeated changes between captures. Seed-101 hand has **38,705 net occupancy flips across completed updates**, versus **4,609 endpoint flips across the nine capture intervals**, a difference of 34,096. It also separates occupied-to-occupied genome-ID changes from occupancy changes. The [phase table](../results/week14/issue47_event_recording/analysis/phase_totals.csv) attributes recorded replacements here to colonization/radiation boundaries. These are state differences at observation boundaries, not every physical event or mutation and not unique lineages. Net per-update gains/losses can miss changes cancelling within a single update; phase counts can expose additional within-update turnover. The CSV contains no coordinates or lineage histories. First-to-final occupancy XOR measures endpoint displacement; continuous cell-level persistence remains unmeasured.
+
+Temporal comparisons against the most similar **any earlier scored frame** are retained separately from adjacent capture intervals in [intervals.csv](../results/week14/issue47_event_recording/analysis/intervals.csv). Event windows are exactly `(start,end]`; overlapping closest-prior windows and frames are repeated observations, not extra independent runs. The evidence is three paired seeds, with no pooled-frame significance claims and no new confirmation claim. It motivates **further diagnosis, not an objective change**.
+
+The read-only analysis command is:
+
+```bash
+JAX_PLATFORMS=cpu HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+.venv-novelty/bin/python scripts/analyze_temporal_event_recording.py \
+  --recording-dir .cache/same_world_event_recording \
+  --protocol results/week14/issue47_event_recording/protocol.json \
+  --output-dir .cache/reproduction/event_analysis
+```
+
+Raw simulations remain in `.cache/same_world_event_recording`. The [compact records](../results/week14/issue47_event_recording/analysis/records/) preserve exact configurations, metadata, event CSVs, new embeddings, commands/logs, contracts, timestamped genome maps, capture hashes and exported-artifact fingerprints. [Paired results](../results/week14/issue47_event_recording/analysis/paired_by_seed.csv), [execution summaries](../results/week14/issue47_event_recording/analysis/executions.csv), [paired figure](../results/week14/issue47_event_recording/analysis/paired_metrics.png) and [interval figure](../results/week14/issue47_event_recording/analysis/interval_diagnostics.png) are retained without duplicating large checkpoint/population files.
+
 ## Archived evidence and protocol
 
 The original reports are archived **in place**, preserving paths, data and fingerprints: [exploratory report](../results/week14/food_movement_batch/report/report.md), [follow-up report](../results/week14/food_movement_followup/report/followup_report.md), [confirmation report](../results/week14/food_movement_followup/confirmation/report/report.md), and [rendering report](../results/week14/rendering_sensitivity/report.md). Use this guide for the current interpretation; the follow-up's direct genome-color explanation is superseded above. CSV/JSON and figures remain reproducibility evidence. Raw runs/checkpoints stay local and must be restored alongside these records for full saved-state validation; they are not included in Git.
@@ -167,6 +210,7 @@ In reproduction commands, set `REPRO=.cache/reproduction` and use a new destinat
 | #47 sampling reliability | [issue47_sampling](../results/week14/issue47_sampling/) | Saved #37 candidates; 45 unique configurations from 64 proposals, seeds 303/7/13 | Saved occupancy-view CLIP embeddings | [score comparisons](../results/week14/issue47_sampling/scores_compared.csv) | [seed agreement](../results/week14/issue47_sampling/seed_agreement.png) | Analysis: `.venv/bin/python scripts/analyze_novelty_sampling.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/sampling"`; corrected null interpretation above |
 | #47 direct change | [exploratory](../results/week14/issue47_direct_change/exploratory/), [confirmation](../results/week14/issue47_direct_change/confirmation/) | Original batch manifests; 1101–1105 and 1106–1110, separately | Cell events and raw occupancy; no image model | [exploratory](../results/week14/issue47_direct_change/exploratory/paired_summary.csv), [confirmation](../results/week14/issue47_direct_change/confirmation/paired_summary.csv) | [exploratory churn](../results/week14/issue47_direct_change/exploratory/churn_over_time.png), [confirmation churn](../results/week14/issue47_direct_change/confirmation/churn_over_time.png) | Analysis: `.venv/bin/python scripts/measure_behavior_change.py --batch-dir results/week14/food_movement_batch --output-dir "$REPRO/direct_exploratory"`; separately repeat with batch `results/week14/food_movement_followup/confirmation` and output `"$REPRO/direct_confirmation"` |
 | #47 same-execution validation | [issue47_same_world](../results/week14/issue47_same_world/) | All 202 #37 executions; source `cfd00c2`; same seeds/configurations above; [fingerprints](../results/week14/issue47_same_world/fingerprints.json) | Unchanged occupancy → pinned CLIP; synthetic controls labeled separately | [paired executions](../results/week14/issue47_same_world/executions.csv), [rankings](../results/week14/issue47_same_world/rankings.csv), [coverage](../results/week14/issue47_same_world/coverage.csv) | [comparison](../results/week14/issue47_same_world/comparison.png), [controls](../results/week14/issue47_same_world/controls.png) | Analysis: `.venv-novelty/bin/python scripts/compare_temporal_direct.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/same_world" --score-controls` |
+| #47 bounded event recording | [issue47_event_recording](../results/week14/issue47_event_recording/) | [Protocol/configs](../results/week14/issue47_event_recording/protocol.json); fresh hand/selected × 101/202/404; 200 updates, same original horizon | Unchanged occupancy → pinned CLIP; full cell-event counters | [Paired seeds](../results/week14/issue47_event_recording/analysis/paired_by_seed.csv), [executions](../results/week14/issue47_event_recording/analysis/executions.csv) | [Paired metrics](../results/week14/issue47_event_recording/analysis/paired_metrics.png), [intervals](../results/week14/issue47_event_recording/analysis/interval_diagnostics.png) | Read-only analysis: `.venv-novelty/bin/python scripts/analyze_temporal_event_recording.py --recording-dir .cache/same_world_event_recording --protocol results/week14/issue47_event_recording/protocol.json --output-dir "$REPRO/event_analysis"`; serial recording command above launches exactly six simulations |
 | Separate JAX atlas validation | [atlas_validation](../results/optional/atlas_validation/seed0_eval42_20261127/) | [settings](../configs/atlas_validation.json); optimizer seed 0, evaluation seed 42; 16 entries, 50 updates | JAX genome palette / infrastructure / energy / reserve RGB | No CSV; [gallery mapping](../results/optional/atlas_validation/seed0_eval42_20261127/gallery.json), `archive.npz`, `history.npz` | [gallery](../results/optional/atlas_validation/seed0_eval42_20261127/gallery_001.png) | Export without inference: copy archive to a fresh directory as below, then `.venv-novelty/bin/python illumination_results/res.py --run_dir "$REPRO/atlas" --offline` |
 
 Atlas export writes into its run directory. Protect the archived evidence by first making a fresh copy (copytree refuses an existing destination):

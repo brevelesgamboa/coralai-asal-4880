@@ -1,0 +1,69 @@
+{
+  "executions": 6,
+  "evaluation_seeds": [
+    101,
+    202,
+    404
+  ],
+  "fresh_previously_evaluated_seeds": true,
+  "completed_update_horizon": 200,
+  "matches_original_evaluation_horizon": true,
+  "scored_window": [
+    20,
+    200
+  ],
+  "validation": {
+    "event_rows": 1200,
+    "scored_window_event_rows": 1080,
+    "captures_and_embedded_timestamps": 66,
+    "new_embeddings": 60,
+    "interval_rows": 108,
+    "first_pair_gate": "passed before remaining four runs",
+    "identical_paired_initial_states": true,
+    "exact_current_simulator_contracts": true,
+    "max_abs_loss_reproduction_error": 8.677310281424155e-08
+  },
+  "direction": "image_novelty_gain=hand loss minus selected loss; positive = selected has greater image novelty. Direct differences are selected minus hand; positive = more of that diagnostic, not greater usefulness.",
+  "mean_paired_differences": {
+    "image_novelty_gain": -0.00024861768685076796,
+    "difference_event_churn_rate": -0.01559791794389205,
+    "difference_event_gain_rate": -0.007840502883345547,
+    "difference_event_loss_rate": -0.00775741506054652,
+    "difference_event_replacement_rate": 0.0001639807275279345,
+    "difference_event_gains": -250.66666666666666,
+    "difference_event_losses": -226.0,
+    "difference_event_replacements": -66.33333333333333,
+    "difference_snapshot_ongoing_change": -0.009934413580246904,
+    "difference_snapshot_changed_from_first": -0.017071759259259245,
+    "difference_closest_prior_occupancy_change": -0.020029578189300404
+  },
+  "positive_seed_counts": {
+    "image_novelty_gain": 1,
+    "difference_event_churn_rate": 0,
+    "difference_event_gain_rate": 1,
+    "difference_event_loss_rate": 0,
+    "difference_event_replacement_rate": 1,
+    "difference_event_gains": 0,
+    "difference_event_losses": 0,
+    "difference_event_replacements": 1,
+    "difference_snapshot_ongoing_change": 0,
+    "difference_snapshot_changed_from_first": 1,
+    "difference_closest_prior_occupancy_change": 0
+  },
+  "schema": {
+    "phases": [
+      "colonization",
+      "resource_death",
+      "chunk_death",
+      "radiation",
+      "cleanup",
+      "cull"
+    ],
+    "net_gains_losses": "Empty/occupied differences between start and end of each completed update; can miss gains/losses cancelling within that update.",
+    "phase_counters": "Aggregate transitions between observed phase boundaries; replacements mean occupied at both boundaries with different genome IDs. Not every physical event or mutation, and not unique lineages.",
+    "persistent_change": "Existing first-to-final scored-frame occupancy XOR and mean adjacent-frame XOR. Neither event counts nor sparse snapshots prove continuous cell-level persistence; counters contain no coordinates or lineage history."
+  },
+  "statistics": "Three matched-seed pairs; intervals/frames are repeated observations. Closest-prior image comparisons and their possibly overlapping event windows are retained separately from adjacent intervals. No pooled-frame p-values.",
+  "provenance_limit": "Current NEAT runtime is unchanged in this task. Historical environments.py predates optional reversal/release schedules, disabled for these configs; headless_coral.py differs only in a screenshot docstring. Historical fingerprints are retained, not accepted as equal. Every fresh run must match the current contract exactly.",
+  "conclusion": "Turnover, phase replacement and image novelty measure different aspects of these executions. This diagnostic alone does not justify changing the optimization objective."
+}
