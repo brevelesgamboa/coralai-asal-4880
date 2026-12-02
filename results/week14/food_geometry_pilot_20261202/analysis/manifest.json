@@ -1,0 +1,94 @@
+{
+  "protocol_sha256": "775a78aec4f4c7a84f3954022b1c83df28c170b266ce2a95f8da069230e380a4",
+  "videos": [
+    {
+      "file": "geometry_seed42.mp4",
+      "sha256": "2197255f61e32836d64646471c2b41fad4508987bc322a5d215356c319909429",
+      "probe": {
+        "width": 1920,
+        "height": 900,
+        "r_frame_rate": "5/1",
+        "duration": "20.200000",
+        "nb_read_frames": "101"
+      },
+      "encode_command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-framerate",
+        "5",
+        "-i",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/geometry-frames-o27rsh3j/frame_%04d.png",
+        "-frames:v",
+        "101",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/results/week14/food_geometry_pilot_20261202/analysis/geometry_seed42.mp4"
+      ]
+    },
+    {
+      "file": "geometry_seed43.mp4",
+      "sha256": "453be2a20c53b6c7b05632f2ef7d247e918493aa090a94b71b3c465d8ab038ae",
+      "probe": {
+        "width": 1920,
+        "height": 900,
+        "r_frame_rate": "5/1",
+        "duration": "20.200000",
+        "nb_read_frames": "101"
+      },
+      "encode_command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-framerate",
+        "5",
+        "-i",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/geometry-frames-a049yl42/frame_%04d.png",
+        "-frames:v",
+        "101",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/results/week14/food_geometry_pilot_20261202/analysis/geometry_seed43.mp4"
+      ]
+    }
+  ],
+  "renderer": "trusted max-norm energy/infrastructure/rotation; occupied cells only, empty RGB8/13/21",
+  "fixed_shared_fullworld_scales": [
+    2.72898268699646,
+    12.267714500427246,
+    8.0
+  ],
+  "trusted_kernel_max_error": 0.0,
+  "food_outline": "imposed initial masks, not organism outlines; orange; static; actual cell edges",
+  "camera": "full world, fixed400x400 ->560x560 nearest, 1.4x; identical all layouts and times",
+  "samplewise_persistence_window": [
+    500,
+    1000
+  ],
+  "samplewise_persistence_captures": 51,
+  "own_mask_comparisons": "each run uses its own current reserve>0 mask",
+  "common_reference_mask": "initial static ribbon mask, identical locations in all six runs",
+  "scoring": "ASAL objective, renderer, preprocessing and candidate generation untouched; no image models or optimization",
+  "analysis_source_sha256": {
+    "scripts/food_geometry_pilot.py": "81437abc2d2cf4257f17a57589b3917ce0f8f8777c1f3b3e13b6f958d5d58101"
+  },
+  "limitations": "Two predefined exploratory seeds; frames/intervals are repeated observations within each run. Imposed shapes and initial food-dependent E/I differ by design. Persistent sampled occupancy does not establish uninterrupted survival or lineage. No claims of generalization, adaptation, complexity or behavioral diversity."
+}

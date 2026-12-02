@@ -25,11 +25,20 @@ def initial_equality(runs):
     first_run = next(iter(runs.values()))
     base = torch.load(first_run / 'initial_state.pt', weights_only=True, map_location='cpu')
     reserve = load_resource(first_run, 0)['capacity']
-    with (first_run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
-        first = pickle.load(stream)
     for run in runs.values():
         require(torch.equal(base, torch.load(run / 'initial_state.pt', weights_only=True, map_location='cpu')), 'Initial tensor differs')
         require(np.array_equal(reserve, load_resource(run, 0)['capacity']), 'Initial reserves differ')
+    return {'starting_states_bitwise_equal': True, 'starting_reserves_bitwise_equal': True,
+            **initial_controller_equality(runs),
+            'initial_state_sha256': {n: sha256(run / 'initial_state.pt') for n, run in runs.items()}}
+
+
+def initial_controller_equality(runs):
+    """Compare controllers/RNG separately when resource geometry changes initial E/I."""
+    first_run = next(iter(runs.values()))
+    with (first_run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
+        first = pickle.load(stream)
+    for run in runs.values():
         with (run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
             other = pickle.load(stream)
         require(first['genome_keys'] == other['genome_keys'] == list(range(50)), 'Initial registries differ')
@@ -41,11 +50,9 @@ def initial_equality(runs):
         a, b = first['rng_state']['numpy'], other['rng_state']['numpy']
         require(a[0] == b[0] and np.array_equal(a[1], b[1]) and a[2:] == b[2:], 'NumPy RNG differs')
         require(first['rng_state']['python'] == other['rng_state']['python'], 'Python RNG differs')
-    return {'starting_states_bitwise_equal': True, 'starting_reserves_bitwise_equal': True,
-        'initial_controller_parameters_equal': True, 'initial_genomes_equal': True,
+    return {'initial_controller_parameters_equal': True, 'initial_genomes_equal': True,
         'initial_registries_equal': True, 'initial_rng_states_equal': True,
-        'initial_registered_controllers': len(first['genomes']),
-        'initial_state_sha256': {n: sha256(run / 'initial_state.pt') for n, run in runs.items()}}
+        'initial_registered_controllers': len(first['genomes'])}
 
 
 def same_mask_counts(reference_occupied, moving_occupied, moving_source, initial_source):
