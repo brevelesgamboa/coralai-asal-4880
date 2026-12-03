@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.venv-novelty/bin/python",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/external/coralai/experiments/coral_dev/headless_coral.py",
+    "--config",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/hand/input_config.json",
+    "--output-dir",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/same_world_event_recording/seed_202/hand/run"
+  ],
+  "cwd": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep"
+}
