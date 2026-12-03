@@ -1,0 +1,72 @@
+{
+  "compatible": true,
+  "reasons": [],
+  "static_protocol_path": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/results/week14/food_geometry_pilot_20261202/protocol.json",
+  "static_protocol_sha256": "775a78aec4f4c7a84f3954022b1c83df28c170b266ce2a95f8da069230e380a4",
+  "reused_runs": {
+    "42": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed42/run",
+    "43": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed43/run"
+  },
+  "run_hashes": {
+    "ring_seed42": {
+      "meta_sha256": "3c8ce384f33ada3465517f4432cb9cd5b914ef7a59d1fc862b7219bd87ec770e",
+      "config_sha256": "079ca90cd0e84b3360cee7a9d43bdf5fd72fca43dbf5422b79313039418550b4",
+      "initial_state_sha256": "34d321491cdc35ba475a6227236ffb5a113025dacf62525685181ac7b061e065",
+      "visual_index_sha256": "ef3890a8ff3cafdd91476407c075edf839e8861afc4487cf9e833da4c1f773e8",
+      "resource_metrics_sha256": "d577a9e8941764a940d1355ef8aa8d4f29c7ffa1f7ae3014ca1d7a3ba4c0ce79",
+      "cell_events_sha256": "f54f558f1dc35658a70905df068cf971a0cebadc8568e0376d38078a62c8056f"
+    },
+    "ring_seed43": {
+      "meta_sha256": "3b9b8513295078002ecd515d034b5641b739ebf78836df5accc66593ad05d9f9",
+      "config_sha256": "4ad179f638e38a186b2254940e56992b6e545cfb7c16550d0d129447ed16cd19",
+      "initial_state_sha256": "2fa62fc2b911e0f1f6362fbfeefc113891cd4be847840153dd048e4032c45d63",
+      "visual_index_sha256": "21103b494ab521e2a83796631ee91e519eca9e643d506cd156db68d1709c7dd6",
+      "resource_metrics_sha256": "fddc5df220d16c124ff8128ff3f2ebc5b20b2acbd3afeef11d8009088981643f",
+      "cell_events_sha256": "e6d2546f6f146c130ca97019d0ca961409c034732ee734f43dcf40c63ac867b2"
+    }
+  },
+  "intended_config_differences": {
+    "continuing_vs_static_seed42": {
+      "env_options": {
+        "shift_interval": {
+          "static": 0,
+          "continuing": 125
+        }
+      }
+    },
+    "reversing_vs_static_seed42": {
+      "env_options": {
+        "reverse_after_update": {
+          "static": 0,
+          "reversing": 500
+        },
+        "shift_interval": {
+          "static": 0,
+          "reversing": 125
+        }
+      }
+    },
+    "continuing_vs_static_seed43": {
+      "env_options": {
+        "shift_interval": {
+          "static": 0,
+          "continuing": 125
+        }
+      }
+    },
+    "reversing_vs_static_seed43": {
+      "env_options": {
+        "reverse_after_update": {
+          "static": 0,
+          "reversing": 500
+        },
+        "shift_interval": {
+          "static": 0,
+          "reversing": 125
+        }
+      }
+    }
+  },
+  "recording_differences": "Reused static references retain 101 common captures (0,10,...,1000); moving runs add 35 dense captures (455,465,...,795) via --visual-recording-spec without fabricating intermediate static frames.",
+  "logging_or_source_differences": "None; simulator_provenance (all Coralai and PyTorch-NEAT Python sources, neat.config, package versions, Python version) is identical."
+}

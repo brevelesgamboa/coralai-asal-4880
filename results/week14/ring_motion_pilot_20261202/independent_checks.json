@@ -1,0 +1,58 @@
+{
+  "historical_trees_unchanged": true,
+  "landmark_paired_rows_checked": 36,
+  "dense_closeup_roi_rows_checked": 142,
+  "analysis_artifacts_checked": 60,
+  "video_decoding_and_header_checks": [
+    {
+      "file": "overview_seed42.mp4",
+      "frames": 101,
+      "size": [
+        1920,
+        920
+      ],
+      "fps": "5/1",
+      "duration": "20.200000",
+      "max_decoded_frame_mae": 9.652481317934782,
+      "max_decoded_header_mae": 2.9691196895424836
+    },
+    {
+      "file": "closeup_seed42.mp4",
+      "frames": 71,
+      "size": [
+        1600,
+        1016
+      ],
+      "fps": "4/1",
+      "duration": "17.750000",
+      "max_decoded_frame_mae": 3.1956424294619423,
+      "max_decoded_header_mae": 3.037372549019608
+    },
+    {
+      "file": "overview_seed43.mp4",
+      "frames": 101,
+      "size": [
+        1920,
+        920
+      ],
+      "fps": "5/1",
+      "duration": "20.200000",
+      "max_decoded_frame_mae": 6.311657608695652,
+      "max_decoded_header_mae": 2.9683598856209152
+    },
+    {
+      "file": "closeup_seed43.mp4",
+      "frames": 71,
+      "size": [
+        1600,
+        1016
+      ],
+      "fps": "4/1",
+      "duration": "17.750000",
+      "max_decoded_frame_mae": 3.2683839812992126,
+      "max_decoded_header_mae": 3.037441176470588
+    }
+  ],
+  "trusted_renderer_max_error": 0.0,
+  "protocol_unchanged": true
+}
