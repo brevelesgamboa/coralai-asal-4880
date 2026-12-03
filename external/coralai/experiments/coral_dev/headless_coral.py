@@ -37,6 +37,7 @@ DEFAULT_CONFIG = {
     "infra_decay": 0.0,
     "defense_coeff": 0.0,
     "radiate_interval": 50,
+    "mutation_enabled": True,
     "cleanup_interval": 100,
     "emergency_pop_cap": 1000,
     "checkpoint_interval": 1000,
@@ -92,8 +93,10 @@ if not isinstance(args.save_frame_states, bool):
     parser.error("save_frame_states must be a boolean")
 if args.frame_state_format not in {"pt", "npz"}:
     parser.error("frame_state_format must be pt or npz")
-if not isinstance(args.log_resource_metrics, bool) or (args.log_resource_metrics and args.env != "trail"):
-    parser.error("log_resource_metrics must be boolean and requires trail")
+if not isinstance(args.mutation_enabled, bool):
+    parser.error("mutation_enabled must be a boolean")
+if not isinstance(args.log_resource_metrics, bool) or (args.log_resource_metrics and args.env not in {"trail", "patches"}):
+    parser.error("log_resource_metrics must be boolean and requires trail or patches")
 if not isinstance(args.log_cell_events, bool) or not isinstance(args.save_initial_checkpoint, bool):
     parser.error("log_cell_events and save_initial_checkpoint must be boolean")
 if args.env == "trail" and args.resume_from:
@@ -309,8 +312,12 @@ def main():
             if env.persist:
                 env.step(substrate)
             if step > 0 and step % args.radiate_interval == 0:
-                apply_radiation_mutation(evolver, 5,
-                    seed_empty=(getattr(env, "spawn", "spread") == "spread"))
+                apply_radiation_mutation(
+                    evolver,
+                    5,
+                    seed_empty=(getattr(env, "spawn", "spread") == "spread"),
+                    mutation_enabled=args.mutation_enabled,
+                )
                 if events_file is not None:
                     events.observe("radiation")
             if step > 0 and step % args.cleanup_interval == 0:
@@ -354,7 +361,7 @@ def main():
         if visual_recorder is not None:
             visual_recorder.finish()
         metadata["final_checkpoint"] = f"checkpoint_{evolver.timestep:07d}"
-        if args.env == "trail":
+        if args.env in {"trail", "patches"} and hasattr(env, "resource_state"):
             metadata["resource_budget"] = {k: v for k, v in env.resource_state().items()
                                             if k not in {"capacity", "last_injection"}}
         with (run_dir / "meta.json").open("w") as file:

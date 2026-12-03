@@ -1,0 +1,242 @@
+{
+  "flat_mut_on_seed42": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_on_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 23,
+      "max_novel_conn_alleles": 89
+    }
+  },
+  "flat_mut_off_seed42": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_off_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "patches_mut_on_seed42": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_on_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 38,
+      "max_novel_conn_alleles": 144
+    }
+  },
+  "patches_mut_off_seed42": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_off_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "flat_mut_on_seed43": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_on_seed43",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 11,
+      "max_novel_conn_alleles": 73
+    }
+  },
+  "flat_mut_off_seed43": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_off_seed43",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "patches_mut_on_seed43": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_on_seed43",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 24,
+      "max_novel_conn_alleles": 102
+    }
+  },
+  "patches_mut_off_seed43": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_off_seed43",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "flat_mut_on_seed44": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_on_seed44",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 15,
+      "max_novel_conn_alleles": 61
+    }
+  },
+  "flat_mut_off_seed44": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_off_seed44",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "patches_mut_on_seed44": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_on_seed44",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 18,
+      "max_novel_conn_alleles": 92
+    }
+  },
+  "patches_mut_off_seed44": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_off_seed44",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "flat_mut_on_seed45": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_on_seed45",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 6,
+      "max_novel_conn_alleles": 31
+    }
+  },
+  "flat_mut_off_seed45": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_off_seed45",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "patches_mut_on_seed45": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_on_seed45",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 18,
+      "max_novel_conn_alleles": 95
+    }
+  },
+  "patches_mut_off_seed45": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_off_seed45",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "flat_mut_on_seed46": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_on_seed46",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 21,
+      "max_novel_conn_alleles": 97
+    }
+  },
+  "flat_mut_off_seed46": {
+    "state": "completed",
+    "validation": {
+      "key": "flat_mut_off_seed46",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "patches_mut_on_seed46": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_on_seed46",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 60,
+      "max_novel_conn_alleles": 246
+    }
+  },
+  "patches_mut_off_seed46": {
+    "state": "completed",
+    "validation": {
+      "key": "patches_mut_off_seed46",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  }
+}

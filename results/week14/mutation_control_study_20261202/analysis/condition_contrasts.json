@@ -1,0 +1,658 @@
+{
+  "flat_mut_on_vs_off": {
+    "late_step_log_mean_alive": {
+      "mut_on_mean": 1044.5508,
+      "mut_on_sd": 625.685421466091,
+      "mut_off_mean": 1069.1848,
+      "mut_off_sd": 701.6313867902433,
+      "paired_delta_on_minus_off_mean": -24.633999999999993,
+      "paired_delta_on_minus_off_sd": 136.8870676068415,
+      "per_seed_on_minus_off": [
+        142.17200000000003,
+        -239.24199999999996,
+        -5.402000000000044,
+        1.764000000000003,
+        -22.46199999999999
+      ],
+      "positive_seeds": 2
+    },
+    "late_mean_occupied_genome_ids": {
+      "mut_on_mean": 30.160000000000004,
+      "mut_on_sd": 14.996766318110046,
+      "mut_off_mean": 27.48,
+      "mut_off_sd": 13.203484388599852,
+      "paired_delta_on_minus_off_mean": 2.6799999999999997,
+      "paired_delta_on_minus_off_sd": 5.336384543864881,
+      "per_seed_on_minus_off": [
+        8.399999999999999,
+        -3.8999999999999986,
+        2.299999999999997,
+        -1.0,
+        7.600000000000001
+      ],
+      "positive_seeds": 3
+    },
+    "late_mean_distinct_genotypes": {
+      "mut_on_mean": 29.52,
+      "mut_on_sd": 14.246999684144027,
+      "mut_off_mean": 26.8,
+      "mut_off_sd": 12.799414049088341,
+      "paired_delta_on_minus_off_mean": 2.7199999999999998,
+      "paired_delta_on_minus_off_sd": 4.199047511043426,
+      "per_seed_on_minus_off": [
+        8.399999999999999,
+        -1.8000000000000007,
+        3.3999999999999986,
+        -1.0,
+        4.600000000000001
+      ],
+      "positive_seeds": 3
+    },
+    "late_mean_distinct_controllers": {
+      "mut_on_mean": 29.160000000000004,
+      "mut_on_sd": 13.802282419947796,
+      "mut_off_mean": 26.580000000000002,
+      "mut_off_sd": 12.511474733219902,
+      "paired_delta_on_minus_off_mean": 2.579999999999999,
+      "paired_delta_on_minus_off_sd": 4.1942818217187074,
+      "per_seed_on_minus_off": [
+        8.399999999999999,
+        -1.8000000000000007,
+        2.5999999999999943,
+        -1.0,
+        4.700000000000003
+      ],
+      "positive_seeds": 3
+    },
+    "late_mean_genome_shannon_bits": {
+      "mut_on_mean": 3.296540405100933,
+      "mut_on_sd": 1.002928779464268,
+      "mut_off_mean": 3.2163669416159464,
+      "mut_off_sd": 0.9514570784717592,
+      "paired_delta_on_minus_off_mean": 0.08017346348498595,
+      "paired_delta_on_minus_off_sd": 0.21730381632715995,
+      "per_seed_on_minus_off": [
+        0.3980420559496616,
+        -0.1488666315434628,
+        0.0714967414329335,
+        -0.08658420683801316,
+        0.16677935842381064
+      ],
+      "positive_seeds": 3
+    },
+    "late_mean_genotype_shannon_bits": {
+      "mut_on_mean": 3.2828029632002895,
+      "mut_on_sd": 0.9833044211506121,
+      "mut_off_mean": 3.2056310928610876,
+      "mut_off_sd": 0.9476504983645951,
+      "paired_delta_on_minus_off_mean": 0.07717187033920218,
+      "paired_delta_on_minus_off_sd": 0.20878827378499457,
+      "per_seed_on_minus_off": [
+        0.3980420559496616,
+        -0.13090848529790478,
+        0.1023153800257326,
+        -0.08658420683801316,
+        0.10299460785653469
+      ],
+      "positive_seeds": 3
+    },
+    "late_mean_controller_shannon_bits": {
+      "mut_on_mean": 3.2740874227177144,
+      "mut_on_sd": 0.9733856582381177,
+      "mut_off_mean": 3.202047656953553,
+      "mut_off_sd": 0.9434451444826112,
+      "paired_delta_on_minus_off_mean": 0.07203976576416035,
+      "paired_delta_on_minus_off_sd": 0.20836007452453292,
+      "per_seed_on_minus_off": [
+        0.3980420559496616,
+        -0.13090848529790478,
+        0.07575309364735983,
+        -0.08658420683801316,
+        0.10389637135969831
+      ],
+      "positive_seeds": 3
+    },
+    "late_frame_mean_energy_entropy_bits": {
+      "mut_on_mean": 0.008097584455267813,
+      "mut_on_sd": 0.007602684229522011,
+      "mut_off_mean": 0.01079273798630475,
+      "mut_off_sd": 0.01082962227836302,
+      "paired_delta_on_minus_off_mean": -0.0026951535310369363,
+      "paired_delta_on_minus_off_sd": 0.0049084298478699285,
+      "per_seed_on_minus_off": [
+        -0.007836824281863601,
+        -0.0014048158569185225,
+        -0.00010012285118009626,
+        -0.0075781570563111696,
+        0.00344415239108871
+      ],
+      "positive_seeds": 1
+    },
+    "late_frame_mean_infra_entropy_bits": {
+      "mut_on_mean": 1.0861994309444487,
+      "mut_on_sd": 0.8565658240076718,
+      "mut_off_mean": 1.087757270933673,
+      "mut_off_sd": 0.8608563519723905,
+      "paired_delta_on_minus_off_mean": -0.0015578399892242412,
+      "paired_delta_on_minus_off_sd": 0.05689497514179499,
+      "per_seed_on_minus_off": [
+        0.07942428143659497,
+        -0.08052180857515456,
+        -0.0015660990068209202,
+        0.006175649895651836,
+        -0.011301223696392526
+      ],
+      "positive_seeds": 2
+    },
+    "endpoint_alive_cells": {
+      "mut_on_mean": 962.8,
+      "mut_on_sd": 584.1546884173747,
+      "mut_off_mean": 980.4,
+      "mut_off_sd": 652.9749612351151,
+      "paired_delta_on_minus_off_mean": -17.6,
+      "paired_delta_on_minus_off_sd": 127.22539054764187,
+      "per_seed_on_minus_off": [
+        141.0,
+        -214.0,
+        -24.0,
+        4.0,
+        5.0
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_occupied_genome_ids": {
+      "mut_on_mean": 31.0,
+      "mut_on_sd": 15.604486534327235,
+      "mut_off_mean": 27.8,
+      "mut_off_sd": 13.881642554107204,
+      "paired_delta_on_minus_off_mean": 3.2,
+      "paired_delta_on_minus_off_sd": 6.016643582596529,
+      "per_seed_on_minus_off": [
+        11.0,
+        -4.0,
+        3.0,
+        -1.0,
+        7.0
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_distinct_controllers": {
+      "mut_on_mean": 29.8,
+      "mut_on_sd": 14.184498581197715,
+      "mut_off_mean": 26.4,
+      "mut_off_sd": 12.83744522870497,
+      "paired_delta_on_minus_off_mean": 3.4,
+      "paired_delta_on_minus_off_sd": 4.979959839195493,
+      "per_seed_on_minus_off": [
+        11.0,
+        -1.0,
+        3.0,
+        -1.0,
+        5.0
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_genome_shannon_bits": {
+      "mut_on_mean": 3.472460931659073,
+      "mut_on_sd": 1.001607825833238,
+      "mut_off_mean": 3.335620511922366,
+      "mut_off_sd": 0.928593153588504,
+      "paired_delta_on_minus_off_mean": 0.13684041973670746,
+      "paired_delta_on_minus_off_sd": 0.2790615949352183,
+      "per_seed_on_minus_off": [
+        0.5320350491870962,
+        -0.07462546947429693,
+        0.2119840018194843,
+        -0.18160748717639663,
+        0.19641600432765038
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_controller_shannon_bits": {
+      "mut_on_mean": 3.420796162759526,
+      "mut_on_sd": 0.9313288625741751,
+      "mut_off_mean": 3.313270011633142,
+      "mut_off_sd": 0.9192752270730319,
+      "paired_delta_on_minus_off_mean": 0.10752615112638439,
+      "paired_delta_on_minus_off_sd": 0.27621697017991054,
+      "per_seed_on_minus_off": [
+        0.5320350491870962,
+        -0.03788222145759157,
+        0.21299982932911554,
+        -0.18160748717639663,
+        0.012085585749698424
+      ],
+      "positive_seeds": 3
+    },
+    "late_churn_rate": {
+      "mut_on_mean": 0.012131517051380934,
+      "mut_on_sd": 0.01953584344053076,
+      "mut_off_mean": 0.0126837866518345,
+      "mut_off_sd": 0.0200361056480611,
+      "paired_delta_on_minus_off_mean": -0.0005522696004535661,
+      "paired_delta_on_minus_off_sd": 0.0014259171667062984,
+      "per_seed_on_minus_off": [
+        -0.0027236474311146735,
+        0.000746811437890924,
+        0.0001116289075338713,
+        -0.001244308389498773,
+        0.0003481674729208209
+      ],
+      "positive_seeds": 3
+    }
+  },
+  "patches_mut_on_vs_off": {
+    "late_step_log_mean_alive": {
+      "mut_on_mean": 4808.366400000001,
+      "mut_on_sd": 1635.3644238367178,
+      "mut_off_mean": 4128.1232,
+      "mut_off_sd": 1996.7627369142283,
+      "paired_delta_on_minus_off_mean": 680.2432000000002,
+      "paired_delta_on_minus_off_sd": 760.0287307156225,
+      "per_seed_on_minus_off": [
+        220.14000000000033,
+        1241.9260000000004,
+        -57.690000000000055,
+        1718.2720000000002,
+        278.5680000000002
+      ],
+      "positive_seeds": 4
+    },
+    "late_mean_occupied_genome_ids": {
+      "mut_on_mean": 26.6,
+      "mut_on_sd": 20.04120754844877,
+      "mut_off_mean": 21.46,
+      "mut_off_sd": 16.83205275657131,
+      "paired_delta_on_minus_off_mean": 5.140000000000001,
+      "paired_delta_on_minus_off_sd": 4.293366977093853,
+      "per_seed_on_minus_off": [
+        4.6,
+        5.700000000000001,
+        6.0,
+        -1.2999999999999998,
+        10.700000000000003
+      ],
+      "positive_seeds": 4
+    },
+    "late_mean_distinct_genotypes": {
+      "mut_on_mean": 25.6,
+      "mut_on_sd": 19.51050998820892,
+      "mut_off_mean": 20.7,
+      "mut_off_sd": 16.519231216978593,
+      "paired_delta_on_minus_off_mean": 4.8999999999999995,
+      "paired_delta_on_minus_off_sd": 4.419841626121912,
+      "per_seed_on_minus_off": [
+        4.800000000000001,
+        4.900000000000002,
+        4.899999999999999,
+        -1.2999999999999998,
+        11.199999999999996
+      ],
+      "positive_seeds": 4
+    },
+    "late_mean_distinct_controllers": {
+      "mut_on_mean": 24.5,
+      "mut_on_sd": 18.60309114099052,
+      "mut_off_mean": 20.340000000000003,
+      "mut_off_sd": 16.234469501649876,
+      "paired_delta_on_minus_off_mean": 4.160000000000001,
+      "paired_delta_on_minus_off_sd": 4.157884077268149,
+      "per_seed_on_minus_off": [
+        4.699999999999999,
+        4.1,
+        3.0,
+        -1.2999999999999998,
+        10.300000000000004
+      ],
+      "positive_seeds": 4
+    },
+    "late_mean_genome_shannon_bits": {
+      "mut_on_mean": 1.677484001618096,
+      "mut_on_sd": 0.9462644550835538,
+      "mut_off_mean": 1.3196331581571876,
+      "mut_off_sd": 1.0093253877854202,
+      "paired_delta_on_minus_off_mean": 0.35785084346090834,
+      "paired_delta_on_minus_off_sd": 0.21111796143896774,
+      "per_seed_on_minus_off": [
+        0.6316831174309707,
+        0.4988809950444879,
+        0.17266454225637817,
+        0.1363825101541598,
+        0.349643052418545
+      ],
+      "positive_seeds": 5
+    },
+    "late_mean_genotype_shannon_bits": {
+      "mut_on_mean": 1.6668094739573465,
+      "mut_on_sd": 0.9418806494463248,
+      "mut_off_mean": 1.315844015390657,
+      "mut_off_sd": 1.007574797202208,
+      "paired_delta_on_minus_off_mean": 0.35096545856669,
+      "paired_delta_on_minus_off_sd": 0.20800655621993233,
+      "per_seed_on_minus_off": [
+        0.6312519133937672,
+        0.4767552523097831,
+        0.17065328063994656,
+        0.1363825101541598,
+        0.3397843363357933
+      ],
+      "positive_seeds": 5
+    },
+    "late_mean_controller_shannon_bits": {
+      "mut_on_mean": 1.6614503196207355,
+      "mut_on_sd": 0.935150492853203,
+      "mut_off_mean": 1.3132550151410582,
+      "mut_off_sd": 1.004407027063903,
+      "paired_delta_on_minus_off_mean": 0.34819530447967745,
+      "paired_delta_on_minus_off_sd": 0.21012575736293415,
+      "per_seed_on_minus_off": [
+        0.6321524880165276,
+        0.4753457707857003,
+        0.16169013985334502,
+        0.1363825101541598,
+        0.3354056135886547
+      ],
+      "positive_seeds": 5
+    },
+    "late_frame_mean_energy_entropy_bits": {
+      "mut_on_mean": 0.14634474038020678,
+      "mut_on_sd": 0.19591312823839427,
+      "mut_off_mean": 0.15065939750863705,
+      "mut_off_sd": 0.15100506560666507,
+      "paired_delta_on_minus_off_mean": -0.0043146571284302685,
+      "paired_delta_on_minus_off_sd": 0.06480419887686249,
+      "per_seed_on_minus_off": [
+        0.0004907908055690395,
+        -0.016123364864646113,
+        0.07595368414511533,
+        -0.10222078992354328,
+        0.020326394195353675
+      ],
+      "positive_seeds": 3
+    },
+    "late_frame_mean_infra_entropy_bits": {
+      "mut_on_mean": 1.3499618998423863,
+      "mut_on_sd": 1.2807993595681355,
+      "mut_off_mean": 1.3996980225058064,
+      "mut_off_sd": 1.2674375921080738,
+      "paired_delta_on_minus_off_mean": -0.049736122663420354,
+      "paired_delta_on_minus_off_sd": 0.04073833430860024,
+      "per_seed_on_minus_off": [
+        -0.04990488177811081,
+        -0.022931842001824854,
+        -0.0610227136245407,
+        -0.11067768669908948,
+        -0.004143489213535911
+      ],
+      "positive_seeds": 0
+    },
+    "endpoint_alive_cells": {
+      "mut_on_mean": 5116.4,
+      "mut_on_sd": 1962.427399931014,
+      "mut_off_mean": 4354.2,
+      "mut_off_sd": 2283.465064326582,
+      "paired_delta_on_minus_off_mean": 762.2,
+      "paired_delta_on_minus_off_sd": 1131.645350805631,
+      "per_seed_on_minus_off": [
+        -632.0,
+        1222.0,
+        -214.0,
+        2025.0,
+        1410.0
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_occupied_genome_ids": {
+      "mut_on_mean": 25.8,
+      "mut_on_sd": 20.921281031523858,
+      "mut_off_mean": 22.4,
+      "mut_off_sd": 16.56200470957547,
+      "paired_delta_on_minus_off_mean": 3.4,
+      "paired_delta_on_minus_off_sd": 4.722287581247039,
+      "per_seed_on_minus_off": [
+        0.0,
+        5.0,
+        8.0,
+        -3.0,
+        7.0
+      ],
+      "positive_seeds": 3
+    },
+    "endpoint_distinct_controllers": {
+      "mut_on_mean": 23.8,
+      "mut_on_sd": 18.87326150934173,
+      "mut_off_mean": 20.4,
+      "mut_off_sd": 15.678010077812809,
+      "paired_delta_on_minus_off_mean": 3.4,
+      "paired_delta_on_minus_off_sd": 4.39317652729776,
+      "per_seed_on_minus_off": [
+        1.0,
+        6.0,
+        5.0,
+        -3.0,
+        8.0
+      ],
+      "positive_seeds": 4
+    },
+    "endpoint_genome_shannon_bits": {
+      "mut_on_mean": 1.8453518829720843,
+      "mut_on_sd": 1.1162730519146997,
+      "mut_off_mean": 1.3310139705256345,
+      "mut_off_sd": 0.9531629375893182,
+      "paired_delta_on_minus_off_mean": 0.5143379124464499,
+      "paired_delta_on_minus_off_sd": 0.8556780718708618,
+      "per_seed_on_minus_off": [
+        1.8092468312803485,
+        0.27763134586067806,
+        0.4766677337767078,
+        -0.5763412785051228,
+        0.5844849298196373
+      ],
+      "positive_seeds": 4
+    },
+    "endpoint_controller_shannon_bits": {
+      "mut_on_mean": 1.8346714904300554,
+      "mut_on_sd": 1.109050065161367,
+      "mut_off_mean": 1.3204663171237894,
+      "mut_off_sd": 0.9454230409604345,
+      "paired_delta_on_minus_off_mean": 0.5142051733062666,
+      "paired_delta_on_minus_off_sd": 0.8569284044900687,
+      "per_seed_on_minus_off": [
+        1.8121443263398969,
+        0.27645861045163733,
+        0.4728867656230733,
+        -0.5763412785051228,
+        0.5858774426218485
+      ],
+      "positive_seeds": 4
+    },
+    "late_churn_rate": {
+      "mut_on_mean": 0.1290877139705871,
+      "mut_on_sd": 0.20618516154515043,
+      "mut_off_mean": 0.10193068650312367,
+      "mut_off_sd": 0.14255929312314658,
+      "paired_delta_on_minus_off_mean": 0.027157027467463436,
+      "paired_delta_on_minus_off_sd": 0.06727504381897331,
+      "per_seed_on_minus_off": [
+        0.015233758734327411,
+        -0.029181542036090892,
+        0.0025822730483091305,
+        0.1438401525137935,
+        0.0033104950769780143
+      ],
+      "positive_seeds": 4
+    }
+  },
+  "patches_vs_flat_under_mut_on": {
+    "late_step_log_mean_alive": {
+      "patches_minus_flat_mean": 3763.8156000000004,
+      "patches_minus_flat_sd": 1567.7478191293396,
+      "per_seed_patches_minus_flat": [
+        5784.816000000001,
+        3905.0480000000002,
+        1635.462,
+        2973.416,
+        4520.336
+      ],
+      "positive_seeds": 5
+    },
+    "late_mean_occupied_genome_ids": {
+      "patches_minus_flat_mean": -3.56,
+      "patches_minus_flat_sd": 6.580121579423894,
+      "per_seed_patches_minus_flat": [
+        -11.1,
+        -7.399999999999999,
+        5.5,
+        -5.3,
+        0.5
+      ],
+      "positive_seeds": 2
+    },
+    "late_mean_distinct_controllers": {
+      "patches_minus_flat_mean": -4.659999999999998,
+      "patches_minus_flat_sd": 6.646277153414537,
+      "per_seed_patches_minus_flat": [
+        -12.3,
+        -9.8,
+        2.9000000000000057,
+        -5.3,
+        1.2000000000000028
+      ],
+      "positive_seeds": 2
+    },
+    "late_mean_genome_shannon_bits": {
+      "patches_minus_flat_mean": -1.619056403482837,
+      "patches_minus_flat_sd": 0.7871219980522143,
+      "per_seed_patches_minus_flat": [
+        -1.8703976160889115,
+        -0.38145868220637835,
+        -1.3460852442476146,
+        -2.338345264126881,
+        -2.158995210744398
+      ],
+      "positive_seeds": 0
+    },
+    "late_mean_controller_shannon_bits": {
+      "patches_minus_flat_mean": -1.6126371030969782,
+      "patches_minus_flat_sd": 0.7697597803719007,
+      "per_seed_patches_minus_flat": [
+        -1.8732804990401632,
+        -0.4128763203509995,
+        -1.323528958204665,
+        -2.338345264126881,
+        -2.1151544737621824
+      ],
+      "positive_seeds": 0
+    },
+    "late_frame_mean_energy_entropy_bits": {
+      "patches_minus_flat_mean": 0.13824715592493897,
+      "patches_minus_flat_sd": 0.19658651391503942,
+      "per_seed_patches_minus_flat": [
+        0.00044101981988999873,
+        0.018180723278027694,
+        0.4490330548580045,
+        0.004108632600855571,
+        0.2194723490679171
+      ],
+      "positive_seeds": 5
+    },
+    "late_frame_mean_infra_entropy_bits": {
+      "patches_minus_flat_mean": 0.26376246889793753,
+      "patches_minus_flat_sd": 0.45855511387136955,
+      "per_seed_patches_minus_flat": [
+        -0.008743469625461464,
+        -0.14607988622728962,
+        0.9823760009822431,
+        0.043394918237545335,
+        0.44786478112265016
+      ],
+      "positive_seeds": 3
+    }
+  },
+  "patches_vs_flat_under_mut_off": {
+    "late_step_log_mean_alive": {
+      "patches_minus_flat_mean": 3058.9384,
+      "patches_minus_flat_sd": 1863.3738607114783,
+      "per_seed_patches_minus_flat": [
+        5706.848,
+        2423.88,
+        1687.75,
+        1256.908,
+        4219.306
+      ],
+      "positive_seeds": 5
+    },
+    "late_mean_occupied_genome_ids": {
+      "patches_minus_flat_mean": -6.020000000000001,
+      "patches_minus_flat_sd": 7.0015712522261735,
+      "per_seed_patches_minus_flat": [
+        -7.300000000000001,
+        -17.0,
+        1.7999999999999972,
+        -5.0,
+        -2.6000000000000014
+      ],
+      "positive_seeds": 1
+    },
+    "late_mean_distinct_controllers": {
+      "patches_minus_flat_mean": -6.24,
+      "patches_minus_flat_sd": 6.640256019160708,
+      "per_seed_patches_minus_flat": [
+        -8.600000000000001,
+        -15.700000000000001,
+        2.5,
+        -5.0,
+        -4.399999999999999
+      ],
+      "positive_seeds": 1
+    },
+    "late_mean_genome_shannon_bits": {
+      "patches_minus_flat_mean": -1.896733783458759,
+      "patches_minus_flat_sd": 0.6398071441852679,
+      "per_seed_patches_minus_flat": [
+        -2.1040386775702205,
+        -1.029206308794329,
+        -1.4472530450710592,
+        -2.5613119811190543,
+        -2.3418589047391323
+      ],
+      "positive_seeds": 0
+    },
+    "late_mean_controller_shannon_bits": {
+      "patches_minus_flat_mean": -1.8887926418124956,
+      "patches_minus_flat_sd": 0.65111049900797,
+      "per_seed_patches_minus_flat": [
+        -2.1073909311070294,
+        -1.0191305764346046,
+        -1.4094660044106502,
+        -2.5613119811190543,
+        -2.3466637159911388
+      ],
+      "positive_seeds": 0
+    },
+    "late_frame_mean_energy_entropy_bits": {
+      "patches_minus_flat_mean": 0.1398666595223323,
+      "patches_minus_flat_sd": 0.15267549868945832,
+      "per_seed_patches_minus_flat": [
+        -0.00788659526754264,
+        0.03289927228575529,
+        0.37297924786170905,
+        0.09875126546808767,
+        0.20259010726365215
+      ],
+      "positive_seeds": 4
+    },
+    "late_frame_mean_infra_entropy_bits": {
+      "patches_minus_flat_mean": 0.31194075157213363,
+      "patches_minus_flat_sd": 0.46765493663702246,
+      "per_seed_patches_minus_flat": [
+        0.12058569358924431,
+        -0.20366985280061933,
+        1.0418326155999629,
+        0.16024825483228666,
+        0.44070704663979354
+      ],
+      "positive_seeds": 4
+    }
+  }
+}

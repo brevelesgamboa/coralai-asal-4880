@@ -1,0 +1,20 @@
+{
+  "base_commit": "7cef6bc4d0bdaf625c06a7b150b502d1c6b87478",
+  "protocol_sha256_before_first_result": "fca473b9621fcf82f1a5f908c4e8b31bf8d1393c7a16191d85e50798c91100be",
+  "cpu_regression_checks": 131,
+  "novelty_media_and_temporal_checks": 35,
+  "passed": true,
+  "versions": {
+    "torch": "2.7.1+cu126",
+    "taichi": [
+      1,
+      7,
+      4
+    ],
+    "numpy": "2.2.1",
+    "Pillow": "11.0.0",
+    "neat-python": "0.92",
+    "matplotlib": "3.10.0"
+  },
+  "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]"
+}

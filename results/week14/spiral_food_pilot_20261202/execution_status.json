@@ -1,0 +1,30 @@
+{
+  "spiral_seed42": {
+    "state": "completed",
+    "validation": {
+      "key": "spiral_seed42",
+      "reused": false,
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "budget_and_static_food_valid": true
+    },
+    "seed_gate": true
+  },
+  "spiral_seed43": {
+    "state": "completed",
+    "validation": {
+      "key": "spiral_seed43",
+      "reused": false,
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "budget_and_static_food_valid": true
+    },
+    "seed_gate": true
+  }
+}

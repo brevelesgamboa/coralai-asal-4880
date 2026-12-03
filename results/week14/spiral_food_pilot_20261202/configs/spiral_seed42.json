@@ -1,0 +1,43 @@
+{
+  "steps": 1000,
+  "shape": 400,
+  "backend": "cpu",
+  "device": "cpu",
+  "seed": 42,
+  "env": "trail",
+  "env_param": 4,
+  "env_options": {
+    "spawn": "spread",
+    "trail_width": 4.0,
+    "max_capacity": 20.0,
+    "inject_rate": 0.02,
+    "shift_interval": 0,
+    "shift_cells": 2,
+    "reverse_after_update": 0,
+    "resource_layout": {
+      "kind": "spiral",
+      "center": [
+        199.5,
+        199.5
+      ],
+      "inner_radius": 24.0,
+      "outer_radius": 144.0,
+      "turns": 2.5
+    }
+  },
+  "infra_decay": 0.0,
+  "defense_coeff": 0.0,
+  "radiate_interval": 50,
+  "cleanup_interval": 100,
+  "emergency_pop_cap": 1000,
+  "checkpoint_interval": 1000,
+  "log_interval": 10,
+  "screenshot_interval": 1000,
+  "max_screenshots": 2,
+  "save_frame_states": true,
+  "frame_state_format": "npz",
+  "log_resource_metrics": true,
+  "log_cell_events": true,
+  "save_initial_checkpoint": true,
+  "output_dir": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/spiral_food_pilot_20261202/spiral_seed42/run"
+}

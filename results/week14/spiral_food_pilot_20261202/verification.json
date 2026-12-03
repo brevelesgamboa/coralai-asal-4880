@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "73b27ae9992e4928daf9a73cadc23ba2b12f65d9ff6a91ca91d4722be5c652bf",
+  "reused_ring_references": true,
+  "ring_runs": {
+    "42": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed42/run",
+    "43": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed43/run"
+  },
+  "new_simulations_executed": 2,
+  "simulation_attempts": 2,
+  "retries": 0,
+  "all_effective_configs_and_runtime_fingerprints_match": true,
+  "seed_gate_files": [
+    "seed42_validation.json",
+    "seed43_validation.json"
+  ],
+  "first_seed_gate_before_second_seed": "Enforced by run_all; Seed 42 completed and passed seed42_validation.json before Seed 43 launched.",
+  "preflight_cpu_tests_passed": 130,
+  "preflight_novelty_tests_passed": 35,
+  "independent_checks_file": "independent_checks.json",
+  "trusted_renderer_max_error": 0.0,
+  "raw_bytes": 326155850,
+  "compact_bytes": 49350188,
+  "historical_trees_unchanged": true
+}
