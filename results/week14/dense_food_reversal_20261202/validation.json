@@ -1,0 +1,25 @@
+{
+  "starting_states_bitwise_equal": true,
+  "starting_reserves_bitwise_equal": true,
+  "initial_controller_parameters_equal": true,
+  "initial_genomes_equal": true,
+  "initial_registries_equal": true,
+  "initial_rng_states_equal": true,
+  "initial_registered_controllers": 50,
+  "initial_state_sha256": {
+    "continues": "5b700cd5722108a16da656126d2a3670a5b99fa75cbb390b396f95cb5138dd88",
+    "reverses": "5b700cd5722108a16da656126d2a3670a5b99fa75cbb390b396f95cb5138dd88"
+  },
+  "captures_per_condition": 97,
+  "dense_interval": 5,
+  "dense_window": [
+    450,
+    800
+  ],
+  "last_identical_pre_shift_capture": 620,
+  "first_reversed_shift": 625,
+  "full_state_prefix_hashes_equal": true,
+  "food_independent_alignment_checks": 194,
+  "first_food_difference": 625,
+  "first_occupancy_difference": 630
+}

@@ -1,0 +1,7 @@
+group,seed,hand_execution,selected_execution,loss_improvement_hand_minus_selected,snapshot_ongoing_change_selected_minus_hand,snapshot_changed_from_first_selected_minus_hand,closest_prior_occupancy_change_selected_minus_hand,endpoint_genome_switch_fraction_selected_minus_hand,event_churn_rate_selected_minus_hand,event_replacement_rate_selected_minus_hand
+search_selection,303,hand,candidates/g02_c02,-0.0026929471567557206,-0.014805169753086406,0.01779513888888884,-0.04475308641975301,-0.00713734567901235,,
+search_selection,7,hand/seed_7,candidates/g02_c02/seed_7,0.0032345177204746722,0.0016396604938271678,0.015625,-0.006076388888888881,0.0003375771604938269,,
+search_selection,13,hand/seed_13,candidates/g02_c02/seed_13,0.0006525059730374538,-0.0014467592592592587,0.00434027777777779,-0.007089120370370371,0.00019290123456790166,,
+heldout,101,heldout/seed_101/hand,heldout/seed_101/selected,0.0010861315531464077,-0.009114583333333315,-0.00390625,-0.012972608024691357,0.0023148148148148156,,
+heldout,202,heldout/seed_202/hand,heldout/seed_202/selected,-0.0009219063763328261,-0.005353009259259273,0.0030381944444444753,-0.03780864197530864,-0.008294753086419752,,
+heldout,404,heldout/seed_404/hand,heldout/seed_404/selected,-0.0009100782373658856,-0.015335648148148126,-0.05034722222222221,-0.009307484567901217,-0.0031828703703703706,,

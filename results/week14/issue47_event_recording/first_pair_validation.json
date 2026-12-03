@@ -1,0 +1,15 @@
+{
+  "seed": 101,
+  "completed_executions": [
+    "seed_101/hand",
+    "seed_101/selected"
+  ],
+  "events_per_execution": 200,
+  "validated_captures_per_execution": 11,
+  "new_embeddings_per_execution": 10,
+  "validated_intervals_per_execution": 18,
+  "configuration_seed_timestamps_and_hashes": "pass",
+  "event_schema_and_phase_balance": "pass",
+  "fresh_run_fingerprints_match_current_source": true,
+  "max_abs_loss_reproduction_error": 7.04773028825656e-08
+}

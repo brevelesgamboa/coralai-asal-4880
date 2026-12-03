@@ -520,6 +520,7 @@ class TrailEnvironment(StartEnvironment):
       shift_interval : int   — completed updates between reserve translations; 0 disables
       shift_cells    : int   — cells to translate remaining reserve along y, with wrapping
       reverse_after_update : int — 0 disables; reverse later scheduled shifts strictly after this completed update
+      resource_layout : dict — optional matched-area ring/two_patches; None preserves ribbon
     """
     name = "trail"
 
@@ -539,7 +540,13 @@ class TrailEnvironment(StartEnvironment):
                  shift_interval: int = 0,
                  shift_cells: int = 1,
                  reverse_after_update: int = 0,
-                 release_schedule: dict = None):
+                 release_schedule: dict = None,
+                 resource_layout: dict = None):
+        if resource_layout is not None:
+            from resource_geometry import validate_layout
+            validate_layout(resource_layout)
+        self.resource_layout = resource_layout
+        self.layout_metadata = None
         if spawn not in {"spread", "corner"}:
             raise ValueError("trail spawn must be spread or corner")
         for key, value in (("trail_width", trail_width), ("max_capacity", max_capacity),
@@ -649,6 +656,9 @@ class TrailEnvironment(StartEnvironment):
         inds = substrate.ti_indices[None]
 
         trail, prog = self._build_trail(w, h, device)
+        if self.resource_layout is not None:
+            from resource_geometry import rearrange_ribbon
+            trail, prog, self.layout_metadata = rearrange_ribbon(trail, prog, self.resource_layout)
         self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
         self._step_count = 0
         self._initial_capacity = float(self._capacity.double().sum())
@@ -723,6 +733,8 @@ class TrailEnvironment(StartEnvironment):
             "shift_interval": self.shift_interval, "shift_cells": self.shift_cells,
             **({"reverse_after_update": self.reverse_after_update} if self.reverse_after_update else {}),
             **({"release_schedule": dict(self.release_schedule)} if self.release_schedule is not None else {}),
+            **({"resource_layout": self.resource_layout, "layout_metadata": self.layout_metadata}
+               if self.resource_layout is not None else {}),
         }
 
 # ---------------------------------------------------------------------------
@@ -750,7 +762,7 @@ def make_env(env_name: str, param=None, options=None) -> StartEnvironment:
     options = {} if options is None else options
     if not isinstance(options, dict):
         raise ValueError("env_options must be a JSON object")
-    supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule"}
+    supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout"}
     if options and (env_name != "trail" or set(options) - supported):
-        raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule")
+        raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout")
     return cls(param, **options) if param is not None else cls(**options)

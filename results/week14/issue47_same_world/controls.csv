@@ -1,0 +1,5 @@
+control,synthetic,frames,unique_scoring_images,occupied_cells,loss_oe,novelty_display,changed_from_start,ongoing_change
+identical,True,10,1,765,0.8999999186435044,8.135649565144121e-08,0.0,0.0
+food_display_only,True,10,1,765,0.8999999186435044,8.135649565144121e-08,0.0,0.0
+padded_identical,True,10,1,765,0.8999999690797047,3.0920295324143865e-08,0.0,0.0
+rigid_translation,True,10,10,765,0.8851725811936169,0.014827418806383164,0.0897640306122449,0.06265943877551021

@@ -1,0 +1,24 @@
+{
+  "checkpoint_commit": "b9c9269ddee5ba550366c37ca421f2afbe980707",
+  "protocol_sha256_before_first_result": "775a78aec4f4c7a84f3954022b1c83df28c170b266ce2a95f8da069230e380a4",
+  "pure_cpu_regression_checks": 52,
+  "saved_media_and_event_checks": 13,
+  "passed": true,
+  "commands": [
+    "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m unittest tests.test_food_geometry_pilot tests.test_dense_food_reversal tests.test_food_presentation tests.test_measure_behavior_change tests.test_food_movement tests.test_food_direction.FoodDirectionTests.test_exact_schedule_before_release_and_no_boundary_crossing tests.test_food_direction.FoodDirectionTests.test_reversal_does_not_translate_previously_available_energy tests.test_food_direction.FoodDirectionTests.test_reversal_is_opt_in_and_default_metadata_is_unchanged -q",
+    "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 .venv-novelty/bin/python -m unittest tests.test_visual_review_pack tests.test_analyze_temporal_event_recording -q"
+  ],
+  "test_execution_scope": "Pure environment/geometry fixtures, saved-data checks and mocked failure launches only; tests launched no NEAT simulations.",
+  "initial_test_correction": "A resource-accounting test initially used a tolerance below the existing float32 subtraction residual (0.08447 units after25 food-only fixture updates). It now checks independent float32 depletion and ULP rounding bounds. Simulator arithmetic was not changed.",
+  "existing_dense_reversal_controller_and_state_check_preserved": true,
+  "versions": {
+    "torch": "2.7.1",
+    "taichi": "1.7.4",
+    "numpy": "2.2.1",
+    "Pillow": "11.0.0",
+    "neat-python": "0.92",
+    "matplotlib": "3.10.0"
+  },
+  "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]",
+  "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers"
+}

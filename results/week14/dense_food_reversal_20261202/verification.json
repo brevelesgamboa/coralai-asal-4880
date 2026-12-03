@@ -1,0 +1,44 @@
+{
+  "tests": {
+    "cpu_saved_data_and_display": {
+      "count": 36,
+      "passed": true,
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m unittest tests.test_dense_food_reversal tests.test_food_presentation tests.test_measure_behavior_change tests.test_food_direction.FoodDirectionTests.test_exact_schedule_before_release_and_no_boundary_crossing tests.test_food_direction.FoodDirectionTests.test_reversal_does_not_translate_previously_available_energy tests.test_food_direction.FoodDirectionTests.test_reversal_is_opt_in_and_default_metadata_is_unchanged -q"
+    },
+    "saved_media": {
+      "count": 4,
+      "passed": true,
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 .venv-novelty/bin/python -m unittest tests.test_visual_review_pack -v"
+    },
+    "saved_events": {
+      "count": 9,
+      "passed": true,
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 .venv-novelty/bin/python -m unittest tests.test_analyze_temporal_event_recording -q"
+    }
+  },
+  "simulations_completed": 2,
+  "horizon": 1000,
+  "seeds": [
+    42
+  ],
+  "historical_captured_full_states_equal": 82,
+  "historical_captured_full_states_checked": 82,
+  "common_schedule_resource_rows_0_through_624_equal": true,
+  "common_schedule_event_rows_1_through_624_equal": true,
+  "native_roi_measurement_rows_independently_checked": 142,
+  "decoded_visual_inspection": {
+    "closeup_updates": [
+      450,
+      620,
+      625,
+      650,
+      750,
+      800
+    ],
+    "overview_update": 625,
+    "observations": "Readable fixed-scale branching occupied structures; source boundaries diverge at625; local gain/loss and redistribution afterward. No clipped labels or tracked camera. Frequent turnover with fixed-location persistence."
+  },
+  "initial_check_environment_notes": "An initial broader .venv test invocation failed on missing evosax for saved-media imports and missing coralai PYTHONPATH for a subprocess integration test. The subprocess stopped at import before simulator initialization. Saved-media tests passed in .venv-novelty. The simulation-launching integration test was not rerun; actual two full recordings validate the new hook. No additional simulations were launched.",
+  "warnings": "Existing Taichi compiler precision warnings (i64 to i32 assignments) appeared in both runs. No runtime failure, nonfinite state, capture, provenance or decoding error.",
+  "raw_recording_bytes": 523527897
+}

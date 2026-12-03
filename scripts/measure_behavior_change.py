@@ -75,14 +75,19 @@ def read_cell_events(path, expected_steps=None):
     return events
 
 
+def per_update_event_rates(events):
+    """Existing churn/replacement definitions, reusable on aligned time windows."""
+    occupied = np.maximum(events["before"], 1)
+    return ((events["gains"] + events["losses"]) / occupied,
+            events["replacements"] / occupied)
+
+
 def churn_metrics(events):
     """Early/late churn and replacement rates, per occupied cell per update."""
     count = len(events["update"])
     if count < 4:
         raise ValueError("Need at least four updates")
-    occupied = np.maximum(events["before"], 1)
-    churn = (events["gains"] + events["losses"]) / occupied
-    replacement = events["replacements"] / occupied
+    churn, replacement = per_update_event_rates(events)
     half = count // 2
     early, late = float(churn[:half].mean()), float(churn[half:].mean())
     return {"early_churn_rate": early, "late_churn_rate": late,

@@ -1,0 +1,59 @@
+diff --git a/external/coralai/experiments/coral_dev/headless_coral.py b/external/coralai/experiments/coral_dev/headless_coral.py
+index 6486aea..ad2af39 100644
+--- a/external/coralai/experiments/coral_dev/headless_coral.py
++++ b/external/coralai/experiments/coral_dev/headless_coral.py
+@@ -53,6 +53,8 @@ parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH,
+ parser.add_argument("--seed", type=int, help="Override the saved configuration's random seed")
+ parser.add_argument("--output-dir", type=Path,
+                     help="Write to a new directory instead of the configured output_dir")
++parser.add_argument("--visual-recording-spec", type=Path,
++                    help="Optional JSON completed-update schedule for lightweight visual_states captures")
+ cli_args = parser.parse_args()
+ 
+ try:
+@@ -188,6 +190,20 @@ def main():
+         print(f"[resume] loaded {args.resume_from} (step {evolver.timestep})")
+ 
+     start_step = evolver.timestep
++    visual_recorder = None
++    if cli_args.visual_recording_spec is not None:
++        from visual_recording import VisualRecorder
++        if args.env != "trail":
++            raise ValueError("Visual resource recording requires trail")
++        visual_recorder = VisualRecorder(run_dir / "visual_states",
++                                         json.loads(cli_args.visual_recording_spec.read_text()), vars(args))
++
++    def capture_visual():
++        if visual_recorder is not None and evolver.timestep in visual_recorder.updates:
++            resource = {k: v.detach().cpu().numpy() if torch.is_tensor(v) else v
++                        for k, v in env.resource_state().items()}
++            visual_recorder.capture(evolver.timestep, substrate.mem.detach().cpu().numpy(), resource)
++
+     screenshots_dir = run_dir / "screenshots"
+     screenshots_dir.mkdir(exist_ok=True)
+     if args.save_frame_states:
+@@ -259,6 +275,7 @@ def main():
+             last_captured_step = step
+ 
+     capture(start_step)
++    capture_visual()
+     log_resources()
+     events_file = None
+     if args.log_cell_events:
+@@ -307,6 +324,7 @@ def main():
+                 if events_file is not None:
+                     events.observe("cull")
+             evolver.timestep = step + 1
++            capture_visual()
+             log_resources()
+             if events_file is not None:
+                 events_log.writerow(events.finish())
+@@ -333,6 +351,8 @@ def main():
+         if last_checkpoint_step != evolver.timestep:
+             evolver.save_checkpoint(run_dir, evolver.timestep)
+         metadata["completed_steps"] = evolver.timestep - start_step
++        if visual_recorder is not None:
++            visual_recorder.finish()
+         metadata["final_checkpoint"] = f"checkpoint_{evolver.timestep:07d}"
+         if args.env == "trail":
+             metadata["resource_budget"] = {k: v for k, v in env.resource_state().items()

@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "runs": [
+    {
+      "key": "ribbon_seed42",
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "embedded_timestamps_valid": true,
+      "budget_valid": true
+    },
+    {
+      "key": "ring_seed42",
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "embedded_timestamps_valid": true,
+      "budget_valid": true
+    },
+    {
+      "key": "two_patches_seed42",
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "embedded_timestamps_valid": true,
+      "budget_valid": true
+    }
+  ],
+  "controllers": {
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50
+  },
+  "initial_states": {
+    "non_food_channels_equal": true,
+    "food_dependent_energy_and_infrastructure_expected": true
+  }
+}
