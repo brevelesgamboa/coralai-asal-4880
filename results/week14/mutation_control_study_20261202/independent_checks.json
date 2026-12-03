@@ -1,0 +1,24 @@
+{
+  "historical_trees_unchanged": true,
+  "historical_week14_artifacts_verified": 168,
+  "historical_git_status_clean": true,
+  "protocol_unchanged": true,
+  "protocol_sha256": "fca473b9621fcf82f1a5f908c4e8b31bf8d1393c7a16191d85e50798c91100be",
+  "analysis_artifacts_verified": 3,
+  "per_seed_condition_rows_checked": 20,
+  "frame_rows_checked": 2020,
+  "checkpoint_rows_checked": 420,
+  "diversity_hierarchy_held_across_all_checkpoints": true,
+  "mut_off_checkpoints_checked": 210,
+  "mut_off_zero_novel_alleles_across_all_checkpoints": true,
+  "mut_on_runs_with_novel_alleles": 10,
+  "patches_resource_steps_bitwise_checked": 5005,
+  "patches_weather_and_supply_bitwise_equal_all_seeds": true,
+  "patches_spawn_events_by_seed": {
+    "42": 5,
+    "43": 5,
+    "44": 5,
+    "45": 5,
+    "46": 5
+  }
+}

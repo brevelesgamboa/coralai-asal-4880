@@ -227,7 +227,10 @@ class PatchesEnvironment(StartEnvironment):
                  inject_rate: float = 0.06,
                  spawn_interval: int = 250,
                  n_spawn: int = None,
-                 seed_infra: float = 0.4):
+                 seed_infra: float = 0.4,
+                 weather_seed: int = None):
+        if weather_seed is not None and (isinstance(weather_seed, bool) or not isinstance(weather_seed, int) or weather_seed < 0):
+            raise ValueError("weather_seed must be a non-negative integer or None")
         self.n_patches         = max(1, int(n_patches))
         self.patch_radius_frac = float(patch_radius_frac)
         self.max_capacity      = float(max_capacity)
@@ -235,8 +238,17 @@ class PatchesEnvironment(StartEnvironment):
         self.spawn_interval    = max(1, int(spawn_interval))
         self.n_spawn           = int(n_spawn) if n_spawn is not None else self.n_patches
         self.seed_infra        = float(seed_infra)
+        self.weather_seed      = weather_seed
+        self._weather_rng      = random.Random(weather_seed) if weather_seed is not None else random
         self._capacity  = None   # (W, H) tensor; 0 = dead, >0 = energy reserve
         self._step_count = 0
+        self._initial_capacity = 0.0
+        self._added_capacity = 0.0
+        self._requested = 0.0
+        self._delivered = 0.0
+        self._clipped = 0.0
+        self._spawn_events = 0
+        self._last_injection = None
         self._xs = None          # cached arange tensors for patch drawing
         self._ys = None
 
@@ -252,29 +264,49 @@ class PatchesEnvironment(StartEnvironment):
         self._ensure_coords(w, h, device)
         radius = self.patch_radius_frac * min(w, h)
         inds = substrate.ti_indices[None]
+        added = 0.0
         for _ in range(n):
-            cx = random.uniform(0, w)
-            cy = random.uniform(0, h)
+            cx = self._weather_rng.uniform(0, w)
+            cy = self._weather_rng.uniform(0, h)
             dist_sq = (self._xs - cx) ** 2 + (self._ys - cy) ** 2
             circle = (dist_sq <= radius ** 2).float()
             # Only activate cells that are currently dead (capacity == 0)
             new_cells = circle * (self._capacity == 0).float()
-            self._capacity += new_cells * self.max_capacity
+            cap_add = new_cells * self.max_capacity
+            self._capacity += cap_add
+            added += float(cap_add.double().sum())
             substrate.mem[0, inds.infra].add_(new_cells * self.seed_infra).clamp_(0, 100)
+        self._added_capacity += added
+        self._spawn_events += 1
 
     def seed(self, substrate):
         mem = substrate.mem
         w, h = mem.shape[2], mem.shape[3]
         device = substrate.torch_device
+        self._weather_rng = random.Random(self.weather_seed) if self.weather_seed is not None else random
         self._capacity = torch.zeros(w, h, device=device)
         self._step_count = 0
+        self._initial_capacity = 0.0
+        self._added_capacity = 0.0
+        self._requested = 0.0
+        self._delivered = 0.0
+        self._clipped = 0.0
+        self._spawn_events = 0
+        self._last_injection = torch.zeros_like(self._capacity)
         self._add_patches(self.n_patches, w, h, substrate)
+        self._initial_capacity = float(self._capacity.double().sum())
+        self._added_capacity = 0.0
 
     def step(self, substrate):
         inds = substrate.ti_indices[None]
         # Release energy proportional to remaining reserve; deplete reserve
         injection = self._capacity.clamp(max=self.inject_rate)
+        before = substrate.mem[0, inds.energy].double()
         substrate.mem[0, inds.energy].add_(injection).clamp_(0, 100)
+        self._requested += float(injection.double().sum())
+        self._delivered += float((substrate.mem[0, inds.energy].double() - before).sum())
+        self._clipped += float((before + injection.double() - 100).clamp(min=0).sum())
+        self._last_injection = injection
         self._capacity.sub_(injection).clamp_(min=0)
 
         self._step_count += 1
@@ -283,12 +315,26 @@ class PatchesEnvironment(StartEnvironment):
             w, h = mem.shape[2], mem.shape[3]
             self._add_patches(self.n_spawn, w, h, substrate)
 
+    def resource_state(self):
+        return {
+            "completed_update": self._step_count,
+            "capacity": self._capacity.detach().cpu(),
+            "last_injection": self._last_injection.detach().cpu(),
+            "initial_capacity": self._initial_capacity,
+            "cumulative_added_capacity": self._added_capacity,
+            "remaining_capacity": float(self._capacity.double().sum()),
+            "cumulative_requested": self._requested,
+            "cumulative_delivered": self._delivered,
+            "cumulative_clipped": self._clipped,
+            "spawn_events": self._spawn_events,
+        }
+
     @property
     def persist(self) -> bool:
         return True
 
     def to_dict(self) -> dict:
-        return {
+        d = {
             "name":              self.name,
             "n_patches":         self.n_patches,
             "patch_radius_frac": self.patch_radius_frac,
@@ -297,6 +343,9 @@ class PatchesEnvironment(StartEnvironment):
             "spawn_interval":    self.spawn_interval,
             "n_spawn":           self.n_spawn,
         }
+        if self.weather_seed is not None:
+            d["weather_seed"] = self.weather_seed
+        return d
 
 
 # ---------------------------------------------------------------------------
@@ -762,7 +811,15 @@ def make_env(env_name: str, param=None, options=None) -> StartEnvironment:
     options = {} if options is None else options
     if not isinstance(options, dict):
         raise ValueError("env_options must be a JSON object")
-    supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout"}
-    if options and (env_name != "trail" or set(options) - supported):
-        raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout")
+    trail_supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout"}
+    patch_supported = {"weather_seed"}
+    if options:
+        if env_name == "trail":
+            if set(options) - trail_supported:
+                raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout")
+        elif env_name == "patches":
+            if set(options) - patch_supported:
+                raise ValueError("patches env_options supports only weather_seed")
+        else:
+            raise ValueError("env_options supports only trail or patches options")
     return cls(param, **options) if param is not None else cls(**options)

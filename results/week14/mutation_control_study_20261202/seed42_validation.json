@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "runs": {
+    "flat_mut_on": {
+      "key": "flat_mut_on_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 23,
+      "max_novel_conn_alleles": 89
+    },
+    "flat_mut_off": {
+      "key": "flat_mut_off_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    },
+    "patches_mut_on": {
+      "key": "patches_mut_on_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 38,
+      "max_novel_conn_alleles": 144
+    },
+    "patches_mut_off": {
+      "key": "patches_mut_off_seed42",
+      "completed_steps": 1000,
+      "checkpoints": 21,
+      "frames": 101,
+      "event_rows": 1000,
+      "max_novel_node_alleles": 0,
+      "max_novel_conn_alleles": 0
+    }
+  },
+  "all_four_initial_controllers_rng_equal": {
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50
+  },
+  "all_four_initial_substrate_bitwise_equal": true,
+  "patches_weather_and_supply_bitwise_equal": true,
+  "patches_spawn_events": 5,
+  "patches_initial_capacity": 33930.0,
+  "patches_added_capacity": 101700.0,
+  "patches_total_requested": 94170.14704089612,
+  "patches_remaining_capacity": 41460.17114304751
+}
