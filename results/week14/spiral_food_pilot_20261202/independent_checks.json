@@ -1,0 +1,36 @@
+{
+  "historical_trees_unchanged": true,
+  "historical_artifacts_verified": 221,
+  "common_capture_rows_checked": 404,
+  "summary_rows_checked": 4,
+  "metrics_table_rows_checked": 4,
+  "analysis_artifacts_checked": 38,
+  "video_decoding_and_header_checks": [
+    {
+      "file": "ring_vs_spiral_seed42.mp4",
+      "frames": 101,
+      "size": [
+        1280,
+        1420
+      ],
+      "fps": "5/1",
+      "duration": "20.200000",
+      "max_decoded_frame_mae": 11.754526115023474,
+      "max_decoded_header_mae": 2.2243811274509806
+    },
+    {
+      "file": "ring_vs_spiral_seed43.mp4",
+      "frames": 101,
+      "size": [
+        1280,
+        1420
+      ],
+      "fps": "5/1",
+      "duration": "20.200000",
+      "max_decoded_frame_mae": 7.404318331866198,
+      "max_decoded_header_mae": 2.224001225490196
+    }
+  ],
+  "trusted_renderer_max_error": 0.0,
+  "protocol_unchanged": true
+}
