@@ -36,6 +36,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `python scripts/measure_behavior_change.py` finds the scripts package
 from scripts.temporal_robustness import change_summary  # noqa: E402
+from scripts.food_movement_records import expected_captures, validate_run_identity  # noqa: E402
 
 PROTOCOL = {
     "primary_outcome": "late_churn_rate: mean over completed updates in the second half of the run of "
@@ -49,7 +50,7 @@ PROTOCOL = {
 }
 
 
-def read_cell_events(path):
+def read_cell_events(path, expected_steps=None):
     """Read a run's cell_events.csv and check its bookkeeping before trusting it."""
     with Path(path).open() as stream:
         rows = list(csv.DictReader(stream))
@@ -58,6 +59,8 @@ def read_cell_events(path):
     updates = [int(r["completed_update"]) for r in rows]
     if updates != list(range(1, len(rows) + 1)):
         raise ValueError(f"cell_events updates must run 1..N without gaps: {path}")
+    if expected_steps is not None and len(rows) != expected_steps:
+        raise ValueError(f"cell_events has {len(rows)} updates, expected {expected_steps}: {path}")
     replacement_columns = [c for c in rows[0] if c.endswith("_replacements")]
     events = {"update": np.array(updates),
               "before": np.array([int(r["occupied_before"]) for r in rows]),
@@ -117,18 +120,46 @@ def load_frame(run_dir, update):
     path = Path(run_dir) / "frame_states" / f"update_{update:07d}"
     if path.with_suffix(".npz").exists():
         with np.load(path.with_suffix(".npz"), allow_pickle=False) as archive:
+            if "state" not in archive:
+                raise ValueError(f"Missing snapshot state: {path}")
+            if "completed_update" not in archive:
+                raise ValueError(f"Missing embedded completed_update: {path}")
+            timestamp = np.asarray(archive["completed_update"])
+            if timestamp.shape != () or timestamp.dtype.kind not in "iu" or int(timestamp) != update:
+                raise ValueError(f"Embedded completed_update differs from filename: {path}")
             return np.asarray(archive["state"])
     import torch
+    # Legacy PT state tensors have no timestamp; their companion resource capture does.
+    resource = torch.load(path.with_name(f"resource_{update:07d}.pt"), weights_only=True, map_location="cpu")
+    if resource.get("completed_update") != update:
+        raise ValueError(f"Companion resource completed_update differs from filename: {path}")
     return torch.load(path.with_suffix(".pt"), weights_only=True, map_location="cpu").numpy()
 
 
-def snapshot_metrics(run_dir):
+def snapshot_metrics(run_dir, expected_updates=None, expected_shape=None, frame_format=None):
     """Occupancy (genome channel >= 0) change between consecutive saved snapshots."""
     names = sorted(p.name for p in (Path(run_dir) / "frame_states").glob("update_*") if p.suffix in (".npz", ".pt"))
-    updates = sorted({int(re.search(r"update_(\d+)", n).group(1)) for n in names})
+    matches = [re.fullmatch(r"update_(\d+)\.(npz|pt)", name) for name in names]
+    if not all(matches):
+        raise ValueError(f"Malformed snapshot filename in {run_dir}")
+    updates = sorted(int(match.group(1)) for match in matches)
+    if len(updates) != len(set(updates)):
+        raise ValueError(f"Duplicate snapshot update in {run_dir}")
+    if frame_format is not None and any(match.group(2) != frame_format for match in matches):
+        raise ValueError(f"Snapshot format differs from configuration in {run_dir}")
+    if expected_updates is not None and updates != list(expected_updates):
+        raise ValueError(f"Snapshot capture schedule differs from expected updates in {run_dir}")
     if len(updates) < 3:
         raise ValueError(f"Need at least three snapshots in {run_dir}")
-    summary = change_summary([load_frame(run_dir, u)[0, 13] >= 0 for u in updates])
+    occupancy = []
+    for update in updates:
+        state = load_frame(run_dir, update)
+        if (state.ndim != 4 or state.shape[:2] != (1, 14)
+                or (expected_shape is not None and state.shape[2:] != (expected_shape, expected_shape))
+                or not np.issubdtype(state.dtype, np.number) or not np.isfinite(state).all()):
+            raise ValueError(f"Invalid snapshot state shape or values at update {update} in {run_dir}")
+        occupancy.append(state[0, 13] >= 0)
+    summary = change_summary(occupancy)
     return {"snapshot_late_change": summary["late_change"], "snapshot_changed_from_start": summary["changed_from_start"],
             "snapshot_ongoing_change": summary["ongoing_change"], "snapshots": len(updates)}
 
@@ -136,28 +167,34 @@ def snapshot_metrics(run_dir):
 def analyze_batch(batch_dir, include_snapshots=True, reference="fixed"):
     batch_dir = Path(batch_dir)
     manifest = json.loads((batch_dir / "batch_manifest.json").read_text())
-    rows, events_by_run, missing = [], {}, []
+    resolved = manifest["resolved_parameters"]
+    steps, shape, interval = (int(resolved[key]) for key in ("steps", "shape", "capture_interval"))
+    captures = expected_captures(steps, interval)
+    rows, events_by_run, missing, seen = [], {}, [], set()
     for entry in manifest["planned_runs"]:
         condition, seed = entry["condition"], int(entry["seed"])
+        if entry["run_id"] != f"{condition}/seed_{seed}" or (condition, seed) in seen:
+            raise ValueError(f"Duplicate or inconsistent run identity: {entry['run_id']}")
+        seen.add((condition, seed))
         run_dir = batch_dir / "runs" / condition / f"seed_{seed}" / "run"
         events_path = run_dir / "cell_events.csv"
         if not events_path.is_file():
             missing.append({"run_id": entry["run_id"], "reason": "cell_events.csv not found"})
             continue
-        events = read_cell_events(events_path)
+        config = dict(manifest["condition_configs"][condition], seed=seed)
+        if (config["steps"] != steps or config["shape"] != shape
+                or config["screenshot_interval"] != interval):
+            raise ValueError(f"Condition configuration differs from resolved recording schedule: {entry['run_id']}")
+        validate_run_identity(run_dir, config)
+        events = read_cell_events(events_path, expected_steps=steps)
         row = {"run_id": entry["run_id"], "condition": condition, "seed": seed, **churn_metrics(events)}
         if include_snapshots:
-            try:
-                row.update(snapshot_metrics(run_dir))
-            except (FileNotFoundError, ValueError) as error:
-                missing.append({"run_id": entry["run_id"], "reason": f"snapshots: {error}"})
+            row.update(snapshot_metrics(run_dir, expected_updates=captures, expected_shape=shape,
+                                        frame_format=config.get("frame_state_format", "pt")))
         rows.append(row)
         events_by_run[(condition, seed)] = events
     if not rows:
         raise ValueError(f"No runs with cell_events.csv under {batch_dir}")
-    lengths = {len(e["update"]) for e in events_by_run.values()}
-    if len(lengths) != 1:
-        raise ValueError(f"Runs have different lengths: {sorted(lengths)}")
     conditions = sorted({r["condition"] for r in rows} - {reference})
     outcomes = ["late_churn_rate", "early_churn_rate", "late_replacement_rate", "snapshot_late_change", "snapshot_changed_from_start"]
     paired = []

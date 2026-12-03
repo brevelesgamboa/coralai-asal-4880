@@ -21,10 +21,15 @@ Usage (fresh output directory required):
 import argparse
 import csv
 import json
+import sys
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.analysis_stats import spearman_rho as spearman  # noqa: E402
+from scripts.temporal_robustness import TIE  # noqa: E402
 
 LOSS_TOLERANCE = 1e-5   # float32 embeddings vs the stored float32 jax loss
 
@@ -56,16 +61,12 @@ def first_last_similarity(z):
     return float(z[0] @ z[-1])
 
 
-def spearman(a, b):
-    ranks = lambda v: np.argsort(np.argsort(v))
-    return float(np.corrcoef(ranks(a), ranks(b))[0, 1])
-
-
 def reliability(losses):
     """Split a (worlds x seeds) score table into real world differences vs noise.
 
-    Every world is run on the same seeds, so a seed shifts all worlds together; that shared shift
-    is removed first (the search compares worlds on the same seeds, so it cancels there too).
+    Remove shared seed shifts for this variance split. They cancel differences
+    of means, but not a selection penalty on across-seed SD; the noise-only
+    selection comparison below retains the shared seed effects.
     """
     table = np.asarray(losses, dtype=np.float64)
     if table.ndim != 2 or table.shape[0] < 3 or table.shape[1] < 2 or not np.isfinite(table).all():
@@ -77,10 +78,12 @@ def reliability(losses):
     noise_var = ((centered - world_means[:, None]) ** 2).sum() / ((worlds - 1) * (seeds - 1))
     total_var = world_means.var(ddof=1)
     true_var = max(total_var - noise_var / seeds, 0.0)
+    rank_correlations = [spearman(table[:, a], table[:, b]) for a, b in combinations(range(seeds), 2)]
+    defined_ranks = [r for r in rank_correlations if r is not None]
     return {"reliability": float(true_var / total_var) if total_var > 0 else 0.0,
             "world_sd": float(np.sqrt(true_var)), "run_noise_sd": float(np.sqrt(noise_var)),
             "seed_effect_sd": float(seed_means.std(ddof=1)),
-            "seed_pair_rank_r": float(np.mean([spearman(table[:, a], table[:, b]) for a, b in combinations(range(seeds), 2)])),
+            "seed_pair_rank_r": float(np.mean(defined_ranks)) if defined_ranks else None,
             "world_means_after_seed_removed": world_means.tolist()}
 
 
@@ -95,14 +98,37 @@ def world_effect_p_value(losses, draws=5000, seed=0):
     return float((hits + 1) / (draws + 1))
 
 
-def best_of_n_by_noise(run_noise_sd, n_worlds, n_seeds, draws=5000, seed=0):
-    """If worlds did NOT differ at all, how far would the best of n worlds beat a reference world by luck?"""
+def best_of_n_by_noise(run_noise_sd, n_worlds, n_seeds, draws=5000, seed=0, *,
+                       spread_penalty=0.0, seed_effects=None):
+    """Conditional Gaussian illustration of the actual incumbent selection rule.
+
+    n_worlds counts proposal evaluations, including repeated configurations.
+    Each draw has a separate hand-designed reference, which remains eligible
+    and wins improvements <= TIE. All evaluations share the same seed effects.
+    This matches the statistic and budget, not adaptive CMA-ES correlations;
+    the percentile is not a calibrated search p-value or a confidence interval.
+    """
+    if (not np.isfinite(run_noise_sd) or run_noise_sd < 0 or n_worlds < 0 or n_seeds < 2
+            or draws < 1 or not np.isfinite(spread_penalty) or spread_penalty < 0):
+        raise ValueError("Require nonnegative noise/penalty/proposals, at least two seeds and one draw")
+    offsets = np.zeros(n_seeds) if seed_effects is None else np.asarray(seed_effects, dtype=float)
+    if offsets.shape != (n_seeds,) or not np.isfinite(offsets).all():
+        raise ValueError("Need one finite shared effect per search seed")
+    offsets = offsets - offsets.mean()
     rng = np.random.default_rng(seed)
-    gaps = []
-    for _ in range(draws):
-        means = rng.normal(0.0, run_noise_sd, size=(n_worlds, n_seeds)).mean(axis=1)
-        gaps.append(means[0] - means.min())
-    return {"mean_gap": float(np.mean(gaps)), "p95_gap": float(np.percentile(gaps, 95))}
+    noise = rng.normal(0.0, run_noise_sd, size=(draws, n_worlds + 1, n_seeds)) + offsets
+    scores = noise.mean(axis=2) + spread_penalty * noise.std(axis=2, ddof=1)
+    best = scores[:, 0].copy()
+    for candidate in scores[:, 1:].T:
+        best = np.where(candidate < best - TIE, candidate, best)
+    gaps = scores[:, 0] - best
+    return {"mean_gap": float(np.mean(gaps)), "p95_gap": float(np.percentile(gaps, 95)),
+            "proposal_evaluations": n_worlds, "reference_evaluations": 1, "n_seeds": n_seeds,
+            "spread_penalty": float(spread_penalty), "shared_seed_effects": offsets.tolist(),
+            "reference_in_selection": True, "tie_tolerance": TIE, "draws": draws, "random_seed": seed,
+            "selection": "min(mean loss + spread_penalty * sample SD), reference wins ties",
+            "scope": "Conditional iid Gaussian residuals with shared seed effects; adaptive proposals and "
+                     "correlations between repeated configurations are not modeled. Not a calibrated search p-value."}
 
 
 FRAME_SAMPLES = {
@@ -146,7 +172,8 @@ def load_runs(results_dir):
             checked += 1
     if checked == 0 or worst > LOSS_TOLERANCE:
         raise ValueError(f"numpy loss does not reproduce the stored scores (checked {checked}, worst error {worst:.3g})")
-    return keys, np.stack(runs), seeds, {"runs_checked": checked, "max_abs_error": worst, "tolerance": LOSS_TOLERANCE}
+    return keys, np.stack(runs), seeds, {"runs_checked": checked, "max_abs_error": worst,
+                                       "tolerance": LOSS_TOLERANCE, "candidate_evaluations": len(rows)}
 
 
 def score_table(embeddings, function):
@@ -168,6 +195,8 @@ def compare_scores(embeddings, definitions, reference_means=None):
 
 def analyze(results_dir):
     keys, embeddings, seeds, validation = load_runs(results_dir)
+    settings = json.loads((Path(results_dir) / "search_settings.json").read_text())
+    penalty = settings.get("spread_penalty", 0.0)
     base = score_table(embeddings, oe_loss)
     base_result = reliability(base)
     sampling, reference = compare_scores(embeddings, FRAME_SAMPLES, base.mean(axis=1))
@@ -175,12 +204,17 @@ def analyze(results_dir):
     adjacent = np.array([embeddings[w, s, i] @ embeddings[w, s, i + 1] for w in range(len(keys)) for s in range(len(seeds))
                          for i in range(embeddings.shape[2] - 1)])
     selection = json.loads((Path(results_dir) / "selection.json").read_text())
+    if selection.get("search_seeds", seeds) != seeds or selection.get("spread_penalty", penalty) != penalty:
+        raise ValueError("Selection and search settings disagree on seeds or spread penalty")
     return {
         "validation_of_numpy_score": validation, "n_unique_worlds": len(keys), "seeds": seeds,
         "frames_per_run": int(embeddings.shape[2]),
         "asal_all_frames": {k: v for k, v in base_result.items() if k != "world_means_after_seed_removed"},
         "world_effect_permutation_p": world_effect_p_value(base),
-        "luck_only_best_of_n": best_of_n_by_noise(base_result["run_noise_sd"], len(keys), len(seeds)),
+        "luck_only_best_of_n": best_of_n_by_noise(
+            base_result["run_noise_sd"], validation["candidate_evaluations"], len(seeds),
+            spread_penalty=penalty,
+            seed_effects=base.mean(axis=0) - base.mean()),
         "observed_search_selection_gain": selection["selection_loss_improvement_vs_hand"],
         "adjacent_frame_cosine": {"min": float(adjacent.min()), "median": float(np.median(adjacent)), "max": float(adjacent.max())},
         "frame_sampling": sampling, "alternative_scores": others,
@@ -196,11 +230,13 @@ def save_figure(base_table, path):
     centered = base_table - base_table.mean(axis=0)
     figure, axis = plt.subplots(figsize=(5, 5), constrained_layout=True)
     axis.scatter(centered[:, 0], centered[:, 1], s=18)
-    limit = float(np.abs(centered[:, :2]).max()) * 1.1
+    limit = float(np.abs(centered[:, :2]).max()) * 1.1 or 1e-12
+    correlation = spearman(base_table[:, 0], base_table[:, 1])
+    rank_text = "undefined (constant scores)" if correlation is None else f"{correlation:.2f}"
     axis.plot([-limit, limit], [-limit, limit], color="gray", linestyle="--", linewidth=1)
     axis.set(xlim=(-limit, limit), ylim=(-limit, limit), xlabel="Novelty score, seed A (shared seed shift removed)",
              ylabel="Novelty score, seed B (shared seed shift removed)",
-             title=f"Same {len(base_table)} worlds on two seeds\nrank agreement r = {spearman(base_table[:, 0], base_table[:, 1]):.2f}")
+             title=f"Same {len(base_table)} worlds on two seeds\nrank agreement r = {rank_text}")
     figure.savefig(path, dpi=160)
     plt.close(figure)
 
@@ -212,13 +248,14 @@ def main():
     args = parser.parse_args()
     summary, base, _ = analyze(args.results_dir)
     args.output_dir.mkdir(parents=True, exist_ok=False)
-    (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     with (args.output_dir / "scores_compared.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["group", "score", "reliability", "world_sd", "run_noise_sd", "seed_pair_rank_r", "rank_r_vs_asal_all_frames"])
         for group in ("frame_sampling", "alternative_scores"):
             for name, row in summary[group].items():
-                writer.writerow([group, name, *[round(row[k], 6) for k in ("reliability", "world_sd", "run_noise_sd", "seed_pair_rank_r", "rank_r_vs_asal_all_frames")]])
+                writer.writerow([group, name, *[round(row[k], 6) if row[k] is not None else None for k in
+                                               ("reliability", "world_sd", "run_noise_sd", "seed_pair_rank_r", "rank_r_vs_asal_all_frames")]])
     try:
         save_figure(base, args.output_dir / "seed_agreement.png")
     except ImportError:

@@ -8,7 +8,6 @@ import argparse
 import csv
 import hashlib
 import json
-import math
 import os
 from pathlib import Path
 import platform
@@ -22,6 +21,8 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from scripts.analysis_stats import pearson_r, spearman_rho  # noqa: E402,F401 - compatibility imports
 
 
 CLIP_MODEL = "openai/clip-vit-base-patch32"
@@ -72,54 +73,6 @@ def validate_protocol(protocol):
                                      ('siglip', SIGLIP_MODEL, SIGLIP_REVISION)):
         require(vision['models'][name]['identity'] == identity and vision['models'][name]['revision'] == revision,
                 f"Protocol {name} identity/revision differs from pinned scorer")
-
-
-def spearman_rho(xs, ys):
-    """Pure-Python Spearman rank correlation (handles ties with average ranks; returns None if constant)."""
-    import numpy as np
-
-    if len(xs) < 2 or len(xs) != len(ys):
-        return None
-    x = np.asarray(xs, dtype=np.float64)
-    y = np.asarray(ys, dtype=np.float64)
-    if np.all(x == x[0]) or np.all(y == y[0]):
-        return None
-
-    def rank_avg(arr):
-        order = np.argsort(arr, kind="mergesort")
-        ranks = np.empty_like(arr, dtype=np.float64)
-        i = 0
-        n = len(arr)
-        while i < n:
-            j = i
-            while j + 1 < n and arr[order[j + 1]] == arr[order[i]]:
-                j += 1
-            avg = 0.5 * (i + j) + 1.0
-            ranks[order[i:j + 1]] = avg
-            i = j + 1
-        return ranks
-
-    rx = rank_avg(x)
-    ry = rank_avg(y)
-    rx -= rx.mean()
-    ry -= ry.mean()
-    denom = float(math.sqrt(float((rx * rx).sum()) * float((ry * ry).sum())))
-    return float((rx * ry).sum() / denom) if denom > 0 else None
-
-
-def pearson_r(xs, ys):
-    import numpy as np
-
-    if len(xs) < 2 or len(xs) != len(ys):
-        return None
-    x = np.asarray(xs, dtype=np.float64)
-    y = np.asarray(ys, dtype=np.float64)
-    if np.all(x == x[0]) or np.all(y == y[0]):
-        return None
-    xc = x - x.mean()
-    yc = y - y.mean()
-    denom = float(math.sqrt(float((xc * xc).sum()) * float((yc * yc).sum())))
-    return float((xc * yc).sum() / denom) if denom > 0 else None
 
 
 def prepare_rendered_frames(batch_dir, protocol, render_dir, *, conditions=None, seeds=None):

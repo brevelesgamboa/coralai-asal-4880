@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.score_food_movement_followup_vision import pearson_r, spearman_rho  # noqa: E402
+from scripts.analysis_stats import pearson_r, spearman_rho  # noqa: E402
 
 
 DEFAULT_PROTOCOL = ROOT / "results/week14/food_movement_followup/protocol.json"
