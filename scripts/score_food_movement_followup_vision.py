@@ -29,8 +29,8 @@ CLIP_MODEL = "openai/clip-vit-base-patch32"
 CLIP_REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
 SIGLIP_MODEL = "google/siglip-base-patch16-224"
 SIGLIP_REVISION = "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed"
-DEFAULT_CLIP_CACHE = ROOT.parent / "coralai-atlas-validation/.cache/atlas-hf"
-DEFAULT_SIGLIP_CACHE = ROOT / ".cache/hf-siglip"
+DEFAULT_CLIP_CACHE = Path.home() / ".cache/huggingface"
+DEFAULT_SIGLIP_CACHE = ROOT / "data/model_cache/siglip-validation"
 DEFAULT_PROTOCOL = ROOT / "results/week14/food_movement_followup/protocol.json"
 
 
@@ -487,10 +487,10 @@ def main(argv=None):
     parser.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL)
     parser.add_argument("--conditions", nargs="+", help="Optional subset of conditions")
     parser.add_argument("--seeds", nargs="+", type=int, help="Optional subset of seeds")
-    parser.add_argument("--clip-python", type=Path, default=ROOT.parent / "coralai-atlas-validation/.venv/bin/python")
-    parser.add_argument("--siglip-python", type=Path, default=ROOT / ".cache/venv-siglip/bin/python")
+    parser.add_argument("--clip-python", type=Path, default=ROOT / ".venv-novelty/bin/python")
+    parser.add_argument("--siglip-python", type=Path, default=ROOT / ".venv/bin/python")
     parser.add_argument("--clip-snapshot", type=Path, default=DEFAULT_CLIP_CACHE / f"hub/models--openai--clip-vit-base-patch32/snapshots/{CLIP_REVISION}")
-    parser.add_argument("--siglip-snapshot", type=Path, default=DEFAULT_SIGLIP_CACHE / f"hub/models--google--siglip-base-patch16-224/snapshots/{SIGLIP_REVISION}")
+    parser.add_argument("--siglip-snapshot", type=Path, default=DEFAULT_SIGLIP_CACHE / f"models--google--siglip-base-patch16-224/snapshots/{SIGLIP_REVISION}")
     parser.add_argument("--skip-clip", action="store_true")
     parser.add_argument("--skip-siglip", action="store_true")
     parser.add_argument("--force", action="store_true", help="Deprecated compatibility flag; existing outputs are always protected")

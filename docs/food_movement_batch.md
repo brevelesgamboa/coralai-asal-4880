@@ -90,7 +90,7 @@ The same-execution snapshot comparison below supplies direct validation on the s
 
 ### Same-execution temporal validation
 
-[Saved evidence](../results/week14/issue47_same_world/) covers **all 202 executions**: 64 proposals × three search seeds (303/7/13), three hand baselines, six held-out executions (hand/selected × 101/202/404), and one fixed-food context run. Repeated configurations remain separate executions. Archived embeddings are matched to their original evaluation bytes, state/image hashes, configuration, seed, completion, source/model contracts and timestamped resource companions; configuration/seed equality alone never permits a match. Raw captures remain in the original local search worktree. Restore that exact result tree on another machine and pass `--raw-root /path/to/original/result-tree`; another execution is not a substitute.
+[Saved evidence](../results/week14/issue47_same_world/) covers **all 202 executions**: 64 proposals × three search seeds (303/7/13), three hand baselines, six held-out executions (hand/selected × 101/202/404), and one fixed-food context run. Repeated configurations remain separate executions. Archived embeddings are matched to their original evaluation bytes, state/image hashes, configuration, seed, completion, source/model contracts and timestamped resource companions; configuration/seed equality alone never permits a match. Local raw captures from the `#37` tree remain gitignored under `.cache/recovered_worktrees/issue37_novelty_multiseed/results/week12/issue37_novelty_multiseed`; pass `--raw-root /path/to/original/result-tree` when validating against matching historical contract code (current `main` intentionally adds newer simulator config options). Another execution is not a substitute.
 
 ```bash
 JAX_PLATFORMS=cpu HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
@@ -197,8 +197,8 @@ The [five short MP4 comparisons](../results/week14/visual_review_pack_20261202/)
 
 ```bash
 .venv-novelty/bin/python scripts/build_visual_review_pack.py \
-  --food-batch-dir ../coralai-asal-4880/results/week14/food_movement_batch \
-  --reversal-dir ../coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118 \
+  --food-batch-dir results/week14/food_movement_batch \
+  --reversal-dir results/week13/food_direction_change/seed42_20261118 \
   --event-recording-dir .cache/same_world_event_recording \
   --output-dir .cache/reproduction/visual_review_pack
 ```
@@ -223,7 +223,7 @@ Re-rendering reads saved states only and requires `.venv`, Taichi/Torch/Pillow/N
 # Separately authorized reproduction only: launches exactly TWO 1,000-update simulations.
 # Every destination must be fresh; pass the local ignored historical seed-42 raw directory.
 .venv/bin/python scripts/dense_food_reversal.py record \
-  --historical-dir ../coralai-asal-4880-food-movement-speeds/results/week13/food_direction_change/seed42_20261118 \
+  --historical-dir results/week13/food_direction_change/seed42_20261118 \
   --recording-dir .cache/reproduction/dense_food_reversal_recording
 ```
 
@@ -431,7 +431,7 @@ Both current RGB paths normalize across the full spatial plane including empty c
 
 The prompt is exactly **`branching colonies`**, with no template. CLIP uses `openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`, normalized cosine (`-ASAL target loss`); SigLIP uses `google/siglip-base-patch16-224@7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed`, raw `logits_per_image[:,0]` without sigmoid. CLIP loads RGB float32 /255 with its existing normalization; SigLIP uses the pinned slow processor (224 bicubic, rescale /255, mean/std 0.5), CPU float32 eager attention and text padding to 64. Keep these score scales separate. Average 20 snapshots at completed updates 50–1000 within each run; compare matched seeds, not independent frames.
 
-Use [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py) for pinned two-model scoring. It checks cached weight hashes against the frozen protocol. Defaults use `../coralai-atlas-validation/.venv/bin/python` and its `.cache/atlas-hf` CLIP cache, plus `.cache/venv-siglip/bin/python` and `.cache/hf-siglip` here; override paths explicitly when moving machines. Workers run offline. The older `score_food_movement_batch_vision.py` remains a compatibility entry point for optional single-model/occupancy runs and records unavailable models as skipped; it is not the pinned evidence pipeline. No new dependencies were added during cleanup.
+Use [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py) for pinned two-model scoring. It checks cached weight hashes against the frozen protocol. Defaults use `.venv-novelty/bin/python` with `~/.cache/huggingface` for CLIP and `.venv/bin/python` with `data/model_cache/siglip-validation` for SigLIP; override paths explicitly when moving machines. Workers run offline. The older `score_food_movement_batch_vision.py` remains a compatibility entry point for optional single-model/occupancy runs and records unavailable models as skipped; it is not the pinned evidence pipeline. No new dependencies were added during cleanup.
 
 ## Reproduce analysis from saved evidence
 
