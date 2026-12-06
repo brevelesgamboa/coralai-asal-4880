@@ -69,7 +69,59 @@ Read-only verification and saved-frame export accept `verify --run-dir RUN` and 
 
 After the smoke, a direct-CLI compatibility fix moved the shared-renderer import below the repository path bootstrap in `coralai_search.py`. No evaluation calculations changed. The smoke's source copy and hashes remain as executed. Strict future re-execution of this evidence requires its recorded sources, including that import placement; saved export and verification remain available with current code. No further simulation was run after this fix.
 
-This smoke establishes pipeline operation only. It does not establish diversity, complexity, generalization or search improvement. A shared three-mode comparison still needs a common declared protocol: the supervised adapter currently searches different parameters and uses a different seed/prompt plan. Historical search results cannot validate corrected physics or this new integration.
+This smoke establishes pipeline operation only. It does not establish diversity, complexity, generalization or search improvement. The shared protocol below aligns future searches; historical search results cannot validate corrected physics or this new integration.
+
+### Shared three-mode protocol
+
+[protocol.json](../configs/shared_three_mode/protocol.json) declares `original_coralai_three_mode_v1`: corrected original Torch/Taichi Coralai, the occupancy renderer and pinned CLIP above, 48x48 cells, 200 completed updates, saved states at 0..200 every 20, and ten scored frames excluding zero. It fixes every runner setting and searches only integer shift interval 10..60 and shift cells 1..8 through the existing temporal decoder. Supervised decoding opts into `parameter_space=temporal_movement_v1`; the historical top-level radiation/decay path remains `legacy_radiation_decay_v1`, including its original configurations.
+
+Training seeds are **303, 7, 13** and optimizer seeds are **0, 1**, with independent RNGs. Confirmation seeds **610001, 610002, 610003** were reserved after checking 8,418 recorded text files, including ignored raw-run metadata; the [audit](../configs/shared_three_mode/confirmation_seed_audit.json) records its scope and inventory fingerprint. Confirmation is never run automatically. The exact frozen supervised target is **`branching colonies`**, one literal prompt without templates or an ensemble, taken from the existing supervised settings before new scores were collected.
+
+Both scalar modes reuse Sep-CMA-ES. Supervised minimizes the existing ASAL negative image/text cosine averaged over ten frames; temporal novelty minimizes the existing ASAL zero-masked temporal objective. Both select by per-seed mean loss plus sample standard deviation, requiring improvement greater than 1e-7 over the earlier entry; handmade wins ties and baseline is excluded. Illumination reuses greedy embedding retention. Its multi-seed descriptor explicitly normalizes the arithmetic mean of the normalized **final-frame** embeddings, without pooling time. Children come from retained parents. All modes save complete per-seed settings, stable logical and numeric IDs, scores, embeddings and source/model/physics contracts.
+
+Validate without model loading or simulation:
+
+```bash
+.venv-novelty/bin/python -m scripts.coralai_illuminate protocol \
+  --protocol configs/shared_three_mode/protocol.json --action validate
+```
+
+The bounded development smoke command is:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 JAX_PLATFORMS=cpu \
+XLA_PYTHON_CLIENT_PREALLOCATE=false OMP_NUM_THREADS=1 \
+.venv-novelty/bin/python -m scripts.coralai_illuminate protocol \
+  --protocol configs/shared_three_mode/protocol.json --action smoke \
+  --output-dir results/week14/shared_three_mode_smoke_20261205 \
+  --raw-dir .cache/shared_three_mode_smoke_20261205
+```
+
+The smoke uses optimizer seed 0, evaluation seeds 303/7 and four proposals per mode. Illumination starts with two entries and adds two children before retaining two, so it exercises archive selection. Baseline is fixed food (interval 0, cells 4); handmade uses interval 25, cells 4. These are the only reference configurations, evaluated once per seed and shared across modes. Scalar duplicates consume proposal slots. Exact effective-config/seed/contract matches reuse only this invocation's saved evaluation; every cache hit is counted. Illumination rejects repeated decoded worlds within an optimizer archive and records redraws. Maximum cost is 24 candidate simulations, four reference simulations and one identified re-execution, before cache savings.
+
+The primary ecosystem measurement is mean occupied fraction at saved updates **120, 140, 160, 180, 200**. Secondary measurements are final occupied fraction, occupancy turnover over the five intervals from 100 to 200, final genome Shannon bits and final occupied genome count. Comparisons pair simulation seeds, subtract each reference, average archive entries equally within optimizer seed, then average optimizer seeds equally. Report individual paired differences, means and sample standard deviations. Objective values are never compared across modes. Initial tensors, reserve, controllers, registries and saved RNG states must match within each simulation seed across configurations.
+
+[Smoke evidence](../results/week14/shared_three_mode_smoke_20261205/) contains `protocol.json`, source copies, `evaluation_contract.json`, execution/cache accounting, complete candidate records, saved-pool retention traces, common measurements, initial-state checks, a labeled saved-frame gallery, re-execution verification and an integrity manifest. Raw captures and initial/final controller checkpoints stay under the matching ignored `.cache` directory. The source gate runs before cache reuse and execution, and again before sealing evidence. The prior illumination smoke retains its original source identity.
+
+The completed smoke used **17 simulations in 64.62 seconds**, with 29 evaluation requests and 12 cache hits: four reference simulations, twelve unique candidate simulations and one re-execution. Supervised selected `reference_handmade`; novelty selected `temporal_novelty_o0_c0000` (ID 4); illumination retained `illumination_o0_c0002` and `illumination_o0_c0003` (IDs 10, 11). Independent saved-pool reconstruction removed IDs 9 then 8. Initial state/controller/RNG checks passed per seed, with zero resource clipping. Source fingerprints still match the collected evidence; no implementation changed after collection.
+
+Re-execution of illumination ID 10 on seed 303 matched initial controller parameters but differed in final pixels, with maximum embedding-component difference 0.0244679. This is a separate trajectory; original selection evidence remains intact. All saved-frame gallery exports match their recorded source pixels. No confirmation seed or seed 13 was executed in development.
+
+Per-update occupancy, energy and infrastructure totals are available in raw step logs; capture-level resource delivery/reserve diagnostics remain in each evaluation's scores. Only final genome entropy is recorded by this shared driver; a sampled series can be reconstructed from captured tensors. **Continuous entropy, lineage persistence and lineage-aware survival remain unimplemented.** Occupancy turnover is sampled morphological change, not locomotion or adaptation. The smoke supports pipeline operation only. `--action run` uses the declared study training budget and remains unexecuted; confirmation remains a separate future phase requiring authorization.
+
+Recommended bounded study: optimizer seeds 0/1, 16 proposals per mode per optimizer seed, using population 4 for four scalar generations and illumination initial capacity 4 plus six updates of two children. Train on all three declared training seeds, retain four archive entries, and confirm both scalar selections and every retained archive entry on the three reserved seeds. [next_study_budget.json](../results/week14/shared_three_mode_smoke_20261205/next_study_budget.json) records the unexecuted recommendation:
+
+| Budget component | Upper bound |
+| --- | ---: |
+| Candidate proposals, all modes and optimizer seeds | 96 |
+| Candidate simulations across three training seeds | 288 |
+| Two training references across three seeds | 6 |
+| Scalar selections: two modes x two optimizers x three confirmation seeds | 12 |
+| Archive entries: four entries x two optimizers x three confirmation seeds | 24 |
+| Two confirmation references across three seeds | 6 |
+| Total simulator executions | **336** |
+
+The smoke measured 3.269 seconds per uncached evaluation on average, giving about 18.3 minutes for 336 evaluations; allow roughly 20 to 25 minutes for setup, I/O and system variation. This is a planning estimate. The upper bound assumes no duplicate/cache savings. Confirmation is excluded from development and never triggered by training selection.
 
 ## Findings
 

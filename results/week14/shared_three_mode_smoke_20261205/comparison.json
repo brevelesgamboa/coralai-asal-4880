@@ -1,0 +1,492 @@
+{
+  "simulation_seeds": [
+    303,
+    7
+  ],
+  "primary_measurement": "late_occupied_fraction",
+  "by_optimizer": {
+    "0": {
+      "supervised": {
+        "candidate_ids": [
+          "reference_handmade"
+        ],
+        "per_seed": [
+          {
+            "late_occupied_fraction": 0.6519097222222221,
+            "final_occupied_fraction": 0.6944444444444444,
+            "late_occupancy_turnover": 0.2767361111111111,
+            "final_genome_shannon_bits": 0.8934437920323861,
+            "final_occupied_genome_ids": 18.0
+          },
+          {
+            "late_occupied_fraction": 0.20225694444444448,
+            "final_occupied_fraction": 0.22265625,
+            "late_occupancy_turnover": 0.08177083333333332,
+            "final_genome_shannon_bits": 2.6275440731455464,
+            "final_occupied_genome_ids": 33.0
+          }
+        ],
+        "paired_differences": {
+          "baseline": [
+            {
+              "late_occupied_fraction": 0.21423611111111102,
+              "final_occupied_fraction": 0.23654513888888884,
+              "late_occupancy_turnover": 0.10520833333333335,
+              "final_genome_shannon_bits": -0.5620914445511385,
+              "final_occupied_genome_ids": -9.0
+            },
+            {
+              "late_occupied_fraction": 0.02777777777777779,
+              "final_occupied_fraction": 0.04557291666666666,
+              "late_occupancy_turnover": 0.011111111111111086,
+              "final_genome_shannon_bits": -1.2991199499496786,
+              "final_occupied_genome_ids": -9.0
+            }
+          ],
+          "handmade": [
+            {
+              "late_occupied_fraction": 0.0,
+              "final_occupied_fraction": 0.0,
+              "late_occupancy_turnover": 0.0,
+              "final_genome_shannon_bits": 0.0,
+              "final_occupied_genome_ids": 0.0
+            },
+            {
+              "late_occupied_fraction": 0.0,
+              "final_occupied_fraction": 0.0,
+              "late_occupancy_turnover": 0.0,
+              "final_genome_shannon_bits": 0.0,
+              "final_occupied_genome_ids": 0.0
+            }
+          ]
+        }
+      },
+      "temporal_novelty": {
+        "candidate_ids": [
+          4
+        ],
+        "per_seed": [
+          {
+            "late_occupied_fraction": 0.6894965277777778,
+            "final_occupied_fraction": 0.7126736111111112,
+            "late_occupancy_turnover": 0.2796875,
+            "final_genome_shannon_bits": 1.0748114237441007,
+            "final_occupied_genome_ids": 17.0
+          },
+          {
+            "late_occupied_fraction": 0.1921875,
+            "final_occupied_fraction": 0.20225694444444445,
+            "late_occupancy_turnover": 0.07881944444444444,
+            "final_genome_shannon_bits": 2.869094012286965,
+            "final_occupied_genome_ids": 37.0
+          }
+        ],
+        "paired_differences": {
+          "baseline": [
+            {
+              "late_occupied_fraction": 0.25182291666666673,
+              "final_occupied_fraction": 0.2547743055555556,
+              "late_occupancy_turnover": 0.1081597222222222,
+              "final_genome_shannon_bits": -0.3807238128394239,
+              "final_occupied_genome_ids": -10.0
+            },
+            {
+              "late_occupied_fraction": 0.017708333333333326,
+              "final_occupied_fraction": 0.025173611111111105,
+              "late_occupancy_turnover": 0.008159722222222207,
+              "final_genome_shannon_bits": -1.0575700108082602,
+              "final_occupied_genome_ids": -5.0
+            }
+          ],
+          "handmade": [
+            {
+              "late_occupied_fraction": 0.03758680555555571,
+              "final_occupied_fraction": 0.01822916666666674,
+              "late_occupancy_turnover": 0.0029513888888888506,
+              "final_genome_shannon_bits": 0.18136763171171455,
+              "final_occupied_genome_ids": -1.0
+            },
+            {
+              "late_occupied_fraction": -0.010069444444444464,
+              "final_occupied_fraction": -0.020399305555555552,
+              "late_occupancy_turnover": -0.0029513888888888784,
+              "final_genome_shannon_bits": 0.24154993914141842,
+              "final_occupied_genome_ids": 4.0
+            }
+          ]
+        }
+      },
+      "illumination": {
+        "candidate_ids": [
+          10,
+          11
+        ],
+        "per_seed": [
+          {
+            "late_occupied_fraction": 0.6201388888888888,
+            "final_occupied_fraction": 0.6857638888888888,
+            "late_occupancy_turnover": 0.2575954861111111,
+            "final_genome_shannon_bits": 0.4738337682317605,
+            "final_occupied_genome_ids": 16.5
+          },
+          {
+            "late_occupied_fraction": 0.19019097222222223,
+            "final_occupied_fraction": 0.20572916666666669,
+            "late_occupancy_turnover": 0.08810763888888888,
+            "final_genome_shannon_bits": 2.6428773441698183,
+            "final_occupied_genome_ids": 38.0
+          }
+        ],
+        "paired_differences": {
+          "baseline": [
+            {
+              "late_occupied_fraction": 0.1824652777777777,
+              "final_occupied_fraction": 0.22786458333333326,
+              "late_occupancy_turnover": 0.08606770833333333,
+              "final_genome_shannon_bits": -0.9817014683517641,
+              "final_occupied_genome_ids": -10.5
+            },
+            {
+              "late_occupied_fraction": 0.01571180555555554,
+              "final_occupied_fraction": 0.028645833333333343,
+              "late_occupancy_turnover": 0.017447916666666646,
+              "final_genome_shannon_bits": -1.2837866789254067,
+              "final_occupied_genome_ids": -4.0
+            }
+          ],
+          "handmade": [
+            {
+              "late_occupied_fraction": -0.031770833333333304,
+              "final_occupied_fraction": -0.00868055555555558,
+              "late_occupancy_turnover": -0.019140625000000022,
+              "final_genome_shannon_bits": -0.4196100238006256,
+              "final_occupied_genome_ids": -1.5
+            },
+            {
+              "late_occupied_fraction": -0.012065972222222249,
+              "final_occupied_fraction": -0.016927083333333315,
+              "late_occupancy_turnover": 0.006336805555555561,
+              "final_genome_shannon_bits": 0.015333271024271955,
+              "final_occupied_genome_ids": 5.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "overall": {
+    "supervised": {
+      "per_seed": [
+        {
+          "late_occupied_fraction": 0.6519097222222221,
+          "final_occupied_fraction": 0.6944444444444444,
+          "late_occupancy_turnover": 0.2767361111111111,
+          "final_genome_shannon_bits": 0.8934437920323861,
+          "final_occupied_genome_ids": 18.0
+        },
+        {
+          "late_occupied_fraction": 0.20225694444444448,
+          "final_occupied_fraction": 0.22265625,
+          "late_occupancy_turnover": 0.08177083333333332,
+          "final_genome_shannon_bits": 2.6275440731455464,
+          "final_occupied_genome_ids": 33.0
+        }
+      ],
+      "paired_vs_references": {
+        "baseline": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              0.21423611111111102,
+              0.02777777777777779
+            ],
+            "mean": 0.1210069444444444,
+            "sample_std": 0.1318459519087416
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              0.23654513888888884,
+              0.04557291666666666
+            ],
+            "mean": 0.14105902777777773,
+            "sample_std": 0.1350377533515976
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              0.10520833333333335,
+              0.011111111111111086
+            ],
+            "mean": 0.05815972222222222,
+            "sample_std": 0.06653678392415086
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              -0.5620914445511385,
+              -1.2991199499496786
+            ],
+            "mean": -0.9306056972504085,
+            "sample_std": 0.5211578540950936
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              -9.0,
+              -9.0
+            ],
+            "mean": -9.0,
+            "sample_std": 0.0
+          }
+        },
+        "handmade": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sample_std": 0.0
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sample_std": 0.0
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sample_std": 0.0
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sample_std": 0.0
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "sample_std": 0.0
+          }
+        }
+      }
+    },
+    "temporal_novelty": {
+      "per_seed": [
+        {
+          "late_occupied_fraction": 0.6894965277777778,
+          "final_occupied_fraction": 0.7126736111111112,
+          "late_occupancy_turnover": 0.2796875,
+          "final_genome_shannon_bits": 1.0748114237441007,
+          "final_occupied_genome_ids": 17.0
+        },
+        {
+          "late_occupied_fraction": 0.1921875,
+          "final_occupied_fraction": 0.20225694444444445,
+          "late_occupancy_turnover": 0.07881944444444444,
+          "final_genome_shannon_bits": 2.869094012286965,
+          "final_occupied_genome_ids": 37.0
+        }
+      ],
+      "paired_vs_references": {
+        "baseline": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              0.25182291666666673,
+              0.017708333333333326
+            ],
+            "mean": 0.13476562500000003,
+            "sample_std": 0.16554400944966313
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              0.2547743055555556,
+              0.025173611111111105
+            ],
+            "mean": 0.13997395833333334,
+            "sample_std": 0.16235220800680716
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              0.1081597222222222,
+              0.008159722222222207
+            ],
+            "mean": 0.0581597222222222,
+            "sample_std": 0.07071067811865475
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              -0.3807238128394239,
+              -1.0575700108082602
+            ],
+            "mean": -0.719146911823842,
+            "sample_std": 0.47860253640409656
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              -10.0,
+              -5.0
+            ],
+            "mean": -7.5,
+            "sample_std": 3.5355339059327378
+          }
+        },
+        "handmade": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              0.03758680555555571,
+              -0.010069444444444464
+            ],
+            "mean": 0.013758680555555625,
+            "sample_std": 0.03369805754092153
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              0.01822916666666674,
+              -0.020399305555555552
+            ],
+            "mean": -0.001085069444444406,
+            "sample_std": 0.02731445465520957
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              0.0029513888888888506,
+              -0.0029513888888888784
+            ],
+            "mean": -1.3877787807814457e-17,
+            "sample_std": 0.004173894194503892
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              0.18136763171171455,
+              0.24154993914141842
+            ],
+            "mean": 0.2114587854265665,
+            "sample_std": 0.04255531769099715
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              -1.0,
+              4.0
+            ],
+            "mean": 1.5,
+            "sample_std": 3.5355339059327378
+          }
+        }
+      }
+    },
+    "illumination": {
+      "per_seed": [
+        {
+          "late_occupied_fraction": 0.6201388888888888,
+          "final_occupied_fraction": 0.6857638888888888,
+          "late_occupancy_turnover": 0.2575954861111111,
+          "final_genome_shannon_bits": 0.4738337682317605,
+          "final_occupied_genome_ids": 16.5
+        },
+        {
+          "late_occupied_fraction": 0.19019097222222223,
+          "final_occupied_fraction": 0.20572916666666669,
+          "late_occupancy_turnover": 0.08810763888888888,
+          "final_genome_shannon_bits": 2.6428773441698183,
+          "final_occupied_genome_ids": 38.0
+        }
+      ],
+      "paired_vs_references": {
+        "baseline": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              0.1824652777777777,
+              0.01571180555555554
+            ],
+            "mean": 0.09908854166666663,
+            "sample_std": 0.11791251099473588
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              0.22786458333333326,
+              0.028645833333333343
+            ],
+            "mean": 0.12825520833333331,
+            "sample_std": 0.14086892906450746
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              0.08606770833333333,
+              0.017447916666666646
+            ],
+            "mean": 0.051757812499999986,
+            "sample_std": 0.048521520011108155
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              -0.9817014683517641,
+              -1.2837866789254067
+            ],
+            "mean": -1.1327440736385854,
+            "sample_std": 0.21360650089278882
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              -10.5,
+              -4.0
+            ],
+            "mean": -7.25,
+            "sample_std": 4.596194077712559
+          }
+        },
+        "handmade": {
+          "late_occupied_fraction": {
+            "per_seed_differences": [
+              -0.031770833333333304,
+              -0.012065972222222249
+            ],
+            "mean": -0.021918402777777776,
+            "sample_std": 0.013933440914005715
+          },
+          "final_occupied_fraction": {
+            "per_seed_differences": [
+              -0.00868055555555558,
+              -0.016927083333333315
+            ],
+            "mean": -0.012803819444444448,
+            "sample_std": 0.005831175712909867
+          },
+          "late_occupancy_turnover": {
+            "per_seed_differences": [
+              -0.019140625000000022,
+              0.006336805555555561
+            ],
+            "mean": -0.006401909722222231,
+            "sample_std": 0.0180152639130427
+          },
+          "final_genome_shannon_bits": {
+            "per_seed_differences": [
+              -0.4196100238006256,
+              0.015333271024271955
+            ],
+            "mean": -0.20213837638817683,
+            "sample_std": 0.30755135320230487
+          },
+          "final_occupied_genome_ids": {
+            "per_seed_differences": [
+              -1.5,
+              5.0
+            ],
+            "mean": 1.75,
+            "sample_std": 4.596194077712559
+          }
+        }
+      }
+    }
+  },
+  "scope": "Common ecosystem measurements only; objective values are not compared across modes. Development smoke establishes pipeline operation only."
+}

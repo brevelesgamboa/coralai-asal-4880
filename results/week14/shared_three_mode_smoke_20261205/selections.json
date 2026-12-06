@@ -1,0 +1,75 @@
+{
+  "supervised_o0": {
+    "proposal_count": 4,
+    "candidate_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "retained_ids": [
+      "reference_handmade"
+    ],
+    "retained_logical_ids": [
+      "reference_handmade"
+    ],
+    "selection_trace": []
+  },
+  "temporal_novelty_o0": {
+    "proposal_count": 4,
+    "candidate_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "retained_ids": [
+      4
+    ],
+    "retained_logical_ids": [
+      "temporal_novelty_o0_c0000"
+    ],
+    "selection_trace": []
+  },
+  "illumination_o0": {
+    "proposal_count": 4,
+    "candidate_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "retained_ids": [
+      10,
+      11
+    ],
+    "retained_logical_ids": [
+      "illumination_o0_c0002",
+      "illumination_o0_c0003"
+    ],
+    "selection_trace": [
+      {
+        "iteration": 0,
+        "pool_ids": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "retained_ids": [
+          10,
+          11
+        ],
+        "kept_rows": [
+          2,
+          3
+        ],
+        "removed_rows": [
+          1,
+          0
+        ],
+        "independently_verified": true
+      }
+    ]
+  }
+}

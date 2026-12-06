@@ -1,0 +1,51 @@
+{
+  "303": {
+    "starting_states_bitwise_equal": true,
+    "starting_reserves_bitwise_equal": true,
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50,
+    "initial_state_sha256": {
+      "0": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "2": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "4": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "6": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "8": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "10": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "12": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "14": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "16": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79"
+    },
+    "initial_states_identical": true,
+    "nominal_budgets_identical_at_all_samples": true,
+    "maximum_actual_supply_difference": 4.469930718187243e-05,
+    "absolute_supply_tolerance": 0.005,
+    "clipping": 0
+  },
+  "7": {
+    "starting_states_bitwise_equal": true,
+    "starting_reserves_bitwise_equal": true,
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50,
+    "initial_state_sha256": {
+      "1": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "3": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "5": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "7": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "9": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "11": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "13": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702",
+      "15": "f475e9602952b26877cbe0ce1bd03eee9df718f71d91a92d6ee045b6b4a40702"
+    },
+    "initial_states_identical": true,
+    "nominal_budgets_identical_at_all_samples": true,
+    "maximum_actual_supply_difference": 6.084476899559377e-05,
+    "absolute_supply_tolerance": 0.005,
+    "clipping": 0
+  }
+}

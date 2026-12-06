@@ -1,0 +1,26 @@
+{
+  "status": "recommendation only; not executed",
+  "training": {
+    "candidate_proposals": 96,
+    "candidate_execution_upper_bound": 288,
+    "reference_execution_upper_bound": 6,
+    "identified_reexecutions": 0,
+    "maximum_simulator_executions": 294,
+    "optimizer_seeds": [
+      0,
+      1
+    ],
+    "simulation_seeds": [
+      303,
+      7,
+      13
+    ]
+  },
+  "confirmation_selected_or_retained_configurations": 12,
+  "confirmation_selected_or_retained_execution_upper_bound": 36,
+  "confirmation_reference_executions": 6,
+  "confirmation_execution_upper_bound": 42,
+  "total_execution_upper_bound": 336,
+  "estimated_seconds_from_smoke_mean_evaluation": 1098.4707230030394,
+  "runtime_limitations": "Warmup, I/O and system load vary; duplicate/cache savings are not assumed in the upper bound"
+}

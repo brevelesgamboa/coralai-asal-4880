@@ -346,8 +346,16 @@ def main():
         if name == "reexecute":
             command.add_argument("--candidate-id", type=int, required=True)
             command.add_argument("--raw-dir", type=Path, required=True)
+    protocol = commands.add_parser("protocol", help="Validate or run the shared original-backend three-mode protocol")
+    protocol.add_argument("--protocol", type=Path, required=True)
+    protocol.add_argument("--action", choices=("validate", "smoke", "run"), default="validate")
+    protocol.add_argument("--output-dir", type=Path)
+    protocol.add_argument("--raw-dir", type=Path)
     args = parser.parse_args()
-    if args.operation == "search":
+    if args.operation == "protocol":
+        from scripts.coralai_protocol import run_protocol
+        run_protocol(args)
+    elif args.operation == "search":
         search(args)
     elif args.operation == "verify":
         verify_artifacts(args.run_dir.resolve())

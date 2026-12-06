@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.coralai_rendering import GENOME_RGB, render_scoring_state, renderer_metadata
 RUNNER = ROOT / "external/coralai/experiments/coral_dev/headless_coral.py"
+LEGACY_SPACE = "legacy_radiation_decay_v1"
+MOVEMENT_SPACE = "temporal_movement_v1"
 
 
 def read_json(path):
@@ -47,6 +49,38 @@ def decode(vector, bounds):
     for x, (name, spec) in zip(vector, bounds.items()):
         value = spec["min"] + float(np.clip(x, 0, 1)) * (spec["max"] - spec["min"])
         result[name] = int(round(value)) if spec["integer"] else value
+    return result
+
+
+def decode_configuration(config, vector, settings):
+    """Opt-in movement decoding; historical top-level physics decoding remains."""
+    space = settings.get("parameter_space", LEGACY_SPACE)
+    if space == MOVEMENT_SPACE:
+        from scripts.coralai_temporal import apply_parameters
+        return apply_parameters(config, vector, settings["parameters"])
+    if space != LEGACY_SPACE:
+        raise ValueError(f"Unknown parameter space: {space}")
+    return dict(config, **decode(vector, settings["parameters"]))
+
+
+def parameter_center(config, settings):
+    values = parameter_values(config, settings)
+    return [(values[name] - spec["min"]) / (spec["max"] - spec["min"])
+            for name, spec in settings["parameters"].items()]
+
+
+def parameter_values(config, settings):
+    values = config["env_options"] if settings.get("parameter_space") == MOVEMENT_SPACE else config
+    return {name: values[name] for name in settings["parameters"]}
+
+
+def fixed_settings(config, settings):
+    """Remove only the searched values for paired configuration validation."""
+    import copy
+    result = copy.deepcopy(config)
+    values = result["env_options"] if settings.get("parameter_space") == MOVEMENT_SPACE else result
+    for name in settings["parameters"]:
+        values.pop(name)
     return result
 
 
@@ -129,10 +163,17 @@ def validate_setup(config, settings):
         raise ValueError("spread_penalty must be >= 0")
     if not settings["prompt"].strip() or ";" in settings["prompt"]:
         raise ValueError("This adapter supports one nonempty target prompt")
+    space = settings.get("parameter_space", LEGACY_SPACE)
+    if space not in (LEGACY_SPACE, MOVEMENT_SPACE):
+        raise ValueError(f"Unknown parameter space: {space}")
+    movement = space == MOVEMENT_SPACE
+    if movement and set(settings["parameters"]) != {"shift_interval", "shift_cells"}:
+        raise ValueError("Movement space requires shift_interval and shift_cells")
     for name, spec in settings["parameters"].items():
-        if name not in ("radiate_interval", "infra_decay", "defense_coeff"):
+        if name not in (("shift_interval", "shift_cells") if movement else ("radiate_interval", "infra_decay", "defense_coeff")):
             raise ValueError(f"Unsupported searched parameter: {name}")
-        if not spec["min"] <= config[name] <= spec["max"] or spec["min"] >= spec["max"]:
+        value = config["env_options"][name] if movement else config[name]
+        if not spec["min"] <= value <= spec["max"] or spec["min"] >= spec["max"]:
             raise ValueError(f"Default must fall within valid bounds: {name}")
         if spec["min"] < 0 or (name == "radiate_interval" and spec["min"] < 1):
             raise ValueError(f"Invalid bounds for {name}")
@@ -276,6 +317,7 @@ def run_search(args):
               "optimizer_seed": args.seed, "population": args.pop_size, "generations": args.n_iters,
               "sigma": args.sigma, "search_seeds": seeds, "evaluations_per_candidate": len(seeds),
               "candidate_budget": args.pop_size * args.n_iters * len(seeds), "normalized_bounds": [0, 1],
+              "parameter_space": settings.get("parameter_space", LEGACY_SPACE),
               "spread_penalty": penalty,
               "selection": "lowest selection_loss (mean loss across search_seeds + spread_penalty * loss std) among default and candidates; default wins exact ties"})
     provenance(output)
@@ -286,8 +328,7 @@ def run_search(args):
     params = strategy.default_params.replace(clip_min=0., clip_max=1.)
     rng, init_rng = jax.random.split(jax.random.PRNGKey(args.seed))
     state = strategy.initialize(init_rng, params)
-    center = [(config[name] - spec["min"]) / (spec["max"] - spec["min"])
-              for name, spec in settings["parameters"].items()]
+    center = parameter_center(config, settings)
     state = state.replace(mean=jnp.array(center))
     candidates, generations = [], []
     for generation in range(args.n_iters):
@@ -296,7 +337,7 @@ def run_search(args):
         losses = []
         for index, vector in enumerate(np.asarray(vectors)):
             name = f"g{generation:02d}_c{index:02d}"
-            candidate_config = dict(config, **decode(vector, settings["parameters"]))
+            candidate_config = decode_configuration(config, vector, settings)
             score = evaluate_across_seeds(evaluator, candidate_config, seeds, output / "candidates" / name, penalty)
             losses.append(score["selection_loss"])
             candidates.append({"id": name, "generation": generation, "vector": vector.tolist(),
@@ -317,7 +358,7 @@ def run_search(args):
         writer = csv.writer(stream)
         writer.writerow(["id", *settings["parameters"], "mean_alignment", "alignment_std", "selection_loss",
                          "best_sample_alignment", "final_alignment", "simulation_seconds", "scoring_seconds"])
-        for candidate in [{"id": "default", "parameters": {k: config[k] for k in settings["parameters"]}, "scores": baseline}, *candidates]:
+        for candidate in [{"id": "default", "parameters": parameter_values(config, settings), "scores": baseline}, *candidates]:
             score = candidate["scores"]
             writer.writerow([candidate["id"], *candidate["parameters"].values(), *[score[k] for k in
                             ("mean_alignment", "alignment_std", "selection_loss", "best_sample_alignment",
@@ -335,9 +376,9 @@ def compare(experiment, output):
     default, selected = read_json(experiment / "default_config.json"), read_json(experiment / "selected_config.json")
     settings = read_json(experiment / "search_settings.json")
     validate_setup(default, settings)
+    validate_setup(selected, settings)
     # The comparison can change only the parameters declared in the search.
-    if {k: v for k, v in default.items() if k not in settings["parameters"]} != {
-            k: v for k, v in selected.items() if k not in settings["parameters"]}:
+    if fixed_settings(default, settings) != fixed_settings(selected, settings):
         raise ValueError("Selected config changed settings outside the search bounds")
     if not (experiment / "completed.json").is_file():
         raise ValueError("Search must finish before held-out comparison")

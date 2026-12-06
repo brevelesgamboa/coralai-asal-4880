@@ -1,0 +1,12 @@
+{
+  "candidate_id": 10,
+  "logical_id": "illumination_o0_c0002",
+  "original_evaluation_id": 12,
+  "new_evaluation_id": 16,
+  "simulation_seed": 303,
+  "operation": "new simulation from saved config and seed; not saved-frame export",
+  "initial_controller_parameters_equal": true,
+  "preview_bytes_equal": false,
+  "maximum_embedding_absolute_difference": 0.024467885494232178,
+  "cpu_atomic_scheduling_may_diverge": true
+}

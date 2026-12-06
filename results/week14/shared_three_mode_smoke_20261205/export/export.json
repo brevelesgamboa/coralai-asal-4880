@@ -1,0 +1,47 @@
+{
+  "operation": "saved-frame export; no inference or simulation",
+  "entries": [
+    {
+      "logical_id": "reference_baseline",
+      "candidate_id": "reference_baseline",
+      "evaluation_id": 0,
+      "sha256": "890fef548469a179095a884676549007639cc4f15d24b67c5019f97bf8d2af81",
+      "saved_bytes_match": true
+    },
+    {
+      "logical_id": "reference_handmade",
+      "candidate_id": "reference_handmade",
+      "evaluation_id": 2,
+      "sha256": "ba618b01dffdc6c912719a6246da80cf69e8f90c73d43b3102f9c3bb9b58f353",
+      "saved_bytes_match": true
+    },
+    {
+      "logical_id": "reference_handmade",
+      "candidate_id": "reference_handmade",
+      "evaluation_id": 2,
+      "sha256": "ba618b01dffdc6c912719a6246da80cf69e8f90c73d43b3102f9c3bb9b58f353",
+      "saved_bytes_match": true
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0000",
+      "candidate_id": 4,
+      "evaluation_id": 4,
+      "sha256": "a1de15e193e4e61f9610f16e75f43e698baa757b0f7f9707327cd6fe2fe51217",
+      "saved_bytes_match": true
+    },
+    {
+      "logical_id": "illumination_o0_c0002",
+      "candidate_id": 10,
+      "evaluation_id": 12,
+      "sha256": "163b8c981fe55aa8434f4314cbe80764b04ba350d1e135a7bb78186b6b83aa5d",
+      "saved_bytes_match": true
+    },
+    {
+      "logical_id": "illumination_o0_c0003",
+      "candidate_id": 11,
+      "evaluation_id": 14,
+      "sha256": "42568fa3a81b3753d23269d827b59368ec1c2d6d548b9b61affd45549f9d8841",
+      "saved_bytes_match": true
+    }
+  ]
+}
