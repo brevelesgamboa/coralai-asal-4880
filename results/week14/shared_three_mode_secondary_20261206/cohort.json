@@ -1,0 +1,218 @@
+{
+  "logical_roles": [
+    {
+      "role": "reference:handmade",
+      "logical_id": "confirm_reference_handmade",
+      "execution_ids_by_seed": [
+        [
+          222,
+          223
+        ],
+        [
+          224,
+          225
+        ],
+        [
+          226,
+          227
+        ]
+      ]
+    },
+    {
+      "role": "reference:baseline",
+      "logical_id": "confirm_reference_baseline",
+      "execution_ids_by_seed": [
+        [
+          228,
+          229
+        ],
+        [
+          230,
+          231
+        ],
+        [
+          232,
+          233
+        ]
+      ]
+    },
+    {
+      "role": "supervised",
+      "logical_id": "confirm_reference_handmade",
+      "execution_ids_by_seed": [
+        [
+          222,
+          223
+        ],
+        [
+          224,
+          225
+        ],
+        [
+          226,
+          227
+        ]
+      ]
+    },
+    {
+      "role": "temporal_novelty",
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_ids_by_seed": [
+        [
+          234,
+          235
+        ],
+        [
+          236,
+          237
+        ],
+        [
+          238,
+          239
+        ]
+      ]
+    },
+    {
+      "role": "illumination:36",
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_ids_by_seed": [
+        [
+          240,
+          241
+        ],
+        [
+          242,
+          243
+        ],
+        [
+          244,
+          245
+        ]
+      ]
+    },
+    {
+      "role": "illumination:37",
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_ids_by_seed": [
+        [
+          246,
+          247
+        ],
+        [
+          248,
+          249
+        ],
+        [
+          250,
+          251
+        ]
+      ]
+    },
+    {
+      "role": "illumination:38",
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_ids_by_seed": [
+        [
+          252,
+          253
+        ],
+        [
+          254,
+          255
+        ],
+        [
+          256,
+          257
+        ]
+      ]
+    },
+    {
+      "role": "illumination:42",
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_ids_by_seed": [
+        [
+          258,
+          259
+        ],
+        [
+          260,
+          261
+        ],
+        [
+          262,
+          263
+        ]
+      ]
+    },
+    {
+      "role": "illumination:43",
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_ids_by_seed": [
+        [
+          264,
+          265
+        ],
+        [
+          266,
+          267
+        ],
+        [
+          268,
+          269
+        ]
+      ]
+    }
+  ],
+  "actual_execution_ids": [
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "unique_executions": 48,
+  "supervised_shares_handmade_reference": true
+}
