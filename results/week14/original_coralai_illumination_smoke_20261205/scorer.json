@@ -1,0 +1,56 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+  "model_identity": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "cached_snapshot": "/home/sparky/.var/app/com.visualstudio.code/cache/huggingface/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "package_versions": {
+      "jax": "0.4.38",
+      "jaxlib": "0.4.38",
+      "flax": "0.10.2",
+      "transformers": "4.47.1",
+      "numpy": "2.2.1",
+      "pillow": "11.0.0"
+    },
+    "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+    "processor_sha256": {
+      "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd"
+    },
+    "preprocessing": {
+      "input": "224x224 float32 HWC RGB in [0,1]; no further resize",
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "embedding": "Flax CLIP image features, L2 normalized"
+    }
+  },
+  "renderer": "occupancy_binary_nearest_v1",
+  "device": "TFRT_CPU_0",
+  "load_seconds": 4.326749686006224,
+  "scoring_view": "occupancy_binary_nearest_v1",
+  "objective": "Unmodified asal_metrics.calc_open_endedness_score: mean row maximum of tril(z @ z.T, -1); minimize. First row is zero; masked zero entries floor negative similarities at zero.",
+  "novelty_display": "(T-1)/T - loss_oe; constant normalized sequence has novelty approximately zero. This is a display transform, not another objective.",
+  "sampled_updates": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200
+  ],
+  "step_zero_scored": false
+}

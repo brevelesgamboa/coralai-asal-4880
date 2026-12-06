@@ -1,9 +1,36 @@
 """Shared ASAL CLIP scoring with explicit JAX device placement."""
 
 import time
+import hashlib
+from importlib.metadata import version
+import json
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+CLIP_MODEL = "openai/clip-vit-base-patch32"
+CLIP_REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+
+
+def model_metadata(path, model, revision):
+    """Identity of cached weights and the processor actually used by CLIP."""
+    path = Path(path)
+    def digest(name):
+        result = hashlib.sha256()
+        with (path / name).open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                result.update(block)
+        return result.hexdigest()
+    processor = json.loads((path / "preprocessor_config.json").read_text())
+    return {"model": model, "revision": revision, "cached_snapshot": str(path.resolve()),
+            "package_versions": {name: version(name) for name in
+                                 ("jax", "jaxlib", "flax", "transformers", "numpy", "pillow")},
+            "weights_sha256": digest("flax_model.msgpack"),
+            "processor_sha256": {name: digest(name) for name in ("config.json", "preprocessor_config.json")},
+            "preprocessing": {"input": "224x224 float32 HWC RGB in [0,1]; no further resize",
+                              "mean": processor["image_mean"], "std": processor["image_std"],
+                              "embedding": "Flax CLIP image features, L2 normalized"}}
 
 
 def load_clip_image(path, *, resize=False):

@@ -27,10 +27,8 @@ def render_state(state, view="rgb"):
         raise ValueError("Checkpoint contains invalid cell values.")
 
     if view == "occupancy":
-        occupied = (cells[13] >= 0).astype(np.uint8) * 255
-        image = Image.fromarray(occupied.T).convert("RGB")
-        image = image.resize((224, 224), Image.Resampling.NEAREST)
-        return np.asarray(image, dtype=np.float32) / 255.0
+        from scripts.coralai_rendering import OCCUPANCY, render_scoring_state
+        return render_scoring_state(state, OCCUPANCY)
     if view != "rgb":
         raise ValueError(f"Unknown Coralai scoring view: {view}")
 

@@ -7,6 +7,25 @@ from PIL import Image
 
 ROTATION_RGB = "energy_infrastructure_rotation_max_v1"
 GENOME_RGB = "energy_infrastructure_genome_minmax_v1"
+OCCUPANCY = "occupancy_binary_nearest_v1"
+SCORING_RENDERERS = (OCCUPANCY, GENOME_RGB, ROTATION_RGB)
+
+
+def render_scoring_state(state, renderer=OCCUPANCY):
+    """Explicit original-backend scoring pixels, float32 HWC in [0, 1]."""
+    values = state_array(state)
+    if values.ndim != 4 or values.shape[:2] != (1, 14) or not np.isfinite(values).all():
+        raise ValueError("Expected finite 14-channel coral_dev state")
+    if renderer == OCCUPANCY:
+        image = Image.fromarray(((values[0, 13] >= 0).T * 255).astype(np.uint8)).convert("RGB")
+        image = image.resize((224, 224), Image.Resampling.NEAREST)
+    elif renderer == GENOME_RGB:
+        image = scoring_image(render_genome_rgb(state))
+    elif renderer == ROTATION_RGB:
+        image = scoring_image(render_rotation_rgb(state))
+    else:
+        raise ValueError(f"Unknown scoring renderer: {renderer}")
+    return np.asarray(image, dtype=np.float32) / 255.0
 
 
 def state_array(state):
@@ -46,6 +65,15 @@ def renderer_metadata(name, shape):
 
     shape is the substrate's (width/x, height/y), not an image array shape.
     """
+    if name == OCCUPANCY:
+        return {"name": name, "version": 1, "occupancy": "genome channel 13 >= 0",
+                "colors": "white occupied, black empty; RGB; no labels or overlays",
+                "orientation": "state[batch, channel, x, y] -> image[row=y, column=x, RGB]",
+                "source_dimensions_wh": [int(shape[0]), int(shape[1])],
+                "model_input_dimensions_wh": [224, 224],
+                "resize": "Pillow RGB NEAREST to 224x224",
+                "preprocessing": "uint8 binary RGB -> float32 /255; then recorded CLIP normalization",
+                "genome_identity_used": False, "resource_channels_used": False}
     if name not in (ROTATION_RGB, GENOME_RGB):
         raise ValueError(f"Unknown RGB renderer: {name}")
     rotation = name == ROTATION_RGB

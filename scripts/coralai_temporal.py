@@ -23,7 +23,8 @@ from PIL import Image, ImageDraw, ImageFont
 import torch
 
 from scripts.coralai_search import ROOT, RUNNER, decode, read_json, save_json, sha256
-from scripts.clip_scoring import ClipScorer, load_clip_image
+from scripts.clip_scoring import ClipScorer, load_clip_image, model_metadata
+from scripts.coralai_rendering import OCCUPANCY, render_scoring_state, renderer_metadata
 from scripts.evaluate_survival import measure_state
 from substrates.coralai import render_checkpoint, render_state
 
@@ -36,15 +37,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def reference_contract(config, settings, updates, model_sha256):
+def reference_contract(config, settings, updates, model_sha256, renderer=OCCUPANCY):
     """Identity of the simulator, full effective config, and scoring/sampling path."""
     return {"schema_version": 1, "simulator": simulator_fingerprint(),
             "effective_config": effective_configuration(config),
             "scoring": {"view": settings["scoring_view"], "model": settings["model"],
+                        "renderer": renderer_metadata(renderer, [config["shape"]] * 2),
                         "revision": settings["revision"], "weights_sha256": model_sha256,
                         "implementation_sha256": {p: sha256(ROOT / p) for p in
                             ("substrates/coralai.py", "scripts/clip_scoring.py", "foundation_models/clip.py",
-                             "asal_metrics.py", "scripts/coralai_temporal.py")}},
+                             "asal_metrics.py", "scripts/coralai_temporal.py", "scripts/coralai_rendering.py")}},
             "sampled_updates": list(updates), "initial_update_scored": False,
             "capture_phase": "after all operations at completed update"}
 
@@ -125,43 +127,52 @@ def write_csv(path, rows):
 
 
 class TemporalEvaluator:
-    def __init__(self, settings, output):
+    def __init__(self, settings, output, *, renderer=OCCUPANCY):
         from huggingface_hub import snapshot_download
 
         self.settings = settings
         self.output = output
+        renderer_metadata(renderer, (1, 1))  # Validate before loading weights.
+        self.renderer = renderer
         model = Path(snapshot_download(settings["model"], revision=settings["revision"], local_files_only=True))
         self.scorer = ClipScorer("cpu", model_path=model)
         self.model_sha256 = sha256(model / "flax_model.msgpack")
+        self.model_identity = model_metadata(model, settings["model"], settings["revision"])
         save_json(output / "scorer.json", {
             "model": settings["model"], "revision": settings["revision"],
             "weights_sha256": sha256(model / "flax_model.msgpack"),
+            "model_identity": self.model_identity, "renderer": renderer,
             "device": str(self.scorer.device), "load_seconds": self.scorer.model_load_seconds,
-            "scoring_view": "Adaptation: binary genome >= 0, white occupied/black empty, x/y transpose, nearest 224x224, float32 /255; existing CLIP normalization. No energy, infrastructure, reserve, genome identity, labels, or text prompt.",
+            "scoring_view": renderer,
             "objective": "Unmodified asal_metrics.calc_open_endedness_score: mean row maximum of tril(z @ z.T, -1); minimize. First row is zero; masked zero entries floor negative similarities at zero.",
             "novelty_display": "(T-1)/T - loss_oe; constant normalized sequence has novelty approximately zero. This is a display transform, not another objective.",
             "sampled_updates": settings["sampled_updates"], "step_zero_scored": False,
         })
 
-    def simulate(self, config, directory):
+    def simulate(self, config, directory, *, run_directory=None):
         directory.mkdir(parents=True, exist_ok=False)
         save_json(directory / "input_config.json", config)
-        command = [sys.executable, str(RUNNER), "--config", str(directory / "input_config.json"), "--output-dir", str(directory / "run")]
+        run_directory = Path(run_directory) if run_directory is not None else directory / "run"
+        require(not run_directory.exists(), "Raw run destination must be fresh")
+        run_directory.parent.mkdir(parents=True, exist_ok=True)
+        command = [sys.executable, str(RUNNER), "--config", str(directory / "input_config.json"), "--output-dir", str(run_directory)]
         save_json(directory / "command.json", {"argv": command, "cwd": str(ROOT)})
         environment = os.environ.copy()
         environment["PYTHONPATH"] = os.pathsep.join([str(ROOT / "external/coralai"), str(ROOT / "external/coralai/coralai/dependencies/PyTorch-NEAT"), environment.get("PYTHONPATH", "")])
         started = time.perf_counter()
         with (directory / "simulation.txt").open("w") as log:
             subprocess.run(command, cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
-        return directory / "run", time.perf_counter() - started
+        return run_directory, time.perf_counter() - started
 
-    def evaluate(self, config, directory, *, reuse=None, updates=None):
+    def evaluate(self, config, directory, *, reuse=None, updates=None, run_directory=None):
         updates = updates or self.settings["sampled_updates"]
-        contract = reference_contract(config, self.settings, updates, self.model_sha256)
+        renderer = getattr(self, "renderer", OCCUPANCY)
+        contract = reference_contract(config, self.settings, updates, self.model_sha256, renderer)
         if reuse is not None:
             validate_reference(reuse.resolve(), contract)
         if reuse is None:
-            run, simulation_seconds = self.simulate(config, directory)
+            run, simulation_seconds = (self.simulate(config, directory) if run_directory is None else
+                                       self.simulate(config, directory, run_directory=run_directory))
         else:
             directory.mkdir(parents=True, exist_ok=False)
             run, simulation_seconds = reuse.resolve(), 0.0
@@ -181,7 +192,7 @@ class TemporalEvaluator:
             measured, check = measure_state(state_path, [config["shape"]] * 2, image_path=screenshot)
             resource = torch.load(run / "frame_states" / f"resource_{update:07d}.pt", weights_only=True)
             require(resource["completed_update"] == update, "Resource/state capture is not synchronized")
-            image = render_checkpoint(state_path, view="occupancy")
+            image = render_scoring_state(torch.load(state_path, weights_only=True), renderer)
             image_path = directory / "scoring_images" / f"update_{update:07d}.png"
             Image.fromarray(np.rint(image * 255).astype(np.uint8)).save(image_path)
             require(np.array_equal(load_clip_image(image_path), image), "Saved scoring pixels differ from model input")
@@ -203,7 +214,9 @@ class TemporalEvaluator:
         final = torch.load(run / meta["final_checkpoint"] / "substrate.pt", weights_only=True)
         captured_final = torch.load(run / "frame_states" / f"update_{config['steps']:07d}.pt", weights_only=True)
         require(torch.equal(final, captured_final), "Final checkpoint/frame capture mismatch")
-        score.update(run=str(run), simulation_seconds=simulation_seconds, scoring_seconds=time.perf_counter() - started,
+        score.update(run=str(run), physics_contract=meta["physics_contract"],
+                     renderer=renderer_metadata(renderer, [config["shape"]] * 2),
+                     simulation_seconds=simulation_seconds, scoring_seconds=time.perf_counter() - started,
                      measurements=measurements, resource_budget=meta["resource_budget"], reused=bool(reuse))
         save_json(directory / "scores.json", score)
         if reuse is None:
@@ -381,7 +394,7 @@ def run_search(args):
     save_json(output / "search_settings.json", settings)
     save_json(output / "base_config.json", config)
     started = time.perf_counter()
-    evaluator = TemporalEvaluator(settings, output)
+    evaluator = TemporalEvaluator(settings, output, renderer=getattr(args, "coralai_renderer", None) or "occupancy_binary_nearest_v1")
     # Rendering/capture frequency changes only; physics, seed and food stay fixed.
     sampled_config = copy.deepcopy(config)
     interval = math.gcd(*settings["sampled_updates"])

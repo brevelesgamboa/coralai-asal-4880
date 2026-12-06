@@ -126,7 +126,7 @@ def run_search(args):
     save_json(output / "search_settings.json", full_settings)
     save_json(output / "base_config.json", config)
     started = time.perf_counter()
-    evaluator = TemporalEvaluator(settings, output)
+    evaluator = TemporalEvaluator(settings, output, renderer=getattr(args, "coralai_renderer", None) or "occupancy_binary_nearest_v1")
     sampled_config = copy.deepcopy(config)
     interval = math.gcd(*settings["sampled_updates"])
     sampled_config.update(screenshot_interval=interval, max_screenshots=config["steps"] // interval + 1)

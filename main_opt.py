@@ -29,6 +29,7 @@ group.add_argument("--coralai_search_config", type=str, help="Coralai prompt, se
 group.add_argument("--coralai_objective", choices=["supervised", "temporal_novelty", "temporal_novelty_multiseed"], default="supervised")
 group.add_argument("--coralai_fresh_references", action="store_true", help="Evaluate fresh temporal references instead of reusing cached runs")
 group.add_argument("--coralai_timing_check", action="store_true", help="Time one temporal rollout and scoring pass only")
+group.add_argument("--coralai_renderer", choices=["occupancy_binary_nearest_v1", "energy_infrastructure_genome_minmax_v1", "energy_infrastructure_rotation_max_v1"], help="Explicit original-backend scoring renderer; historical defaults remain available")
 
 group = parser.add_argument_group("evaluation")
 group.add_argument("--foundation_model", type=str, default="clip", help="the foundation model to use (don't touch this)")

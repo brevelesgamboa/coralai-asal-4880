@@ -26,6 +26,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.coralai_rendering import GENOME_RGB, render_scoring_state, renderer_metadata
 RUNNER = ROOT / "external/coralai/experiments/coral_dev/headless_coral.py"
 
 
@@ -166,12 +167,17 @@ class Evaluator:
         self.scorer = ClipScorer("cpu", model_path=model_path)
         self.text = self.scorer.text_embeddings([settings["prompt"]])
         self.settings = settings
+        self.renderer = settings.get("scoring_renderer", GENOME_RGB)
+        renderer_metadata(self.renderer, (1, 1))
+        from scripts.clip_scoring import model_metadata
         save_json(output / "scorer.json", {
             "model": settings["model"], "revision": settings["revision"],
             "weights_sha256": sha256(Path(model_path) / "flax_model.msgpack"),
+            "model_identity": model_metadata(model_path, settings["model"], settings["revision"]),
+            "renderer": self.renderer,
             "model_load_seconds": self.scorer.model_load_seconds,
             "load_and_prompt_seconds": time.perf_counter() - started,
-            "device": str(self.scorer.device), "preprocessing": "RGB, 224x224 LANCZOS, float32 /255; existing CLIP normalization",
+            "device": str(self.scorer.device), "preprocessing": "Renderer-specific 224x224 RGB float32 /255; recorded CLIP normalization",
             "objective": "mean ASAL negative cosine over steps interval..steps; step 0 excluded",
             "timing": "simulation includes child startup and disk; scoring includes image loading and synchronization; first evaluation includes JIT warm-up",
             "jax_devices": [str(device) for device in jax.devices()]})
@@ -211,18 +217,30 @@ class Evaluator:
                 raise ValueError(f"Nonfinite simulation log: {run}")
         steps = list(range(config["screenshot_interval"], config["steps"] + 1, config["screenshot_interval"]))
         frames = [run / "screenshots" / f"step_{step:07d}.png" for step in steps]
+        renderer = getattr(self, "renderer", GENOME_RGB)
+        if renderer != GENOME_RGB:
+            from PIL import Image
+            scoring = directory / "scoring_images"
+            scoring.mkdir()
+            frames = []
+            for step in steps:
+                pixels = render_scoring_state(torch.load(run / "frame_states" / f"update_{step:07d}.pt", weights_only=True), renderer)
+                path = scoring / f"update_{step:07d}.png"
+                Image.fromarray(np.rint(pixels * 255).astype(np.uint8)).save(path)
+                frames.append(path)
         started = time.perf_counter()
         losses = np.asarray(jax.device_get(self.scorer.losses(
-            [load_clip_image(path, resize=True) for path in frames], self.text)))[:, 0]
+            [load_clip_image(path, resize=renderer == GENOME_RGB) for path in frames], self.text)))[:, 0]
         scoring_seconds = time.perf_counter() - started
         summary = frame_summary(steps, losses)
         summary.update(seed=seed, simulation_seconds=simulation_seconds, scoring_seconds=scoring_seconds,
+                       physics_contract=metadata["physics_contract"], renderer=renderer_metadata(renderer, [config["shape"]] * 2),
                        final_checkpoint=str(run / metadata["final_checkpoint"]),
                        frame_scores=[{"step": step, "image": str(path), "sha256": sha256(path),
                                       "loss": float(loss), "alignment": -float(loss)}
                                      for step, path, loss in zip(steps, frames, losses)])
         for label, step in (("best_sample", summary["best_sample_step"]), ("final", config["steps"])):
-            shutil.copyfile(run / "screenshots" / f"step_{step:07d}.png", directory / f"{label}.png")
+            shutil.copyfile(frames[steps.index(step)], directory / f"{label}.png")
         save_json(directory / "scores.json", summary)
         print(f"{directory.name}: mean={summary['mean_alignment']:.6f}, "
               f"best={summary['best_sample_alignment']:.6f}, final={summary['final_alignment']:.6f}; "
@@ -242,6 +260,10 @@ def run_search(args):
     if args.pop_size < 4 or args.n_iters < 1 or args.sigma <= 0:
         raise ValueError("Use pop_size >= 4, n_iters >= 1 and sigma > 0")
     config, settings = read_json(args.coralai_config), read_json(args.coralai_search_config)
+    if getattr(args, "coralai_renderer", None):
+        settings["scoring_renderer"] = args.coralai_renderer
+        if not config.get("save_frame_states") or config.get("frame_state_format", "pt") != "pt":
+            raise ValueError("Explicit scoring renderer requires PT frame states")
     validate_setup(config, settings)
     output = Path(args.save_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)

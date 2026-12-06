@@ -15,6 +15,7 @@ The primary simulator is the NEAT Coralai headless runner at [headless_coral.py]
 | #47 diagnostics | [analyze_novelty_sampling.py](../scripts/analyze_novelty_sampling.py), [measure_behavior_change.py](../scripts/measure_behavior_change.py) | `.venv`; NumPy for calculations, Matplotlib for figures, Torch only for legacy PT captures. These do not change the search objective. |
 | Same-execution temporal validation | [compare_temporal_direct.py](../scripts/compare_temporal_direct.py); [analyze_temporal_event_recording.py](../scripts/analyze_temporal_event_recording.py) for the bounded event follow-up | `.venv-novelty`; reuses the canonical renderer through the existing substrate package, which imports evosax. `--score-controls` uses pinned cached CLIP offline. Both analysis CLIs read saved data; neither launches simulation or search. |
 | Separate JAX atlas and replay/export | [main_illuminate.py](../main_illuminate.py), [illumination_results/res.py](../illumination_results/res.py) | `.venv-novelty`; saved model identity/cache for replay, no model inference for gallery export |
+| Original Coralai environment-configuration illumination | [coralai_illuminate.py](../scripts/coralai_illuminate.py) | `.venv-novelty`; serial original Torch/Taichi subprocesses and cached pinned CLIP; command below |
 
 Reuse existing environments; no dependency upgrade is required for these entry points. A base `.venv` can run #47 diagnostics while failing to import evosax for search. Check the intended interpreter first:
 
@@ -34,6 +35,41 @@ Shared maintenance code is limited to [analysis_stats.py](../scripts/analysis_st
 New `headless_coral.py`, `run.py` and compatibility `headless_coral_dev` run metadata records `physics_contract=coral_dev_perimeter8_v1` and `simulator_provenance` source/runtime fingerprints, including working-file changes. Live checkpoint resume requires matching contract and fingerprints. Historical continuation requires its recorded source/runtime, or its frozen experiment snapshot with the recorded framework; the snapshot loader retains the old caller. Trail checkpoint continuation remains unsupported in the headless runner. A fresh execution of an old configuration uses corrected physics and is a new experiment.
 
 The findings below predate this correction and retain their recorded source versions, hashes and manifests. They do not validate corrected movement. No scientific experiments or searches were run for this correction.
+
+### Original Coralai illumination and shared scoring pixels
+
+The direction correction is checkpointed in local commit `6237411`. The separate original-backend adapter performs **environment-configuration illumination**, preserving normal spatial NEAT inside each simulation. It uses the temporal decoder unchanged: integer `shift_interval` 10..60 and integer `shift_cells` 1..8. Initial decoded worlds are distinct. Children perturb retained parents in normalized coordinates with Gaussian sigma 0.1; previously decoded configurations are rejected and redrawn deterministically. Optimizer seed 0 is separate from fixed simulation seed 303, labeled `development_smoke`.
+
+`occupancy_binary_nearest_v1` preserves the validated temporal renderer: genome channel 13 >= 0, white occupied and black empty, x/y transpose, RGB NEAREST resize to 224x224, float32 /255 followed by the cached CLIP processor's recorded mean/std. Bijective nonnegative genome-ID relabeling leaves scoring pixels unchanged. CLIP is `openai/clip-vit-base-patch32`, revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`; weights, processor hashes and package versions are recorded. This establishes consistent pixels, without validating occupancy as behavioral complexity.
+
+Original supervised and temporal interfaces expose `main_opt.py --coralai_renderer occupancy_binary_nearest_v1`; supervised use requires `save_frame_states=true` with PT captures. Historical supervised genome RGB and food-study rotation RGB retain distinct identities `energy_infrastructure_genome_minmax_v1` and `energy_infrastructure_rotation_max_v1`. Defaults retain their historical pixels. Cached temporal references require matching renderer, source, configuration and capture hashes; old evidence is neither rescored nor reinterpreted.
+
+The archive reuses `main_illuminate.select_archive` on the host. Its descriptor is the **final-frame normalized CLIP embedding**, preserving the existing illumination construction, without temporal pooling. Ten embeddings at completed updates 20..200 and temporal ASAL scores are saved as diagnostics; update zero is captured but unscored. Greedy removal uses mean k-neighbor negative cosine, removing the first pool row on exact ties. All candidate IDs, parent IDs, pool order and removal decisions are saved.
+
+The bounded development smoke command was:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 JAX_PLATFORMS=cpu \
+XLA_PYTHON_CLIENT_PREALLOCATE=false OMP_NUM_THREADS=1 \
+.venv-novelty/bin/python -m scripts.coralai_illuminate search \
+  --config configs/dynamic_energy_demo/dynamic.json \
+  --search-config configs/asal_novelty_pilot/search.json \
+  --renderer occupancy_binary_nearest_v1 --seed 0 --eval-seed 303 \
+  --seed-role development_smoke --pop-size 4 --n-child 2 --n-iters 1 \
+  --k-nbrs 2 --sigma 0.1 \
+  --output-dir results/week14/original_coralai_illumination_smoke_20261205 \
+  --raw-dir .cache/original_coralai_illumination_smoke_20261205
+```
+
+The adapter fixes the validated 48x48, 200-update schedule and saves initial controllers. Both output locations must be fresh. [Compact evidence](../results/week14/original_coralai_illumination_smoke_20261205/) includes source copies and hashes, full effective configurations, controller provenance, frame embeddings, final descriptors, previews, archive traces, an integrity manifest and independent NumPy retention verification. `export/` contains every retained entry and one labeled gallery. Raw captures, initial/final controller checkpoints, RNG states and per-run source snapshots stay in the ignored `.cache` directory; compact per-candidate manifests record their hashes. Preserve that directory for controller inspection.
+
+The smoke completed six executions and retained IDs `000001`, `000003`, `000004`, `000005`; independent saved-pool reconstruction removed rows 2 then 0. Initial tensors, 50 controllers, registries and initial RNG states matched across candidates. Nominal resource budgets matched; maximum delivered-energy difference was 0.000039707, within the existing 0.005 tolerance, with zero clipping. All four exports match their saved preview hashes. The one permitted [re-execution of ID 000001](../results/week14/original_coralai_illumination_smoke_20261205_reexecution_id000001/verification.json) matched controller parameters, preview bytes and embeddings exactly; this observation does not guarantee deterministic future trajectories.
+
+Read-only verification and saved-frame export accept `verify --run-dir RUN` and `export --run-dir RUN --output-dir FRESH` through the same module. Neither operation runs simulation or CLIP. `reexecute --run-dir RUN --candidate-id ID --output-dir FRESH --raw-dir .cache/FRESH` executes one identified retained configuration from its recorded seed and requires matching source/runtime/model identities. It is a new execution, separate from saved-frame export; CPU atomic scheduling may change its trajectory. Trail checkpoint continuation remains unsupported.
+
+After the smoke, a direct-CLI compatibility fix moved the shared-renderer import below the repository path bootstrap in `coralai_search.py`. No evaluation calculations changed. The smoke's source copy and hashes remain as executed. Strict future re-execution of this evidence requires its recorded sources, including that import placement; saved export and verification remain available with current code. No further simulation was run after this fix.
+
+This smoke establishes pipeline operation only. It does not establish diversity, complexity, generalization or search improvement. A shared three-mode comparison still needs a common declared protocol: the supervised adapter currently searches different parameters and uses a different seed/prompt plan. Historical search results cannot validate corrected physics or this new integration.
 
 ## Findings
 
