@@ -69,7 +69,7 @@ def controlled_colonization():
     sub.mem.zero_(); sub.mem[0, 13] = -1
     parent, target = (3, 3), (4, 3)
     sub.mem[0, 13, *parent] = 1
-    sub.mem[0, 12, *parent] = 1  # Actual existing explore kernel: direction (1, 0)
+    sub.mem[0, 12, *parent] = 0  # Perimeter heading 0 is direction (1, 0).
     sub.mem[0, 0, *parent] = sub.mem[0, 1, *parent] = 1
     before = sub.mem.clone()
     output = torch.zeros(10, 8, 8)
@@ -78,7 +78,7 @@ def controlled_colonization():
     sub.mem[0, ev.act_chinds] = output
     activate_outputs(sub); invest_liquidate(sub)
     events = CellEvents(sub); events.begin(1)
-    explore_physics(sub, ev.kernel, ev.dir_order, defense_coeff=0)
+    explore_physics(sub, ev.dir_kernel, ev.dir_order, defense_coeff=0)
     events.observe("colonization")
     after = sub.mem.clone()
     result = {"label": "Controlled mechanism demonstration, not evolved/spontaneous behavior",

@@ -27,6 +27,14 @@ For an explicitly requested new CPU environment, use Python 3.11, install `torch
 
 Shared maintenance code is limited to [analysis_stats.py](../scripts/analysis_stats.py) (average ranks and correlations) and [food_movement_records.py](../scripts/food_movement_records.py) (capture schedule and run identity). Old scorer imports continue to expose the shared correlation functions. The single-model `score_food_movement_batch_vision.py` CLI remains a compatibility wrapper; it is not a replacement for pinned follow-up scoring. Keep archived source copies, evidence, and compatibility CLIs even when newer workflows supersede them.
 
+### Corrected direction contract
+
+`CoralDevExperiment.run_physics` now passes the eight perimeter offsets to exploration. Previously it passed the full nine-entry neighborhood, so forward at heading 0 selected the center and left could write heading 8. Headings 0..7 index `(1,0), (1,1), (0,1), (-1,1), (-1,0), (-1,-1), (0,-1), (1,-1)` in array `(x,y)` coordinates; forward/left/right select `h`, `(h-1)%8`, `(h+1)%8`, with grid wrapping. The center remains in the energy-flow neighborhood. Controller dimensions remain 24 inputs and 10 outputs. Independent live-caller fixtures are in [test_coralai_directions.py](../tests/test_coralai_directions.py).
+
+New `headless_coral.py`, `run.py` and compatibility `headless_coral_dev` run metadata records `physics_contract=coral_dev_perimeter8_v1` and `simulator_provenance` source/runtime fingerprints, including working-file changes. Live checkpoint resume requires matching contract and fingerprints. Historical continuation requires its recorded source/runtime, or its frozen experiment snapshot with the recorded framework; the snapshot loader retains the old caller. Trail checkpoint continuation remains unsupported in the headless runner. A fresh execution of an old configuration uses corrected physics and is a new experiment.
+
+The findings below predate this correction and retain their recorded source versions, hashes and manifests. They do not validate corrected movement. No scientific experiments or searches were run for this correction.
+
 ## Findings
 
 We tested how food movement changes occupied-cell counts and genome entropy, whether the exploratory effect repeats on fresh seeds, and whether genome display relabeling changes image scores at a fixed saved state. These are supporting experiments; development continues.

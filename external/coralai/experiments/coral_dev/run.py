@@ -74,6 +74,7 @@ ti.init(backend_map[args.backend])
 DEVICE = torch.device(args.device)
 
 from coralai.evolver import apply_weights_and_biases
+from coralai.provenance import simulator_fingerprint, validate_checkpoint_resume
 from experiment import EXPERIMENT as exp
 
 # Apply CLI-specified physics parameters to the experiment
@@ -97,6 +98,8 @@ def sync():
 def main():
     import json, shutil
 
+    if args.resume_from:
+        validate_checkpoint_resume(args.resume_from, exp.physics_contract)
     shape = (args.shape, args.shape)
     substrate = exp.make_substrate(shape, DEVICE)
 
@@ -157,6 +160,8 @@ def main():
     with open(os.path.join(run_dir, "meta.json"), "w") as f:
         json.dump({
             "experiment":   exp.name,
+            "physics_contract": exp.physics_contract,
+            "simulator_provenance": simulator_fingerprint(),
             "shape":        list(shape),
             "seed":         args.seed,
             "env":          env.to_dict(),

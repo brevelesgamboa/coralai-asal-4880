@@ -45,6 +45,9 @@ class HeadlessRunnerTests(unittest.TestCase):
             effective = json.loads((output / "config.json").read_text())
             self.assertEqual(effective["seed"], 7)
             metadata = json.loads((output / "meta.json").read_text())
+            self.assertEqual(metadata["physics_contract"], "coral_dev_perimeter8_v1")
+            self.assertIn("experiments/coral_dev/experiment.py", metadata["simulator_provenance"]["source_sha256"])
+            self.assertIn("experiments/coral_dev/physics.py", metadata["simulator_provenance"]["source_sha256"])
             self.assertEqual(metadata["effective_config"], effective)
             self.assertEqual(metadata["completed_steps"], 3)
             self.assertEqual(metadata["final_checkpoint"], "checkpoint_0000003")
@@ -65,6 +68,21 @@ class HeadlessRunnerTests(unittest.TestCase):
             self.assertIn("FileExistsError", repeated.stderr)
             after = {p.relative_to(output): p.read_bytes() for p in output.rglob("*") if p.is_file()}
             self.assertEqual(after, before)
+
+            # A corrected flat checkpoint can continue under the same source
+            # contract into a fresh directory, without changing its source run.
+            config.update(steps=1, resume_from=str(output / "checkpoint_0000003"))
+            config_path.write_text(json.dumps(config))
+            resumed_output = folder / "resumed_output"
+            resumed_command = [*command[:-1], str(resumed_output)]
+            resumed = subprocess.run(resumed_command, cwd=folder, capture_output=True, text=True, timeout=120)
+            self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
+            resumed_meta = json.loads((resumed_output / "meta.json").read_text())
+            self.assertEqual(resumed_meta["start_step"], 3)
+            self.assertEqual(resumed_meta["completed_steps"], 1)
+            self.assertEqual(resumed_meta["physics_contract"], metadata["physics_contract"])
+            self.assertEqual(resumed_meta["simulator_provenance"], metadata["simulator_provenance"])
+            self.assertEqual(before, {p.relative_to(output): p.read_bytes() for p in output.rglob("*") if p.is_file()})
 
     def test_disabled_periodic_checkpoints_still_save_final_state(self):
         with tempfile.TemporaryDirectory() as temporary:

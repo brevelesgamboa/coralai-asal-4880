@@ -131,6 +131,7 @@ class CoralVis(Visualization):
 
 class CoralDevExperiment(Experiment):
     name      = "coral_dev"
+    physics_contract = "coral_dev_perimeter8_v1"
     channels  = CHANNELS
     kernel    = KERNEL
     dir_order = DIR_ORDER
@@ -155,7 +156,9 @@ class CoralDevExperiment(Experiment):
                              explore_physics, energy_physics)
         activate_outputs(substrate)
         invest_liquidate(substrate)
-        explore_physics(substrate, evolver.kernel, evolver.dir_order,
+        # Headings index the eight perimeter offsets. The center belongs to
+        # the observation/energy-flow neighborhood, never to movement.
+        explore_physics(substrate, evolver.dir_kernel, evolver.dir_order,
                         defense_coeff=self.defense_coeff)
         observe = getattr(evolver, "observe_cell_events", None)
         if observe is not None:

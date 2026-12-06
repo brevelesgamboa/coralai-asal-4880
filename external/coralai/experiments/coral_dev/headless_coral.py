@@ -118,7 +118,7 @@ DEVICE = torch.device(args.device)
 
 # This file lives in experiments/coral_dev, so these are the same imports as run.py.
 from coralai.evolver import apply_weights_and_biases
-from coralai.provenance import simulator_fingerprint
+from coralai.provenance import simulator_fingerprint, validate_checkpoint_resume
 from experiment import EXPERIMENT as exp
 from evolution import apply_radiation_mutation
 
@@ -162,6 +162,8 @@ def make_frame(substrate):
 
 
 def main():
+    if args.resume_from:
+        validate_checkpoint_resume(args.resume_from, exp.physics_contract)
     run_dir = Path(args.output_dir) if args.output_dir else (
         Path(__file__).resolve().parents[2] / "runs" /
         f"coral_dev_headless_{datetime.now():%Y%m%d_%H%M%S_%f}"
@@ -214,6 +216,7 @@ def main():
 
     metadata = {
             "experiment": exp.name, "config_file": str(cli_args.config),
+            "physics_contract": exp.physics_contract,
             "simulator_provenance": simulator_fingerprint(),
             "effective_config": vars(args),
             "shape": list(shape), "seed": args.seed,
