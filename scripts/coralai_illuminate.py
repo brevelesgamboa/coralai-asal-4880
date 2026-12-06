@@ -351,6 +351,7 @@ def main():
     protocol.add_argument("--action", choices=("validate", "smoke", "run"), default="validate")
     protocol.add_argument("--output-dir", type=Path)
     protocol.add_argument("--raw-dir", type=Path)
+    protocol.add_argument("--resume", action="store_true", help="Resume completed executions of an identified replicated study; never retry failed attempts")
     args = parser.parse_args()
     if args.operation == "protocol":
         from scripts.coralai_protocol import run_protocol

@@ -7,6 +7,27 @@ import json
 from pathlib import Path
 import sys
 
+
+def runtime_settings(substrate):
+    """Observe the initialized simulator runtime without changing its options."""
+    import os
+    import torch
+    import taichi as ti
+    cfg = ti.lang.impl.current_cfg()
+    names = ("arch", "cpu_max_num_threads", "cpu_block_dim", "default_fp", "default_ip",
+             "fast_math", "random_seed", "debug", "offline_cache", "opt_level", "advanced_optimization")
+    return {"python": sys.version, "pid": os.getpid(), "byteorder": sys.byteorder,
+        "state_device": str(substrate.mem.device), "state_dtype": str(substrate.mem.dtype),
+        "torch_threads": torch.get_num_threads(), "torch_interop_threads": torch.get_num_interop_threads(),
+        "torch_default_dtype": str(torch.get_default_dtype()),
+        "torch_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+        "torch_float32_matmul_precision": torch.get_float32_matmul_precision(),
+        "taichi": {name: str(getattr(cfg, name)) for name in names if hasattr(cfg, name)},
+        "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+        "environment": {key: os.environ.get(key) for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS", "PYTHONHASHSEED", "TI_NUM_THREADS", "TI_ARCH", "JAX_PLATFORMS")},
+        "unknown_policy": "Absent environment values are unset; unobserved runtime settings are unknown"}
+
 CORALAI_ROOT = Path(__file__).resolve().parents[1]
 
 

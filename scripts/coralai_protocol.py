@@ -278,7 +278,7 @@ def scalar_search(service, mode, optimizer_seed, budget, first_id, handmade):
         state = strategy.tell(vectors, jnp.asarray(losses), asked, parameters)
         generations.append({"generation": generation, "candidate_ids": [r["candidate_id"] for r in candidates[-len(losses):]], "losses": losses})
     folder = service.output / "optimizers" / f"{mode}_o{optimizer_seed}"
-    folder.mkdir(parents=True)
+    folder.mkdir(parents=True, exist_ok=True)
     np.savez(folder / "state.npz", **{k: np.asarray(v) for k, v in state.__dict__.items()}, rng=np.asarray(rng))
     save_json(folder / "selection.json", {"selected_id": best["candidate_id"], "selected_logical_id": best["logical_id"], "generations": generations})
     return candidates, [best], []
@@ -385,6 +385,9 @@ def verify_evidence(output, *, live_sources=False):
 def run_protocol(args):
     protocol_path = Path(args.protocol).resolve()
     p = read_json(protocol_path)
+    if p.get("schema_version") == 2:
+        from scripts.coralai_replicated import run_study
+        return run_study(args)
     validation = validate_protocol(p)
     if args.action == "validate":
         print(json.dumps({**validation, "smoke": budget_plan(p, "smoke"), "study_training": budget_plan(p, "study")}), flush=True)

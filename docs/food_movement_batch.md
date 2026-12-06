@@ -109,7 +109,7 @@ Re-execution of illumination ID 10 on seed 303 matched initial controller parame
 
 Per-update occupancy, energy and infrastructure totals are available in raw step logs; capture-level resource delivery/reserve diagnostics remain in each evaluation's scores. Only final genome entropy is recorded by this shared driver; a sampled series can be reconstructed from captured tensors. **Continuous entropy, lineage persistence and lineage-aware survival remain unimplemented.** Occupancy turnover is sampled morphological change, not locomotion or adaptation. The smoke supports pipeline operation only. `--action run` uses the declared study training budget and remains unexecuted; confirmation remains a separate future phase requiring authorization.
 
-The previously recommended bounded study is **on hold pending the repeatability decision below**. Its unexecuted planning budget uses optimizer seeds 0/1, 16 proposals per mode per optimizer seed, population 4 for four scalar generations and illumination initial capacity 4 plus six updates of two children. It trains on all three declared training seeds, retains four archive entries, and confirms both scalar selections and every retained archive entry on the three reserved seeds. [next_study_budget.json](../results/week14/shared_three_mode_smoke_20261205/next_study_budget.json) preserves that planning budget:
+The previous unexecuted study budget is retained below as historical planning. The replicated study described below supersedes it. That planning budget uses optimizer seeds 0/1, 16 proposals per mode per optimizer seed, population 4 for four scalar generations and illumination initial capacity 4 plus six updates of two children. It trains on all three declared training seeds, retains four archive entries, and confirms both scalar selections and every retained archive entry on the three reserved seeds. [next_study_budget.json](../results/week14/shared_three_mode_smoke_20261205/next_study_budget.json) preserves that planning budget:
 
 | Budget component | Upper bound |
 | --- | ---: |
@@ -156,7 +156,40 @@ All four used CPU float32, Torch threads 1/inter-op 12, Taichi threads 12, defau
 
 Export means copying an identified saved image: all exports matched bytes. Recomputing embeddings twice from those identical saved PNGs also matched bitwise, with zero objective difference. Starting simulation again produces a separate execution identity and can change states, pixels, embeddings and objectives. Cache hits reference one identified recorded realization; equal configuration/seed keys do not promise identical future executions. No tolerance was introduced and no deterministic mode or physics correction was applied. Four observation tests and 22 affected existing tests passed; no extra full executions were used.
 
-For the same seed 303 and ten-frame temporal loss, the smoke's handmade-minus-selected margin was +0.001398742. Diagnostic paired differences were +0.002617657 and -0.000200391. These are comparable per-seed quantities; they do not test the smoke's two-seed mean-plus-standard-deviation selection or establish its stability. Hold the final study until within-seed replicate counting, objective/descriptor aggregation and cache replicate identities are declared within the existing execution ceiling. The machine protocol and its 336-execution planning budget remain unchanged for review; no final-study launch command is recommended yet.
+For the same seed 303 and ten-frame temporal loss, the smoke's handmade-minus-selected margin was +0.001398742. Diagnostic paired differences were +0.002617657 and -0.000200391. These are comparable per-seed quantities; they do not test the smoke's two-seed mean-plus-standard-deviation selection or establish its stability. The diagnostic required a within-seed replicate, aggregation and cache-identity policy before study execution. The replicated protocol below supplies that policy within the same execution ceiling. The original protocol and historical evidence remain unchanged.
+
+
+### Frozen replicated study
+
+[replicated_study.json](../configs/shared_three_mode/replicated_study.json) defines `original_coralai_three_mode_replicated_v2`. Optimizer seed 0 proposes 15 configurations per mode. Each configuration uses training seeds 303, 7, 13 and execution replicates 0/1. Replicate IDs never enter simulation seeding or initialization. Every cache hit identifies an existing configuration/seed/replicate execution under the frozen source, physics, runtime, renderer and model contract.
+
+Scalar selection averages the two execution losses within each seed, then minimizes mean plus sample standard deviation across the three seed means. This is a robustness heuristic, not a confidence interval. Illumination averages final-frame embeddings within seed, averages equally across seeds, then normalizes once. Individual losses, descriptors and dispersion remain recorded. Frames and execution replicates are not additional simulation seeds.
+
+| Budget component | Maximum executions |
+| --- | ---: |
+| 45 training proposals x 3 seeds x 2 replicates | 270 |
+| Two training references x 3 x 2 | 12 |
+| Two scalar winners x 3 confirmation seeds x 2 | 12 |
+| Five archive entries x 3 x 2 | 30 |
+| Two confirmation references x 3 x 2 | 12 |
+| Total attempts, including failures | **336** |
+
+Both scalar searches use population 5 for three generations. Illumination uses five initial entries and two batches of five children, retaining five. Duplicate configurations may reuse matching recorded replicates. Attempts, proposals, distinct configurations and cache hits are counted separately. Failed attempts stop collection without retries or budget expansion. Selections and training-record hashes are frozen before confirmation seeds 610001, 610002, 610003; every retained entry is confirmed with no preferred archive entry chosen from confirmation.
+
+The first two executions are the handmade reference at seed 303, replicates 0/1. Complete initial tensors, resources, controller mappings and RNG states must match, with complete captures and scoring provenance. Their integrity check gates further collection and counts within the budget. Simulator runtime/thread observations are saved per process; unset or unobserved settings are not inferred. Physics and deterministic runtime options are unchanged. Completed execution records, cache identities and progress are saved; `--resume` reuses completed work under the identical contract and stops on incomplete or failed attempts.
+
+Source must be locally committed before collection. The authorized command uses cached weights and the existing environment:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 JAX_PLATFORMS=cpu \
+XLA_PYTHON_CLIENT_PREALLOCATE=false OMP_NUM_THREADS=1 \
+.venv-novelty/bin/python -m scripts.coralai_illuminate protocol \
+  --protocol configs/shared_three_mode/replicated_study.json --action run \
+  --output-dir results/week14/shared_three_mode_study_20261205 \
+  --raw-dir .cache/shared_three_mode_study_20261205
+```
+
+Collection is pending source freeze. The existing ecosystem measurements remain the comparison basis. Raw checkpoint arrays, controller registries and mappings are retained for unfinished continuous-entropy and sampled-controller-persistence measurements. Image scores alone establish neither lineage survival nor increasing complexity nor behavioral diversity.
 
 ## Findings
 
