@@ -56,6 +56,8 @@ parser.add_argument("--output-dir", type=Path,
                     help="Write to a new directory instead of the configured output_dir")
 parser.add_argument("--visual-recording-spec", type=Path,
                     help="Optional JSON completed-update schedule for lightweight visual_states captures")
+parser.add_argument("--repeatability-trace", action="store_true",
+                    help="Passive per-update/stage state and RNG observations; does not set deterministic runtime options")
 cli_args = parser.parse_args()
 
 try:
@@ -101,6 +103,8 @@ if not isinstance(args.log_cell_events, bool) or not isinstance(args.save_initia
     parser.error("log_cell_events and save_initial_checkpoint must be boolean")
 if args.env == "trail" and args.resume_from:
     parser.error("trail resume is unsupported: checkpoints do not restore the food reserve")
+if cli_args.repeatability_trace and (args.env != "trail" or args.resume_from):
+    parser.error("repeatability trace requires a fresh trail run")
 
 from environments import make_env
 try:
@@ -230,6 +234,13 @@ def main():
     torch.save(substrate.mem.cpu(), run_dir / "initial_state.pt")
     if args.save_initial_checkpoint:
         evolver.save_checkpoint(run_dir, start_step)
+    repeatability = None
+    if cli_args.repeatability_trace:
+        from coralai.repeatability import RepeatabilityTrace
+        repeatability = RepeatabilityTrace(run_dir / "repeatability", substrate, evolver, env)
+        repeatability.install_physics_taps()
+        repeatability.capture("completed")
+        metadata["repeatability_trace"] = "repeatability/trace.json; passive observer, no RNG draws or numerical writes; timing may change"
 
     log_file = (run_dir / "step_log.csv").open("w", newline="")
     log = csv.writer(log_file)
@@ -297,6 +308,8 @@ def main():
     started = time.perf_counter()
     try:
         for step in range(start_step, end_step):
+            if repeatability is not None:
+                repeatability.update = step + 1
             # Same step order as coral_dev/run.py.
             if events_file is not None:
                 events.begin(step + 1)
@@ -307,9 +320,13 @@ def main():
                 evolver.dir_kernel, evolver.dir_order, substrate.ti_indices,
                 evolver._get_key_to_local(),
             )
+            if repeatability is not None:
+                repeatability.capture("controller", extra=out_mem)
             substrate.mem[0, evolver.act_chinds] = out_mem
             exp.run_physics(substrate, evolver)
             exp.run_evolution(substrate, evolver, step)
+            if repeatability is not None:
+                repeatability.capture("evolution")
             if events_file is not None:
                 events.observe("chunk_death")
             if env.persist:
@@ -334,6 +351,8 @@ def main():
                 if events_file is not None:
                     events.observe("cull")
             evolver.timestep = step + 1
+            if repeatability is not None:
+                repeatability.capture("completed")
             capture_visual()
             log_resources()
             if events_file is not None:
@@ -361,6 +380,8 @@ def main():
         if last_checkpoint_step != evolver.timestep:
             evolver.save_checkpoint(run_dir, evolver.timestep)
         metadata["completed_steps"] = evolver.timestep - start_step
+        if repeatability is not None:
+            repeatability.finish()
         if visual_recorder is not None:
             visual_recorder.finish()
         metadata["final_checkpoint"] = f"checkpoint_{evolver.timestep:07d}"

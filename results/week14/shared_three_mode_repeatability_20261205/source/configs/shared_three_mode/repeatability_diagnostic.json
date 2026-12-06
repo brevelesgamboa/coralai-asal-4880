@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "protocol_source": "configs/shared_three_mode/protocol.json",
+  "smoke_source": "results/week14/shared_three_mode_smoke_20261205",
+  "smoke_manifest_sha256": "ec52e55320176f31efe6aeb88161635e6b6bd6f5577b319a9b3033611c099da3",
+  "frozen_before_diagnostic_executions": true,
+  "simulation_seed": 303,
+  "repetitions_per_configuration": 2,
+  "maximum_diagnostic_executions": 4,
+  "maximum_correction_verification_executions": 2,
+  "cache_reuse": false,
+  "steps": 200,
+  "shape": 48,
+  "scored_updates": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200
+  ],
+  "configurations": {
+    "handmade": {
+      "smoke_logical_id": "reference_handmade",
+      "smoke_evaluation_id": 2,
+      "effective_config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 303,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 25,
+          "shift_cells": 4
+        },
+        "save_frame_states": true,
+        "frame_state_format": "pt",
+        "log_resource_metrics": false,
+        "log_cell_events": false,
+        "save_initial_checkpoint": true,
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "mutation_enabled": true,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "resume_from": null
+      }
+    },
+    "novelty_selected": {
+      "smoke_logical_id": "temporal_novelty_o0_c0000",
+      "smoke_candidate_id": 4,
+      "smoke_evaluation_id": 4,
+      "effective_config": {
+        "steps": 200,
+        "shape": 48,
+        "backend": "cpu",
+        "device": "cpu",
+        "seed": 303,
+        "env": "trail",
+        "env_param": 4,
+        "env_options": {
+          "spawn": "spread",
+          "trail_width": 4.0,
+          "max_capacity": 20.0,
+          "inject_rate": 0.04,
+          "shift_interval": 18,
+          "shift_cells": 3
+        },
+        "save_frame_states": true,
+        "frame_state_format": "pt",
+        "log_resource_metrics": false,
+        "log_cell_events": false,
+        "save_initial_checkpoint": true,
+        "infra_decay": 0.01,
+        "defense_coeff": 0.0,
+        "radiate_interval": 50,
+        "mutation_enabled": true,
+        "cleanup_interval": 1000,
+        "emergency_pop_cap": 1000,
+        "checkpoint_interval": 200,
+        "log_interval": 1,
+        "screenshot_interval": 20,
+        "max_screenshots": 11,
+        "resume_from": null
+      }
+    }
+  },
+  "instrumentation": "passive full-state/resource/RNG/controller fingerprints every completed update; per-stage fingerprints and scatter outputs every update, full stage states for updates 1..4; no RNG draws, numerical writes or runtime setting changes; observations may affect timing/scheduling",
+  "operation_distinctions": [
+    "export identified saved pixels",
+    "recompute embeddings for identical saved pixels",
+    "independent full simulation execution"
+  ]
+}

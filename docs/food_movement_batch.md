@@ -103,13 +103,13 @@ The primary ecosystem measurement is mean occupied fraction at saved updates **1
 
 [Smoke evidence](../results/week14/shared_three_mode_smoke_20261205/) contains `protocol.json`, source copies, `evaluation_contract.json`, execution/cache accounting, complete candidate records, saved-pool retention traces, common measurements, initial-state checks, a labeled saved-frame gallery, re-execution verification and an integrity manifest. Raw captures and initial/final controller checkpoints stay under the matching ignored `.cache` directory. The source gate runs before cache reuse and execution, and again before sealing evidence. The prior illumination smoke retains its original source identity.
 
-The completed smoke used **17 simulations in 64.62 seconds**, with 29 evaluation requests and 12 cache hits: four reference simulations, twelve unique candidate simulations and one re-execution. Supervised selected `reference_handmade`; novelty selected `temporal_novelty_o0_c0000` (ID 4); illumination retained `illumination_o0_c0002` and `illumination_o0_c0003` (IDs 10, 11). Independent saved-pool reconstruction removed IDs 9 then 8. Initial state/controller/RNG checks passed per seed, with zero resource clipping. Source fingerprints still match the collected evidence; no implementation changed after collection.
+The completed smoke used **17 simulations in 64.62 seconds**, with 29 evaluation requests and 12 cache hits: four reference simulations, twelve unique candidate simulations and one re-execution. Supervised selected `reference_handmade`; novelty selected `temporal_novelty_o0_c0000` (ID 4); illumination retained `illumination_o0_c0002` and `illumination_o0_c0003` (IDs 10, 11). Independent saved-pool reconstruction removed IDs 9 then 8. Initial state/controller/RNG checks passed per seed, with zero resource clipping. At protocol checkpoint `2c41dfa`, source fingerprints matched the collected evidence. Subsequent diagnostic instrumentation has its own recorded source identity; smoke evidence remains unchanged.
 
 Re-execution of illumination ID 10 on seed 303 matched initial controller parameters but differed in final pixels, with maximum embedding-component difference 0.0244679. This is a separate trajectory; original selection evidence remains intact. All saved-frame gallery exports match their recorded source pixels. No confirmation seed or seed 13 was executed in development.
 
 Per-update occupancy, energy and infrastructure totals are available in raw step logs; capture-level resource delivery/reserve diagnostics remain in each evaluation's scores. Only final genome entropy is recorded by this shared driver; a sampled series can be reconstructed from captured tensors. **Continuous entropy, lineage persistence and lineage-aware survival remain unimplemented.** Occupancy turnover is sampled morphological change, not locomotion or adaptation. The smoke supports pipeline operation only. `--action run` uses the declared study training budget and remains unexecuted; confirmation remains a separate future phase requiring authorization.
 
-Recommended bounded study: optimizer seeds 0/1, 16 proposals per mode per optimizer seed, using population 4 for four scalar generations and illumination initial capacity 4 plus six updates of two children. Train on all three declared training seeds, retain four archive entries, and confirm both scalar selections and every retained archive entry on the three reserved seeds. [next_study_budget.json](../results/week14/shared_three_mode_smoke_20261205/next_study_budget.json) records the unexecuted recommendation:
+The previously recommended bounded study is **on hold pending the repeatability decision below**. Its unexecuted planning budget uses optimizer seeds 0/1, 16 proposals per mode per optimizer seed, population 4 for four scalar generations and illumination initial capacity 4 plus six updates of two children. It trains on all three declared training seeds, retains four archive entries, and confirms both scalar selections and every retained archive entry on the three reserved seeds. [next_study_budget.json](../results/week14/shared_three_mode_smoke_20261205/next_study_budget.json) preserves that planning budget:
 
 | Budget component | Upper bound |
 | --- | ---: |
@@ -122,6 +122,41 @@ Recommended bounded study: optimizer seeds 0/1, 16 proposals per mode per optimi
 | Total simulator executions | **336** |
 
 The smoke measured 3.269 seconds per uncached evaluation on average, giving about 18.3 minutes for 336 evaluations; allow roughly 20 to 25 minutes for setup, I/O and system variation. This is a planning estimate. The upper bound assumes no duplicate/cache savings. Confirmation is excluded from development and never triggered by training selection.
+
+### Repeat-run variability
+
+Checkpoint `2c41dfa` retains the smoke's differing re-execution explicitly. Its original/re-execution pair has identical scientific configuration, initial full tensor, controller ordering/mapping, genomes, and Python/NumPy/Torch RNG states. Final controller parameters and RNG states also match, despite differing final cells. Saved captures match through update 160 and differ by 180; they cannot locate the first transient numerical difference. Historical per-process thread settings were not recorded. [Historical trace checks](../results/week14/shared_three_mode_repeatability_historical_trace_20261205.json) preserve these comparisons without changing the smoke.
+
+[Frozen diagnostic choices](../configs/shared_three_mode/repeatability_diagnostic.json) selected handmade `(25,4)` and novelty-selected ID 4 `(18,3)` before collecting results. Each received two independent 48x48, 200-update executions at development seed 303, bypassing simulation cache. The public headless runner's optional `--repeatability-trace` buffers read-only state/RNG/controller observations and kernel outputs. It draws no randomness, writes no simulation values, and changes no runtime settings. Observation can affect timing/scheduling. [Evidence](../results/week14/shared_three_mode_repeatability_20261205/) records four executions, 52.33 seconds including tracing/scoring/analysis, and no confirmation runs; raw traces remain in the matching ignored `.cache` directory. Executed command:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 JAX_PLATFORMS=cpu \
+XLA_PYTHON_CLIENT_PREALLOCATE=false OMP_NUM_THREADS=1 \
+.venv-novelty/bin/python -m scripts.coralai_repeatability \
+  --plan configs/shared_three_mode/repeatability_diagnostic.json \
+  --output-dir results/week14/shared_three_mode_repeatability_20261205 \
+  --raw-dir .cache/shared_three_mode_repeatability_20261205
+```
+
+**Established cause:** `flow_energy_up` performs parallel float32 additions into shared destination cells. In both pairs its complete state input and zeroed output buffer were byte-identical, with equal RNG states, but its output differed by up to 5.9604645e-8. This is floating-point accumulation-order variation, amplified by subsequent decisions. No seeding, restoration, capture or preprocessing defect was found. All initial tensors, reserves, 50 controllers, registry ordering and RNG states matched. Resource capacity and injection matched at all 201 updates; trail has no weather randomness. NumPy/Torch RNG states remained matched. Python RNG and controller parameters diverged later at radiation updates 101/51, after physical divergence. The executed Taichi kernels contain no random draws. Each execution was fresh, without checkpoint restoration.
+
+| Pair measurement | Handmade | Selected ID 4 |
+| --- | ---: | ---: |
+| First numerical completed update | 1 | 5 |
+| First genome/occupancy difference | 7 | 13 |
+| Final occupied cells, repeats 1 / 2 | 1,604 / 1,732 | 1,709 / 1,655 |
+| Final occupied-mask disagreement | 778 / 2,304 | 750 / 2,304 |
+| Final maximum energy / infra difference | 0.902723 / 4.896979 | 0.529552 / 6.095786 |
+| Different final scoring-image pixels, 224x224 | 17,022 | 16,348 |
+| Maximum embedding-component difference, ten frames | 0.0362770 | 0.0759357 |
+| Temporal loss, repeat 2 minus 1 | -0.00201434 | +0.000803709 |
+| Supervised loss, repeat 2 minus 1 | +0.000673696 | -0.00300214 |
+
+All four used CPU float32, Torch threads 1/inter-op 12, Taichi threads 12, default fast-math enabled, unchanged library versions, and the same affinity/options. Only process IDs and the unset `PYTHONHASHSEED` hash probe differed; identical kernel inputs isolate numerical accumulation before any evolutionary RNG divergence. CLIP used float32 CPU evaluation with `train=False`, the same pinned weights/processor and occupancy preprocessing. Normal captures match passive completed-state observations exactly.
+
+Export means copying an identified saved image: all exports matched bytes. Recomputing embeddings twice from those identical saved PNGs also matched bitwise, with zero objective difference. Starting simulation again produces a separate execution identity and can change states, pixels, embeddings and objectives. Cache hits reference one identified recorded realization; equal configuration/seed keys do not promise identical future executions. No tolerance was introduced and no deterministic mode or physics correction was applied. Four observation tests and 22 affected existing tests passed; no extra full executions were used.
+
+For the same seed 303 and ten-frame temporal loss, the smoke's handmade-minus-selected margin was +0.001398742. Diagnostic paired differences were +0.002617657 and -0.000200391. These are comparable per-seed quantities; they do not test the smoke's two-seed mean-plus-standard-deviation selection or establish its stability. Hold the final study until within-seed replicate counting, objective/descriptor aggregation and cache replicate identities are declared within the existing execution ceiling. The machine protocol and its 336-execution planning budget remain unchanged for review; no final-study launch command is recommended yet.
 
 ## Findings
 

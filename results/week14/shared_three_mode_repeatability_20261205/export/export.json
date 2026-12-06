@@ -1,0 +1,22 @@
+[
+  {
+    "execution_id": "handmade_r1",
+    "operation": "saved-frame export",
+    "identical_bytes": true
+  },
+  {
+    "execution_id": "novelty_selected_r1",
+    "operation": "saved-frame export",
+    "identical_bytes": true
+  },
+  {
+    "execution_id": "handmade_r2",
+    "operation": "saved-frame export",
+    "identical_bytes": true
+  },
+  {
+    "execution_id": "novelty_selected_r2",
+    "operation": "saved-frame export",
+    "identical_bytes": true
+  }
+]

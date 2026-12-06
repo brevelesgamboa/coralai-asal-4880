@@ -194,9 +194,9 @@ def controller_record(run):
             "rng_states": "Torch, NumPy and Python states in population.pkl; Taichi scheduling may diverge"}
 
 
-def execute_candidate(evaluator, config, output, raw, identity, parent_id, vector, duplicates):
+def execute_candidate(evaluator, config, output, raw, identity, parent_id, vector, duplicates, *, evaluation_options=None):
     directory = output / "candidates" / f"{identity:06d}"
-    score = evaluator.evaluate(config, directory, run_directory=raw / "candidates" / f"{identity:06d}" / "run")
+    score = evaluator.evaluate(config, directory, run_directory=raw / "candidates" / f"{identity:06d}" / "run", **(evaluation_options or {}))
     run = Path(score["run"])
     meta = read_json(run / "meta.json")
     require(meta["physics_contract"] == PHYSICS, "Wrong physics contract")

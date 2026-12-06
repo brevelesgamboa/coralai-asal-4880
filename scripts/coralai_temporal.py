@@ -149,13 +149,15 @@ class TemporalEvaluator:
             "sampled_updates": settings["sampled_updates"], "step_zero_scored": False,
         })
 
-    def simulate(self, config, directory, *, run_directory=None):
+    def simulate(self, config, directory, *, run_directory=None, repeatability_trace=False):
         directory.mkdir(parents=True, exist_ok=False)
         save_json(directory / "input_config.json", config)
         run_directory = Path(run_directory) if run_directory is not None else directory / "run"
         require(not run_directory.exists(), "Raw run destination must be fresh")
         run_directory.parent.mkdir(parents=True, exist_ok=True)
         command = [sys.executable, str(RUNNER), "--config", str(directory / "input_config.json"), "--output-dir", str(run_directory)]
+        if repeatability_trace:
+            command.append("--repeatability-trace")
         save_json(directory / "command.json", {"argv": command, "cwd": str(ROOT)})
         environment = os.environ.copy()
         environment["PYTHONPATH"] = os.pathsep.join([str(ROOT / "external/coralai"), str(ROOT / "external/coralai/coralai/dependencies/PyTorch-NEAT"), environment.get("PYTHONPATH", "")])
@@ -164,15 +166,19 @@ class TemporalEvaluator:
             subprocess.run(command, cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
         return run_directory, time.perf_counter() - started
 
-    def evaluate(self, config, directory, *, reuse=None, updates=None, run_directory=None):
+    def evaluate(self, config, directory, *, reuse=None, updates=None, run_directory=None, repeatability_trace=False):
+        require(not repeatability_trace or reuse is None, "Repeatability traces require a fresh execution, not cached frames")
         updates = updates or self.settings["sampled_updates"]
         renderer = getattr(self, "renderer", OCCUPANCY)
         contract = reference_contract(config, self.settings, updates, self.model_sha256, renderer)
         if reuse is not None:
             validate_reference(reuse.resolve(), contract)
         if reuse is None:
-            run, simulation_seconds = (self.simulate(config, directory) if run_directory is None else
-                                       self.simulate(config, directory, run_directory=run_directory))
+            if repeatability_trace:
+                run, simulation_seconds = self.simulate(config, directory, run_directory=run_directory, repeatability_trace=True)
+            else:
+                run, simulation_seconds = (self.simulate(config, directory) if run_directory is None else
+                                           self.simulate(config, directory, run_directory=run_directory))
         else:
             directory.mkdir(parents=True, exist_ok=False)
             run, simulation_seconds = reuse.resolve(), 0.0
