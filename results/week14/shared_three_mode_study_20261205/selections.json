@@ -1,0 +1,217 @@
+{
+  "supervised_o0": {
+    "proposal_count": 15,
+    "candidate_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "candidate_logical_ids": [
+      "supervised_o0_c0000",
+      "supervised_o0_c0001",
+      "supervised_o0_c0002",
+      "supervised_o0_c0003",
+      "supervised_o0_c0004",
+      "supervised_o0_c0005",
+      "supervised_o0_c0006",
+      "supervised_o0_c0007",
+      "supervised_o0_c0008",
+      "supervised_o0_c0009",
+      "supervised_o0_c0010",
+      "supervised_o0_c0011",
+      "supervised_o0_c0012",
+      "supervised_o0_c0013",
+      "supervised_o0_c0014"
+    ],
+    "retained_ids": [
+      "reference_handmade"
+    ],
+    "retained_logical_ids": [
+      "reference_handmade"
+    ],
+    "selection_trace": []
+  },
+  "temporal_novelty_o0": {
+    "proposal_count": 15,
+    "candidate_ids": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "candidate_logical_ids": [
+      "temporal_novelty_o0_c0000",
+      "temporal_novelty_o0_c0001",
+      "temporal_novelty_o0_c0002",
+      "temporal_novelty_o0_c0003",
+      "temporal_novelty_o0_c0004",
+      "temporal_novelty_o0_c0005",
+      "temporal_novelty_o0_c0006",
+      "temporal_novelty_o0_c0007",
+      "temporal_novelty_o0_c0008",
+      "temporal_novelty_o0_c0009",
+      "temporal_novelty_o0_c0010",
+      "temporal_novelty_o0_c0011",
+      "temporal_novelty_o0_c0012",
+      "temporal_novelty_o0_c0013",
+      "temporal_novelty_o0_c0014"
+    ],
+    "retained_ids": [
+      20
+    ],
+    "retained_logical_ids": [
+      "temporal_novelty_o0_c0005"
+    ],
+    "selection_trace": []
+  },
+  "illumination_o0": {
+    "proposal_count": 15,
+    "candidate_ids": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "candidate_logical_ids": [
+      "illumination_o0_c0000",
+      "illumination_o0_c0001",
+      "illumination_o0_c0002",
+      "illumination_o0_c0003",
+      "illumination_o0_c0004",
+      "illumination_o0_c0005",
+      "illumination_o0_c0006",
+      "illumination_o0_c0007",
+      "illumination_o0_c0008",
+      "illumination_o0_c0009",
+      "illumination_o0_c0010",
+      "illumination_o0_c0011",
+      "illumination_o0_c0012",
+      "illumination_o0_c0013",
+      "illumination_o0_c0014"
+    ],
+    "retained_ids": [
+      36,
+      37,
+      38,
+      42,
+      43
+    ],
+    "retained_logical_ids": [
+      "illumination_o0_c0006",
+      "illumination_o0_c0007",
+      "illumination_o0_c0008",
+      "illumination_o0_c0012",
+      "illumination_o0_c0013"
+    ],
+    "selection_trace": [
+      {
+        "iteration": 0,
+        "pool_ids": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "retained_ids": [
+          30,
+          36,
+          37,
+          38,
+          39
+        ],
+        "kept_rows": [
+          0,
+          6,
+          7,
+          8,
+          9
+        ],
+        "removed_rows": [
+          1,
+          2,
+          4,
+          3,
+          5
+        ],
+        "independently_verified": true
+      },
+      {
+        "iteration": 1,
+        "pool_ids": [
+          30,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "retained_ids": [
+          36,
+          37,
+          38,
+          42,
+          43
+        ],
+        "kept_rows": [
+          1,
+          2,
+          3,
+          7,
+          8
+        ],
+        "removed_rows": [
+          6,
+          5,
+          9,
+          0,
+          4
+        ],
+        "independently_verified": true
+      }
+    ]
+  }
+}

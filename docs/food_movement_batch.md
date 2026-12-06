@@ -186,10 +186,31 @@ XLA_PYTHON_CLIENT_PREALLOCATE=false OMP_NUM_THREADS=1 \
 .venv-novelty/bin/python -m scripts.coralai_illuminate protocol \
   --protocol configs/shared_three_mode/replicated_study.json --action run \
   --output-dir results/week14/shared_three_mode_study_20261205 \
-  --raw-dir .cache/shared_three_mode_study_20261205
+  --raw-dir .cache/shared_three_mode_study_20261205 \
+  > .cache/shared_three_mode_study_20261205_console.log 2>&1
 ```
 
-Collection is pending source freeze. The existing ecosystem measurements remain the comparison basis. Raw checkpoint arrays, controller registries and mappings are retained for unfinished continuous-entropy and sampled-controller-persistence measurements. Image scores alone establish neither lineage survival nor increasing complexity nor behavioral diversity.
+Diagnostic checkpoint `697a2d1` and study-source checkpoint `ac28882` are local. The frozen protocol hash is `b505522bb361310b6dc4325e5c16968650567911e361e4f2a11452aceb4e67f3`. [Study evidence](../results/week14/shared_three_mode_study_20261205/) records 45 proposals, 36 distinct proposed worlds and 37 worlds including references. There were 270 completed attempts, zero failures: 222 training and 48 confirmation. Of 330 evaluator requests, 60 hit identified execution records. Supervised selected the handmade reference, so six confirmation winner/reference role slots share the same completed candidate record without new evaluator requests. Thus 336 planned role slots equal 270 executions, 60 execution-cache hits and six shared record slots; 66 executions remain unused. Recorded collection/analysis time was 944.50 seconds before final verification.
+
+Training selected handmade `(25,4)` for supervised, novelty ID 20 `(31,6)`, and archive IDs 36 `(33,8)`, 37 `(44,4)`, 38 `(50,8)`, 42 `(49,8)`, 43 `(44,2)`. Scalar training aggregates were -0.243768082 and 0.892246631 respectively. Both scalar selections and both archive updates were reconstructed independently. All compact/raw artifact hashes, initial-state checks across six seeds, and 108 export role entries covering 96 unique saved images passed. Simulator source and observed non-PID runtime settings stayed fixed across all 270 processes. [verification.json](../results/week14/shared_three_mode_study_20261205/verification.json) records the checks.
+
+Confirmation uses seed order **610001, 610002, 610003**, after averaging execution replicates within seed. The table gives paired differences in late occupied fraction, in percentage points. Every frozen entry is included in retained order; no archive entry was selected from confirmation.
+
+| Entry, movement interval/cells | Versus baseline, three seeds | Versus handmade, three seeds |
+| --- | --- | --- |
+| Supervised: handmade, 25/4 | +17.27, +2.51, +3.42 | 0, 0, 0 |
+| Novelty ID 20, 31/6 | +19.44, +2.07, +4.18 | +2.17, -0.44, +0.75 |
+| Archive ID 36, 33/8 | +10.58, +2.34, +2.21 | -6.69, -0.16, -1.21 |
+| Archive ID 37, 44/4 | +9.31, +2.09, +0.67 | -7.96, -0.42, -2.75 |
+| Archive ID 38, 50/8 | +11.85, +3.06, +3.52 | -5.42, +0.56, +0.10 |
+| Archive ID 42, 49/8 | +8.95, +2.99, +4.96 | -8.32, +0.48, +1.53 |
+| Archive ID 43, 44/2 | +4.05, +1.49, +0.11 | -13.22, -1.02, -3.31 |
+
+The equally weighted archive mean differed from handmade by -8.32, -0.11, -1.13 points, and from baseline by +8.95, +2.40, +2.30. Novelty's temporal-loss differences versus handmade were +0.000231326, -0.000072002, +0.002347320, worsening on two seeds. Its robustness aggregate was 0.891961458 versus handmade 0.892252988 because dispersion was smaller, despite a worse mean loss. Supervised retained handmade; its confirmation text loss was worse than baseline on all three seeds. [confirmation.json](../results/week14/shared_three_mode_study_20261205/confirmation.json) retains all individual losses, seed means, secondary measurements and paired reference differences, including negative and mixed outcomes.
+
+Across 111 unique training configuration/seed pairs, maximum absolute replicate differences were 0.00321130 supervised loss, 0.00769377 temporal loss and 5.217 percentage points late occupancy. Across 24 confirmation pairs they were 0.00641599, 0.00375742 and 2.717 points. Ten confirmation pairs had nonzero loss differences; no passing tolerance was applied to variability. [analysis.json](../results/week14/shared_three_mode_study_20261205/analysis.json) records signed differences, dispersion, accounting and runtime checks. These observations do not establish selection stability or uncertainty bounds.
+
+Raw checkpoint arrays, controller registries and mappings remain in the identified ignored `.cache/shared_three_mode_study_20261205/` runs for unfinished continuous-entropy and sampled-controller-persistence measurements. Image scores alone establish neither lineage survival nor increasing complexity nor behavioral diversity. No additional experiments or GUI work were started.
 
 ## Findings
 
