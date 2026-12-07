@@ -85,20 +85,16 @@ def from_config(config, provenance=None):
         design = Design('Environment copy', capacity.numpy().copy())
     design.name = 'Copy of ' + design.name[:112]
     design.settings = {k: deepcopy(getattr(env, k)) for k in SETTINGS}
+    applied_shape = deepcopy(design.provenance.get('applied_food_shape'))
     design.provenance = {'operation': 'editable copy of initial environment', 'source_config': deepcopy(config),
                          'source_provenance': deepcopy(provenance or {})}
+    if applied_shape is not None: design.provenance['applied_food_shape'] = applied_shape
     compile_design(design)
     return design
 
 
-def generated_mask(kind, shape, count, radius, inner_radius, turns):
-    """Reuse matched-area native ring, two-patch and spiral rasterizers unchanged."""
-    dimensions(list(shape))
-    if type(count) is not int or not 1 <= count <= np.prod(shape):
-        raise ValueError('Generator area must be a positive cell count within the grid')
-    experiment_imports()
-    import torch
-    from resource_geometry import rearrange_ribbon
+def generator_spec(kind, shape, radius, inner_radius, turns):
+    """The same native coordinates for generation and interactive constraints."""
     w, h = shape
     center = [w / 2, h / 2]
     if kind == 'ring':
@@ -109,6 +105,18 @@ def generated_mask(kind, shape, count, radius, inner_radius, turns):
         spec = dict(kind=kind, center=center, inner_radius=inner_radius, outer_radius=radius, turns=turns)
     else:
         raise ValueError('Unsupported native generator')
+    return spec
+
+
+def generated_mask(kind, shape, count, radius, inner_radius, turns):
+    """Reuse matched-area native ring, two-patch and spiral rasterizers unchanged."""
+    dimensions(list(shape))
+    if type(count) is not int or not 1 <= count <= np.prod(shape):
+        raise ValueError('Generator area must be a positive cell count within the grid')
+    experiment_imports()
+    import torch
+    from resource_geometry import rearrange_ribbon
+    spec = generator_spec(kind, shape, radius, inner_radius, turns)
     reference = torch.zeros(shape, dtype=torch.float32)
     reference.view(-1)[:count] = 1
     mask, _, _ = rearrange_ribbon(reference, torch.zeros_like(reference), spec)

@@ -55,8 +55,8 @@ def components(mask):
     return sorted(sizes)
 
 
-def _spiral_positions(xs, ys, cx, cy, spec, n):
-    """Nearest cells to an Archimedean spiral ordered monotonically from inner to outer."""
+def _spiral_field(xs, ys, cx, cy, spec):
+    """Area-independent native distances, reusable by interactive validation."""
     r_in, r_out, turns = float(spec['inner_radius']), float(spec['outer_radius']), float(spec['turns'])
     thetas = np.linspace(0.0, 2.0 * np.pi * turns, SPIRAL_SAMPLES)
     radii = r_in + (r_out - r_in) * (thetas / (2.0 * np.pi * turns))
@@ -87,9 +87,21 @@ def _spiral_positions(xs, ys, cx, cy, spec, n):
         chunk_s = (cum[start + idx] + chunk_t * seg_len[start + idx]) / total
         best_s = np.where(closer, chunk_s, best_s)
     ordered_by_dist = np.argsort(best_d2.ravel(), kind='stable')
+    return dict(order=ordered_by_dist, distance_squared=best_d2, progress=best_s,
+                arc_length=total, pitch=(r_out-r_in)/turns,
+                identity=(xs.shape, cx, cy, r_in, r_out, turns))
+
+
+def _spiral_positions(xs, ys, cx, cy, spec, n, prepared=None):
+    """Nearest cells to an Archimedean spiral ordered monotonically from inner to outer."""
+    field = prepared if prepared is not None else _spiral_field(xs, ys, cx, cy, spec)
+    expected = (xs.shape, cx, cy, float(spec['inner_radius']), float(spec['outer_radius']), float(spec['turns']))
+    if field['identity'] != expected:
+        raise ValueError('Prepared spiral does not match the requested geometry')
+    ordered_by_dist, best_d2, best_s = field['order'], field['distance_squared'], field['progress']
+    total, pitch = field['arc_length'], field['pitch']
     positions = ordered_by_dist[:n]
     cutoff_radius = float(np.sqrt(best_d2.ravel()[positions[-1]]))
-    pitch = (r_out - r_in) / turns
     if 2.0 * cutoff_radius >= pitch * 0.8:
         raise ValueError(f'Spiral coils too close for implied thickness: {2.0*cutoff_radius:.6g} cells '
                          f'must be below 0.8 x pitch {pitch:.6g} = {pitch*0.8:.6g} cells; '
@@ -106,7 +118,18 @@ def _spiral_positions(xs, ys, cx, cy, spec, n):
     return positions, extra
 
 
-def rearrange_ribbon(trail, progress, spec):
+def _ring_order(xs, ys, spec):
+    cx, cy = spec['center']
+    cost = np.abs(np.hypot(xs-cx, ys-cy)-spec['radius'])
+    return np.argsort(cost.ravel(), kind='stable')
+
+
+def _patch_orders(xs, ys, spec):
+    return [np.argsort(((xs-cx)**2+(ys-cy)**2).ravel(), kind='stable')
+            for cx, cy in spec['centers']]
+
+
+def rearrange_ribbon(trail, progress, spec, *, prepared_spiral=None):
     validate_layout(spec)
     native=trail.detach().cpu().numpy()>0
     w,h=native.shape;n=int(native.sum())
@@ -120,20 +143,19 @@ def rearrange_ribbon(trail, progress, spec):
     extra = {}
     if kind=='ring':
         cx,cy=centers[0]
-        cost=np.abs(np.hypot(xs-cx,ys-cy)-spec['radius'])
-        positions=np.argsort(cost.ravel(),kind='stable')[:n]
+        positions=_ring_order(xs, ys, spec)[:n]
         px,py=np.unravel_index(positions,(w,h))
         angles=np.mod(np.arctan2(py-cy,px-cx),2*np.pi)
         positions=positions[np.lexsort((positions,angles))]
         order='sorted ribbon progress along angle from +x toward +y (clockwise on screen); flat-index tie break'
     elif kind=='spiral':
         cx,cy=centers[0]
-        positions, extra = _spiral_positions(xs, ys, cx, cy, spec, n)
+        positions, extra = _spiral_positions(xs, ys, cx, cy, spec, n, prepared_spiral)
         order='sorted ribbon progress along spiral arc length from inner_radius to outer_radius; flat-index tie break'
     else:
         groups=[]
-        for count,(cx,cy) in zip((n//2,n-n//2),centers):
-            positions=np.argsort(((xs-cx)**2+(ys-cy)**2).ravel(),kind='stable')[:count]
+        for count,order in zip((n//2,n-n//2), _patch_orders(xs, ys, spec)):
+            positions=order[:count]
             groups.append(np.sort(positions))
         if np.intersect1d(*groups).size:
             raise ValueError('Patch masks overlap')

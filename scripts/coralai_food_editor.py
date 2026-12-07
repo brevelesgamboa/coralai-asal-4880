@@ -9,8 +9,8 @@ import numpy as np
 from PIL import Image, ImageTk
 from scripts.coralai_gui_controls import EntryField, ScrollPanel, integer
 from scripts.coralai_food_designs import (EditorModel, USER_DESIGNS, Viewport, from_config,
-    generated_mask, load_design, pending_design, reserve_value, stroke_cells,
-    GEOMETRY_FIELDS, geometry_area, geometry_error)
+    load_design, pending_design, reserve_value, stroke_cells,
+    GEOMETRY_FIELDS)
 from scripts.coralai_gui_policy import Draft, design_snapshot, protect_draft
 from external.coralai.experiments.coral_dev.food_design import (
     Design, compile_design, dimensions, distribute_budget, preview, trail_settings, sha, save_design)
@@ -70,7 +70,7 @@ class FoodEditor(ttk.Frame):
         generator = ttk.LabelFrame(controls, text='Food shape')
         self.generator = generator
         generator.pack(fill='x', pady=6)
-        self.area = self.field(generator, 'Covered cells', 180, lambda text: geometry_area(text, self.model.design.capacity.shape[0]))
+        self.area = self.field(generator, 'Requested area (whole cells)', 180, integer(1,512**2))
         self.radius = self.field(generator, 'Radius (cells)', 14., self.positive)
         self.inner = self.field(generator, 'Spiral inner radius (cells)', 4., self.positive)
         self.turns = self.field(generator, 'Spiral turns', 1.5, self.positive)
@@ -78,7 +78,6 @@ class FoodEditor(ttk.Frame):
         self.generate_button.pack(fill='x')
         self.geometry_message = tk.StringVar()
         ttk.Label(generator, textvariable=self.geometry_message, foreground='#b83030', wraplength=400).pack(fill='x')
-        self.label(generator, 'Area, spacing and edge clearance are checked together.')
         movement = ttk.LabelFrame(controls, text='Food movement and release')
         movement.pack(fill='x', pady=6)
         self.interval = self.field(movement, 'Move every N updates (0 off)', 0, integer(0, 2**31-1))
@@ -115,11 +114,14 @@ class FoodEditor(ttk.Frame):
         self.canvas.bind('<Button-4>', lambda e: self.canvas.yview_scroll(-1, 'units'))
         self.canvas.bind('<Button-5>', lambda e: self.canvas.yview_scroll(1, 'units'))
         self.label(drawing, 'Food reserves: x right, y down. Drag to paint. Escape cancels a stroke.')
+        from scripts.coralai_shape_controls import ShapeControls
+        self.shape_controls = ShapeControls(self, drawing)
         self.update_labels()
         self.show_tool()
         self._resetting = False
         self.draft = Draft(self.snapshot())
         self.lock.trace_add('write', lambda *_: self.draft_edited())
+        self.shape_controls.changed()
 
     def label(self, parent, text):
         label = ttk.Label(parent, text=text, wraplength=410)
@@ -142,7 +144,8 @@ class FoodEditor(ttk.Frame):
     def snapshot(self):
         fields = {key: getattr(self, key) for key in ('name','width','reserve','brush','area','radius','inner','turns','interval','cells','reverse','rate')}
         if self.lock.get(): fields['budget'] = self.budget
-        return design_snapshot(self.model.design, fields, self.lock.get())
+        return (design_snapshot(self.model.design, fields, self.lock.get()),
+                deepcopy(self.model.design.provenance.get('applied_food_shape')))
 
     @property
     def dirty(self):
@@ -157,6 +160,7 @@ class FoodEditor(ttk.Frame):
         if hasattr(self, 'draft'):
             self.saved_label.set('Unsaved changes' if self.dirty else 'Current design')
         self.desktop.invalidate_workload()
+        if hasattr(self,'shape_controls'):self.shape_controls.changed()
 
     def shape_kind(self):
         return {'Ring':'ring','Two patches':'two_patches','Spiral':'spiral'}.get(self.tool.get())
@@ -179,8 +183,8 @@ class FoodEditor(ttk.Frame):
             self.brush.pack(fill='x', before=self.reserve if self.tool.get()=='Brush' else self.budget, pady=2)
         self.budget.entry.configure(state='normal' if self.lock.get() else 'disabled')
         self.radius.label_widget.configure(text='Spiral outer radius (cells)' if kind=='spiral' else 'Ring radius (cells)')
-        n = self.model.design.capacity.shape[0]
-        self.area.label_widget.configure(text=f'Covered cells (1..{(n-2)**2}; feasibility checked)')
+        self.area.label_widget.configure(text='Requested area (whole cells)')
+        if hasattr(self,'shape_controls'):self.shape_controls.changed()
 
     @staticmethod
     def parse_name(text):
@@ -234,6 +238,7 @@ class FoodEditor(ttk.Frame):
                             f"Initial budget lock: {self.model.locked_budget if self.model.locked_budget is not None else 'off'} | Finite reserves, no replenishment")
         schedule = self.model.design.settings['release_schedule']
         self.schedule.set(f'Copied release schedule: {schedule}' if schedule else 'Release schedule: every update; no replenishment')
+        if hasattr(self,'shape_controls'):self.shape_controls.refresh_applied()
         self.draw()
 
     def replace(self, design):
@@ -254,7 +259,16 @@ class FoodEditor(ttk.Frame):
         self.update_labels()
         self.show_tool()
         self._resetting = False
+        record=self.shape_controls.applied_record().get('parameters',{})
+        if record:
+            self._resetting=True
+            self.tool.set({'ring':'Ring','two_patches':'Two patches','spiral':'Spiral'}.get(record.get('kind'),'Brush'))
+            for key,source in [('area','area'),('radius','radius'),('inner','inner_radius'),('turns','turns')]:
+                if source in record:getattr(self,key).reset(record[source])
+            self._resetting=False
+            self.show_tool()
         self.draft = Draft(self.snapshot())
+        self.shape_controls.changed()
 
     def blank(self):
         if not self.guard(): return
@@ -278,9 +292,11 @@ class FoodEditor(ttk.Frame):
                                                    filetypes=[('Food environment', '*.json')])
         if path:
             design = load_design(path)
+            applied_shape = deepcopy(design.provenance.get('applied_food_shape'))
             design.provenance = {'operation': 'editable copy', 'source_spec': str(Path(path).resolve()),
                                  'source_spec_sha256': sha(Path(path).read_bytes()),
                                  'source_provenance': design.provenance}
+            if applied_shape is not None: design.provenance['applied_food_shape'] = applied_shape
             design.name = 'Copy of ' + design.name[:112]
             self.replace(design)
             companion = Path(path).parent / 'config.json'
@@ -408,34 +424,14 @@ class FoodEditor(ttk.Frame):
         self.edited()
 
     def generate(self, kind):
-        if kind not in GEOMETRY_FIELDS: raise ValueError('Choose Ring, Two patches or Spiral')
-        self.prepare()
-        self.commit([getattr(self, key) for key in GEOMETRY_FIELDS[kind]])
-        shape = self.model.design.capacity.shape
-        args = (kind, shape, self.area.model.committed, self.radius.model.committed, self.inner.model.committed, self.turns.model.committed)
-        self.generation += 1
-        token = self.generation
-        self.geometry_message.set('Checking shape...')
-        def work():
-            try: return generated_mask(*args), None
-            except ValueError as error: return None, geometry_error(error, *args)
-        def done(result):
-            if token != self.generation:
-                self.desktop.message.set('Discarded generator preview because the design was edited meanwhile.')
-                return
-            mask, error = result
-            self.geometry_message.set(error or '')
-            if error: return
-            self.model.change(mask)
-            self.edited()
-            self.desktop.message.set('Native food generator applied. Inspect the compiled reserve budget before running.')
-        self.desktop.async_call(work, done)
+        self.shape_controls.apply(kind)
 
     def edited(self):
         self.generation += 1
         self.saved_label.set('Unsaved changes' if self.dirty else 'Current design')
         self.update_labels()
         self.desktop.invalidate_workload()
+        self.shape_controls.changed()
 
     def view_changed(self, axis, bar, first, last):
         bar.set(first, last)
@@ -475,7 +471,7 @@ class FoodEditor(ttk.Frame):
             return
         tile = preview(self.model.design).crop((x0, y0, x1, y1))
         tile = tile.resize((max(1,round((x1-x0)*scale)), max(1,round((y1-y0)*scale))), Image.Resampling.NEAREST)
-        self.photo = ImageTk.PhotoImage(tile)
+        self.photo = ImageTk.PhotoImage(tile, master=self.canvas)
         self.canvas.delete('preview')
         self.canvas.create_image(left+x0*scale, top+y0*scale, image=self.photo, anchor='nw', tags='preview')
         self.canvas.tag_lower('preview')

@@ -347,7 +347,8 @@ class Desktop:
                    'viewed_image':getattr(self,'live_origin',{}), 'active_simulation':str(self.model.job),
                    'search_job':str(self.jobs.job), 'environment_library':getattr(self,'environment_items',[]),
                    'last_saved_settings':getattr(self,'last_settings_path',None),
-                   'last_saved_search_plan':getattr(self,'last_plan_path',None)}
+                   'last_saved_search_plan':getattr(self,'last_plan_path',None),
+                   'applied_food_preview':self.food_editor.shape_controls.applied_details()}
         text.insert('end', json.dumps(current, indent=2, default=str)); text.configure(state='disabled')
 
     def make_run(self):
