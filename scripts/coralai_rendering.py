@@ -7,6 +7,7 @@ from PIL import Image
 
 ROTATION_RGB = "energy_infrastructure_rotation_max_v1"
 GENOME_RGB = "energy_infrastructure_genome_minmax_v1"
+COLONY_HSV_RGB = "colony_hsv_display_v1"
 OCCUPANCY = "occupancy_binary_nearest_v1"
 SCORING_RENDERERS = (OCCUPANCY, GENOME_RGB, ROTATION_RGB)
 
@@ -54,6 +55,37 @@ def render_genome_rgb(state, genome_display=None):
     values = [(p - p.min()) / (p.max() - p.min()) if p.max() > p.min()
               else np.zeros_like(p) for p in planes]
     return rgb_image(np.stack(values, axis=-1).transpose(1, 0, 2))
+
+
+def render_colony_hsv_rgb(state):
+    """Display-only high-contrast HSV view for 14-channel original states (never for scoring)."""
+    values = state_array(state)
+    if values.ndim != 4 or values.shape[:2] != (1, 14):
+        raise ValueError("Expected 14-channel coral_dev state")
+    cells = values[0]
+    energy = np.maximum(np.nan_to_num(cells[0], nan=0.0), 0.0).astype(np.float32)
+    infra = np.maximum(np.nan_to_num(cells[1], nan=0.0), 0.0).astype(np.float32)
+    genome = cells[13]
+    alive = np.isfinite(genome) & (genome >= 0)
+    bg_energy = np.tanh(energy * 0.8)[..., None] * np.array([0.04, 0.24, 0.10], dtype=np.float32)
+    bg_infra = np.tanh(infra * 0.4)[..., None] * np.array([0.02, 0.10, 0.06], dtype=np.float32)
+    bg = np.array([0.031, 0.051, 0.082], dtype=np.float32) + bg_energy + bg_infra
+    gid = np.where(alive, np.rint(np.maximum(genome, 0.0)), 0).astype(np.int64)
+    hue = (0.55 + gid * 0.6180339887498949) % 1.0
+    h6 = (hue * 6.0).astype(np.float32)
+    sector = np.floor(h6).astype(np.int64) % 6
+    frac = h6 - np.floor(h6)
+    sat = np.float32(0.82)
+    val = np.clip(0.55 + 0.45 * np.tanh(infra), 0.0, 1.0).astype(np.float32)
+    p = val * (1.0 - sat)
+    q = val * (1.0 - sat * frac)
+    t = val * (1.0 - sat * (1.0 - frac))
+    masks = [sector == k for k in range(6)]
+    r = np.select(masks, [val, q, p, p, t, val])
+    g = np.select(masks, [t, val, val, q, p, p])
+    b = np.select(masks, [p, p, t, val, val, q])
+    fg = np.clip(np.stack([r, g, b], axis=-1) + 0.25 * np.tanh(energy)[..., None], 0.0, 1.0)
+    return rgb_image(np.where(alive[..., None], fg, bg).transpose(1, 0, 2))
 
 
 def scoring_image(image):

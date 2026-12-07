@@ -17,6 +17,17 @@ Usage:
     python experiments/coral_dev/run.py --backend cpu --device cpu --no-gui --steps 100
 """
 
+import sys
+
+# Keep the established entry point and GGUI framework. The workbench owns its
+# idle window and launches the verified headless runner only after Start.
+if __name__ == "__main__" and "--workbench" in sys.argv:
+    sys.argv.remove("--workbench")
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[4]))
+    from workbench import main as workbench_main
+    workbench_main()
+    raise SystemExit
+
 import argparse
 import csv
 import os

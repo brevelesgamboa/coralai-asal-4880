@@ -46,7 +46,9 @@ class Visualization:
                  chinds: list = None,
                  name: str = None,
                  scale: int = None,
-                 panel_width: int = 0):
+                 panel_width: int = 0,
+                 window_size=None,
+                 show_window=True):
 
         self.substrate = substrate
         self.w = substrate.w
@@ -87,7 +89,8 @@ class Visualization:
         self.image = ti.Vector.field(n=3, dtype=ti.f32, shape=(total_w, self.img_h))
 
         self.window = ti.ui.Window(
-            self.name, (total_w, self.img_h), fps_limit=200, vsync=True)
+            self.name, window_size or (total_w, self.img_h), fps_limit=200,
+            vsync=show_window, show_window=show_window)
         self.canvas = self.window.get_canvas()
         self.gui    = self.window.get_gui()
 
@@ -104,7 +107,7 @@ class Visualization:
         self.perturbation_strength = 0.1
         self.drawing              = False
         self.prev_time            = time.time()
-        self.prev_pos             = self.window.get_cursor_pos()
+        self.prev_pos             = self.window.get_cursor_pos() if show_window else (0, 0)
         self.channel_to_paint     = 0
         self.val_to_paint         = 0.1
 
@@ -139,8 +142,8 @@ class Visualization:
                           sim_w:      ti.i32):
         for i, j in self.image:
             if i < sim_w:
-                xind = (i // self.scale) % self.w
-                yind = (j // self.scale) % self.h
+                xind = i * mem.shape[2] // sim_w
+                yind = j * mem.shape[3] // self.image.shape[1]
                 for k in ti.static(range(3)):
                     if mask[k] == 1:
                         raw = mem[0, chinds[k], xind, yind]

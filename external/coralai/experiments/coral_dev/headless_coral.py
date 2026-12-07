@@ -58,6 +58,8 @@ parser.add_argument("--visual-recording-spec", type=Path,
                     help="Optional JSON completed-update schedule for lightweight visual_states captures")
 parser.add_argument("--repeatability-trace", action="store_true",
                     help="Passive per-update/stage state and RNG observations; does not set deterministic runtime options")
+parser.add_argument("--interactive-control", type=Path,
+                    help="GGUI worker IPC directory; pause and stop at completed-update boundaries")
 cli_args = parser.parse_args()
 
 try:
@@ -307,8 +309,14 @@ def main():
     inds = substrate.ti_indices[None]
     end_step = start_step + args.steps
     started = time.perf_counter()
+    interactive = None
+    if cli_args.interactive_control:
+        from coralai.interactive import InteractiveControl
+        interactive = InteractiveControl(cli_args.interactive_control, run_dir, metadata, substrate.mem)
     try:
         for step in range(start_step, end_step):
+            if interactive is not None and not interactive.gate(evolver.timestep):
+                break
             if repeatability is not None:
                 repeatability.update = step + 1
             # Same step order as coral_dev/run.py.
@@ -352,6 +360,8 @@ def main():
                 if events_file is not None:
                     events.observe("cull")
             evolver.timestep = step + 1
+            if interactive is not None:
+                interactive.publish(evolver.timestep, "running")
             if repeatability is not None:
                 repeatability.capture("completed")
             capture_visual()
@@ -391,6 +401,12 @@ def main():
                                             if k not in {"capacity", "last_injection"}}
         with (run_dir / "meta.json").open("w") as file:
             json.dump(metadata, file, indent=2)
+        if interactive is not None:
+            interactive.finish(evolver.timestep, "interrupted" if interactive.stopped else "completed")
+    except BaseException:
+        if interactive is not None:
+            interactive.finish(evolver.timestep, "failed")
+        raise
     finally:
         log_file.close()
         if resource_file is not None:
@@ -402,7 +418,8 @@ def main():
     metadata["elapsed_seconds"] = elapsed
     with (run_dir / "meta.json").open("w") as file:
         json.dump(metadata, file, indent=2)
-    print(f"{args.steps} steps in {elapsed:.2f}s ({args.steps / elapsed:.1f} FPS)")
+    completed = evolver.timestep - start_step
+    print(f"{completed} steps in {elapsed:.2f}s ({completed / elapsed:.1f} FPS)")
     print(f"Screenshots: {screenshots_dir} ({screenshot_count} PNGs)")
     print(f"Run data: {run_dir}")
 
