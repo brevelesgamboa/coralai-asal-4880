@@ -78,6 +78,10 @@ def fixed_settings(config, settings):
     """Remove only the searched values for paired configuration validation."""
     import copy
     result = copy.deepcopy(config)
+    if (result.get('env_options') or {}).get('food_design'):
+        from external.coralai.experiments.coral_dev.food_design import environment_identity
+        identity = environment_identity(result)
+        result['env_options'] = identity.pop('trail_settings') | {'food_design': identity}
     values = result["env_options"] if settings.get("parameter_space") == MOVEMENT_SPACE else result
     for name in settings["parameters"]:
         values.pop(name)
@@ -147,6 +151,8 @@ def evaluate_across_seeds(evaluator, config, seeds, directory, spread_penalty=0.
 
 
 def validate_setup(config, settings):
+    from external.coralai.experiments.coral_dev.food_design import validate_config
+    validate_config(config)
     if config["backend"] != "cpu" or config["device"] != "cpu" or config.get("resume_from"):
         raise ValueError("This experiment requires fresh CPU simulations")
     steps, interval = config["steps"], config["screenshot_interval"]
@@ -181,6 +187,9 @@ def validate_setup(config, settings):
 
 def provenance(output):
     sources = [Path("main_opt.py"), Path("scripts/coralai_search.py"),
+               Path("scripts/coralai_environment_bundle.py"), Path("scripts/coralai_food_designs.py"),
+               Path("scripts/coralai_workbench.py"), Path("external/coralai/coralai/provenance.py"),
+               Path("external/coralai/experiments/coral_dev/food_design.py"),
                Path("scripts/clip_scoring.py"), Path("foundation_models/clip.py"),
                Path("asal_metrics.py"), RUNNER.relative_to(ROOT),
                Path("external/coralai/experiments/coral_dev/experiment.py"),
@@ -230,6 +239,9 @@ class Evaluator:
 
         directory.mkdir(parents=True, exist_ok=False)
         effective = dict(config, seed=seed, output_dir=None, resume_from=None)
+        from scripts.coralai_environment_bundle import snapshot_environment
+        from external.coralai.experiments.coral_dev.food_design import environment_identity
+        effective = snapshot_environment(effective, directory / 'environment')
         save_json(directory / "input_config.json", effective)
         run = directory / "run"
         command = [sys.executable, str(RUNNER), "--config", str(directory / "input_config.json"),
@@ -248,6 +260,10 @@ class Evaluator:
                            check=True, timeout=600)
         simulation_seconds = time.perf_counter() - started
         metadata = read_json(run / "meta.json")
+        if environment_identity(effective) is not None:
+            from coralai.provenance import comparable_configuration
+            if comparable_configuration(metadata['effective_config']) != comparable_configuration(effective):
+                raise ValueError('Effective saved environment/configuration differs from supervised input')
         if metadata["completed_steps"] != config["steps"] or metadata["seed"] != seed:
             raise ValueError(f"Incomplete or incorrect run: {run}")
         state = torch.load(run / metadata["final_checkpoint"] / "substrate.pt", map_location="cpu", weights_only=True)
@@ -280,6 +296,8 @@ class Evaluator:
                        frame_scores=[{"step": step, "image": str(path), "sha256": sha256(path),
                                       "loss": float(loss), "alignment": -float(loss)}
                                      for step, path, loss in zip(steps, frames, losses)])
+        if environment_identity(effective) is not None:
+            summary['environment_identity'] = environment_identity(effective)
         for label, step in (("best_sample", summary["best_sample_step"]), ("final", config["steps"])):
             shutil.copyfile(frames[steps.index(step)], directory / f"{label}.png")
         save_json(directory / "scores.json", summary)
@@ -308,6 +326,8 @@ def run_search(args):
     validate_setup(config, settings)
     output = Path(args.save_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)
+    from scripts.coralai_environment_bundle import snapshot_environment
+    config = snapshot_environment(config, output / 'environment')
     started = time.perf_counter()
     save_json(output / "default_config.json", dict(config, output_dir=None, resume_from=None))
     save_json(output / "search_settings.json", settings)
@@ -345,7 +365,8 @@ def run_search(args):
             if score["selection_loss"] < best["selection_loss"]:
                 best, best_config, best_id = score, candidate_config, name
             save_json(output / "candidates.json", candidates)
-            save_json(output / "selected_config.json", dict(best_config, output_dir=None, resume_from=None))
+            from scripts.coralai_environment_bundle import save_selected_config
+            save_selected_config(dict(best_config, output_dir=None, resume_from=None), output / 'selected_config.json')
             save_json(output / "selection.json", {"selected_id": best_id, "selected_scores": best,
                        "default_scores": baseline, "alignment_difference": best["mean_alignment"] - baseline["mean_alignment"]})
         state = strategy.tell(vectors, jnp.asarray(losses), asked_state, params)

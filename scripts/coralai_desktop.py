@@ -741,7 +741,7 @@ class Desktop:
         self.mode=tk.StringVar(value='JAX controller atlas')
         ttk.Label(left,text='Search mode:').pack(anchor='w')
         mode=ttk.Combobox(left,textvariable=self.mode,state='readonly',values=[
-            'JAX controller atlas','Original configuration atlas','Original supervised target search'])
+            'JAX controller atlas','Original configuration atlas','Original supervised target search','Original temporal-novelty search'])
         mode.pack(fill='x',pady=(2,4));mode.bind('<<ComboboxSelected>>',lambda event:self.change_mode())
         self._scaled_combos.append(mode)
         self.profile=tk.StringVar(value='Small development demo')
@@ -782,7 +782,7 @@ class Desktop:
         self.button(right,'Start selected search',self.start_search)
         self.button(right,'Cancel active search',self.jobs.cancel)
         self.button(right,'Open generated archive',self.open_generated)
-        self.button(right,'Load best supervised config to Run tab',self.load_supervised_result)
+        self.button(right,'Load selected search config to Run tab',self.load_supervised_result)
         self.recipe=tk.StringVar()
         recipe_label = ttk.Label(right,textvariable=self.recipe,wraplength=550)
         recipe_label.pack(fill='x',pady=(6,2))
@@ -821,22 +821,23 @@ class Desktop:
     def refresh_inherited_summary(self):
         if not hasattr(self, 'inherited_summary'):
             return
-        if self.mode.get() == 'Original supervised target search':
+        if self.mode.get().startswith('Original'):
             p = self.model.pending
             env_opts = p.get('env_options') or {}
             layout = 'user food design' if env_opts.get('food_design') else (env_opts.get('resource_layout') or {}).get('kind') or 'plain'
             self.inherited_summary.set(
                 f"Inherited Run tab settings: {self.loaded_label} | {p['shape']}x{p['shape']} | "
-                f"{p['steps']} steps | trail ({layout}) | mutation={'on' if p['mutation_enabled'] else 'off'}"
+                f"{p['steps']} steps | trail ({layout}) | mutation={'on' if p['mutation_enabled'] else 'off'}. "
+                'Food mask and reserves stay fixed. Temporal/atlas modes vary shift_interval 10..60 and shift_cells 1..8; supervised varies radiate_interval and infra_decay.'
             )
         else:
-            self.inherited_summary.set('')
+            self.inherited_summary.set('JAX uses its separate prototype configuration. Original-Coralai food designs require an Original search mode.' if (self.model.pending.get('env_options') or {}).get('food_design') else '')
 
     def change_mode(self):
         self.spec=demo_spec('original' if self.mode.get().startswith('Original') else 'jax')
         for key,field in self.launch_inputs.items():field.reset(self.spec[key])
         self.profile.set('Small development demo')
-        supervised=self.mode.get()=='Original supervised target search'
+        supervised=self.mode.get() in {'Original supervised target search','Original temporal-novelty search'}
         is_jax=self.mode.get()=='JAX controller atlas'
         for key in ['n_child','rollout_steps']:
             self.launch_inputs[key].entry.configure(state='disabled' if supervised else 'normal')
@@ -844,7 +845,7 @@ class Desktop:
         self.jax_render_size.set(str(self.spec.get('render_size', 224)))
         self.jax_grid_combo.configure(state='readonly' if is_jax else 'disabled')
         self.jax_render_combo.configure(state='readonly' if is_jax else 'disabled')
-        self.recipe.set('Supervised search uses the pending original simulation duration, grid size, and two development seeds. Children per iteration is an atlas-only setting.' if supervised else '')
+        self.recipe.set('Original searches inherit pending Run settings. Supervised uses two development seeds. Temporal uses one seed and its existing 200-update sampling schedule. Original atlas requires 48x48/200 and records every 20 updates. Nothing runs before Start.' if self.mode.get().startswith('Original') else '')
         self.refresh_inherited_summary()
 
     def load_profile(self):
@@ -870,7 +871,12 @@ class Desktop:
         if supervised:
             from scripts.coralai_gui_search import supervised_plan
             return supervised_plan(self.spec,self.target_settings['prompt'],self.model.pending)
+        if self.mode.get()=='Original temporal-novelty search':
+            from scripts.coralai_gui_search import temporal_plan
+            return temporal_plan(self.spec,self.model.pending)
         if self.mode.get()=='JAX controller atlas':
+            if (self.model.pending.get('env_options') or {}).get('food_design'):
+                raise ValueError('Original-Coralai food designs require an Original search mode. Load a non-design Run preset before using the separate JAX prototype.')
             if hasattr(self,'jax_grid'):
                 self.spec['grid']=int(self.jax_grid.get())
             if hasattr(self,'jax_render_size'):
@@ -878,15 +884,17 @@ class Desktop:
         else:
             self.spec['grid']=48
             self.spec['render_size']=224
+            from scripts.coralai_gui_search import temporal_plan
+            return temporal_plan(self.spec,self.model.pending,illumination=True)
         return {'operation':'generate','spec':validate_budget(self.spec)}
 
     def preview_workload(self):
         plan=self.search_plan()
         spec=plan.get('spec',plan)
-        if plan['operation']=='supervised':
+        if plan['operation'] in {'supervised','temporal'}:
             shape = plan['config']['shape']
             rsize = 224
-            detail = f"Original {shape}x{shape}, prompt={plan['settings']['prompt']!r}"
+            detail = f"Original {shape}x{shape}, {plan['operation']}" + (f", prompt={plan['settings']['prompt']!r}" if plan['operation']=='supervised' else ', fresh references')
         else:
             detail = f"{spec['backend'].upper()} grid {spec['grid']}x{spec['grid']}, archive render {spec['render_size']}px"
             rsize = spec['render_size']
@@ -909,8 +917,8 @@ class Desktop:
         self._warmup_ticks=0
         self._last_job_log_tail=None
         self._last_completed_job=None
-        if plan['operation']=='supervised':
-            self.jobs.start(spec=plan,operation='supervised')
+        if plan['operation'] in {'supervised','temporal'}:
+            self.jobs.start(spec=plan,operation=plan['operation'])
             planned = plan['evaluations']
         else:
             self.jobs.start(spec=plan['spec'])
@@ -924,7 +932,7 @@ class Desktop:
         path=self.jobs.generated_archive
         if path is None:
             if self.jobs.supervised_config is not None:
-                raise ValueError('Supervised search saves selected_config.json rather than an image atlas. Click "Load best supervised config to Run tab".')
+                raise ValueError('This search saves selected_config.json. Click "Load selected search config to Run tab".')
             raise ValueError('No generated archive is saved yet')
         atlas = self.library.register(path)
         self.refresh_archives()
@@ -939,13 +947,13 @@ class Desktop:
     def load_supervised_result(self):
         path = self.jobs.supervised_config
         if path is None:
-            raise ValueError('No completed supervised selected_config.json is available in the current job yet')
+            raise ValueError('No selected_config.json is available in the current search job yet')
         config = configuration(read_json(path))
         self.model.pending = config
         self.model.provenance = {'configuration_source': str(path), 'sha256': digest(path)}
-        self.sync_run(source_label=f'Supervised best ({self.jobs.job.name[-8:]})')
+        self.sync_run(source_label=f'Search selection ({self.jobs.job.name[-8:]})')
         self.book.select(self.run_tab)
-        self.message.set(f'Transferred best supervised config from {path.name} to Run tab.')
+        self.message.set(f'Transferred selected config from {path.name} to pending Run settings.')
 
     def make_study(self):
         study_head = ttk.Label(self.study_tab,text='Completed shared three-mode study. These are saved measurements, not a combined complexity score.',wraplength=1000)
@@ -1130,8 +1138,8 @@ class Desktop:
                     jbanner="HIGH-RES SIMULATION FINISHED | Verify output in Exports"
                 elif search.get('operation')=='export':
                     jbanner='SAVED GALLERY WRITTEN | Verify output in Exports'
-                elif search.get('operation')=='supervised':
-                    jbanner=f"SUPERVISED SEARCH COMPLETE | Click 'Load best supervised config to Run tab' | elapsed {elapsed}s"
+                elif search.get('operation') in {'supervised','temporal'}:
+                    jbanner=f"SEARCH COMPLETE | Click 'Load selected search config to Run tab' | elapsed {elapsed}s"
                 else:
                     jbanner=f"SEARCH COMPLETE | Click 'Open generated archive' to inspect results | elapsed {elapsed}s"
             if jbanner!=self.job_banner_var.get():self.job_banner_var.set(jbanner)

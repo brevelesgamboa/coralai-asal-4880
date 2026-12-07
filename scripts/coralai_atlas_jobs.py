@@ -32,9 +32,9 @@ def preflight(needs_model=True):
 
 def action_command(plan,job,clip):
     operation=plan['operation']
-    if operation=='supervised':
-        from scripts.coralai_gui_search import supervised_command
-        return supervised_command(plan['spec'],job)
+    if operation in {'supervised','temporal'}:
+        from scripts.coralai_gui_search import supervised_command,temporal_command
+        return (supervised_command if operation=='supervised' else temporal_command)(plan['spec'],job)
     if operation=='generate':return generation_command(plan['spec'],job,clip)
     source=Path(plan['source'])
     atlas=Atlas(source,plan['backend'],'selected atlas',plan['kind'],'recorded backend').load()
@@ -91,17 +91,22 @@ def actual_progress(job,plan):
     if op=='generate' and plan['spec']['backend']=='original':
         completed=len(list((job/'archive/candidates').glob('*/candidate.json')))
         return {'stage':'evaluating original candidates','evaluated_candidates':completed,'log_tail':tail}
-    if op=='supervised':
+    if op in {'supervised','temporal'}:
         search=job/'search'
         default_done=len(list((search/'default').glob('seed_*/scores.json')))
         cand_done=len(list((search/'candidates').glob('*/seed_*/scores.json')))
+        if op=='temporal':
+            default_done=sum((search/name/'scores.json').is_file() for name in ('fixed','hand'))
+            cand_done=len(list((search/'candidates').glob('*/scores.json')))
         evaluated=default_done+cand_done
         pop=max(1,int(plan.get('spec',{}).get('pop_size',1)))
         cand_dirs=len(list((search/'candidates').glob('*/multi_seed_summary.json')))
+        if op=='temporal':cand_dirs=cand_done
+        label='temporal' if op=='temporal' else 'supervised'
         stage=('initializing CLIP and running baseline seeds' if evaluated==0
-               else f'supervised search running ({cand_done} candidate seed runs done)')
+               else f'{label} search running ({cand_done} candidate executions done)')
         if (search/'completed.json').exists():
-            stage='supervised search completed'
+            stage=label+' search completed'
         return {'stage':stage,'evaluated_candidates':evaluated,'completed_iterations':cand_dirs//pop,'log_tail':tail}
     if op=='highres':
         rendered=len(list(Path(plan.get('output_dir',job/'highres')).glob('row_*.png')))
@@ -125,6 +130,27 @@ def stop_group(process,timeout=5):
     # The leader can exit before a descendant. Ensure no group member survives.
     try:os.killpg(process.pid,signal.SIGKILL)
     except ProcessLookupError:pass
+
+
+def prepare_inputs(plan,job):
+    """Freeze environment inputs before any worker or model can start."""
+    if plan['operation'] not in {'supervised','temporal','generate'} or plan['backend']!='original':
+        return
+    from scripts.coralai_environment_bundle import snapshot_environment
+    from external.coralai.experiments.coral_dev.food_design import environment_identity
+    spec=plan['spec']
+    config=deepcopy(spec['config'] if 'config' in spec else Catalog().presets[1].config)
+    config['seed']=spec.get('simulation_seed',config['seed'])
+    config=snapshot_environment(config,Path(job)/'inputs/environment')
+    spec['config']=config
+    settings=deepcopy(spec.get('settings',read_json(ROOT/'configs/asal_novelty_pilot/search.json')))
+    if plan['operation']!='supervised':settings['simulation_seed']=config['seed']
+    spec['settings']=settings
+    plan['environment_identity']=environment_identity(config)
+    (Path(job)/'inputs').mkdir(parents=True,exist_ok=True)
+    atomic_json(Path(job)/'inputs/config.json',config)
+    atomic_json(Path(job)/'config.json',config)
+    atomic_json(Path(job)/'search.json',settings)
 
 
 def worker(job):
@@ -152,15 +178,8 @@ def worker(job):
             # The original evaluator resolves the pinned model through HF cache.
             os.environ['HF_HUB_CACHE']=str(clip.parents[2])
             os.environ['HUGGINGFACE_HUB_CACHE']=str(clip.parents[2])
-        if plan['operation']=='generate' and plan['backend']=='original':
-            config=deepcopy(Catalog().presets[1].config)
-            config['seed']=plan['spec']['simulation_seed']
-            settings=read_json(ROOT/'configs/asal_novelty_pilot/search.json')
-            settings['simulation_seed']=config['seed']
-            atomic_json(job/'config.json',config);atomic_json(job/'search.json',settings)
-        if plan['operation']=='supervised':
-            atomic_json(job/'config.json',plan['spec']['config'])
-            atomic_json(job/'search.json',plan['spec']['settings'])
+        if plan['backend']=='original' and plan['operation'] in {'generate','supervised','temporal'} and not (job/'config.json').exists():
+            prepare_inputs(plan,job)
         command=action_command(plan,job,clip)
         atomic_json(job/'command.json',{'argv':command,'cwd':str(ROOT),'clip_snapshot':str(clip) if clip else None,
             'environment':{k:os.environ.get(k) for k in ['JAX_PLATFORMS','HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','OMP_NUM_THREADS']}})
@@ -214,7 +233,7 @@ class AtlasJobs:
 
     @property
     def supervised_config(self):
-        if self.job is None or read_json(self.job/'plan.json')['operation']!='supervised':return None
+        if self.job is None or read_json(self.job/'plan.json')['operation'] not in {'supervised','temporal'}:return None
         path=self.job/'search/selected_config.json'
         return path if path.exists() else None
 
@@ -246,16 +265,21 @@ class AtlasJobs:
 
     def start(self,spec=None,*,atlas=None,entry=None,operation='generate',output_dir=None):
         if self.active:raise ValueError('An atlas job is already active')
-        if operation not in {'generate','export','reexecute','supervised','highres'}:raise ValueError('Unsupported atlas operation')
+        if operation not in {'generate','export','reexecute','supervised','temporal','highres'}:raise ValueError('Unsupported atlas operation')
         if operation=='generate':
             spec=validate_budget(spec)
+            if 'config' in spec:
+                if spec['backend']!='original':raise ValueError('Original food designs cannot be dispatched to JAX')
+                from scripts.coralai_gui_search import temporal_plan
+                spec=temporal_plan(spec,spec['config'],illumination=True)['spec']
             plan={'operation':operation,'backend':spec['backend'],'spec':spec}
-        elif operation=='supervised':
-            from scripts.coralai_gui_search import supervised_plan
+        elif operation in {'supervised','temporal'}:
+            from scripts.coralai_gui_search import supervised_plan,temporal_plan
             # Validate again at the worker boundary; preserve the exact target.
-            checked=supervised_plan(dict(simulation_seed=spec['config']['seed'],
-                optimizer_seed=spec['optimizer_seed'],pop_size=spec['pop_size'],n_iters=spec['n_iters']),
-                spec['settings']['prompt'],spec['config'])
+            budget=dict(simulation_seed=spec['config']['seed'],optimizer_seed=spec['optimizer_seed'],
+                        pop_size=spec['pop_size'],n_iters=spec['n_iters'])
+            checked=(supervised_plan(budget,spec['settings']['prompt'],spec['config']) if operation=='supervised'
+                     else temporal_plan(budget,spec['config']))
             plan={'operation':operation,'backend':'original','spec':checked}
         elif operation=='highres':
             if not any(entry is candidate for candidate in atlas.entries):
@@ -284,11 +308,18 @@ class AtlasJobs:
         self.storage.mkdir(parents=True,exist_ok=True)
         identity=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'_'+uuid.uuid4().hex
         self.job=self.storage/identity;self.job.mkdir()
+        try:
+            prepare_inputs(plan,self.job)
+        except Exception as error:
+            atomic_json(self.job/'plan.json',plan)
+            atomic_json(self.job/'status.json',{'status':'failed','error':str(error),'partial':True})
+            raise
         plan.update(owner_pid=os.getpid(),started_epoch=time.time(),
                     purpose='GUI demonstration; separate from completed study',
                     integration_source_sha256={path:digest(ROOT/path) for path in
                         ['scripts/coralai_atlas_jobs.py','scripts/coralai_atlas.py','scripts/coralai_desktop.py',
                          'scripts/coralai_gui_controls.py','scripts/coralai_gui_search.py',
+                         'scripts/coralai_environment_bundle.py','scripts/coralai_food_designs.py',
                          'configs/coralai_gui_profiles.json']})
         atomic_json(self.job/'plan.json',plan)
         self.log=(self.job/'worker.log').open('w')

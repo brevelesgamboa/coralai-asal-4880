@@ -20,12 +20,15 @@ from scripts.coralai_rendering import OCCUPANCY, renderer_metadata
 from scripts.clip_scoring import CLIP_MODEL, CLIP_REVISION
 from scripts.coralai_temporal import (TemporalEvaluator, apply_parameters, compare_budgets,
                                       require, validate_setup)
-from coralai.provenance import effective_configuration, simulator_fingerprint
+from coralai.provenance import comparable_configuration, simulator_fingerprint
+from scripts.coralai_environment_bundle import snapshot_environment
+from external.coralai.experiments.coral_dev.food_design import environment_identity
 
 PHYSICS = "coral_dev_perimeter8_v1"
 BOUNDS = {"shift_interval": {"min": 10, "max": 60, "integer": True},
           "shift_cells": {"min": 1, "max": 8, "integer": True}}
 SOURCES = ("scripts/coralai_illuminate.py", "scripts/coralai_temporal.py",
+           "scripts/coralai_environment_bundle.py", "scripts/coralai_food_designs.py", "scripts/coralai_workbench.py",
            "scripts/coralai_search.py", "scripts/coralai_rendering.py", "scripts/clip_scoring.py",
            "scripts/evaluate_survival.py", "scripts/analyze_food_movement.py",
            "substrates/coralai.py", "foundation_models/clip.py", "asal_metrics.py", "main_illuminate.py")
@@ -161,6 +164,10 @@ def export_saved(output, destination):
         with Image.open(target / "preview.png") as frame:
             gallery.paste(frame, (224 * column, 36))
         record = read_json(source / "candidate.json")
+        if environment_identity(record['config']) is not None:
+            record['config'] = snapshot_environment(record['config'], target / 'environment')
+            save_json(target / 'candidate.json', record)
+            save_json(target / 'effective_config.json', record['config'])
         interval, cells = config_key(record["config"])
         draw.text((224 * column + 4, 4), f"ID {identity:06d}, parent {record['parent_id']}\ninterval {interval}, cells {cells}; update 200", fill="white")
         records.append({"candidate_id": identity, "source_preview_sha256": sha256(source / "preview.png"),
@@ -202,7 +209,7 @@ def execute_candidate(evaluator, config, output, raw, identity, parent_id, vecto
     require(meta["physics_contract"] == PHYSICS, "Wrong physics contract")
     require(score["renderer"]["name"] == OCCUPANCY, "Wrong scoring renderer")
     effective = read_json(directory / "effective_config.json")
-    require(effective_configuration(config) == effective_configuration(effective), "Incorrect decoded world execution")
+    require(comparable_configuration(config) == comparable_configuration(effective), "Incorrect decoded world execution")
     z = np.load(directory / "embeddings.npy")
     require(z.ndim == 2 and len(z) == len(evaluator.settings["sampled_updates"]) and np.isfinite(z).all(), "Incomplete embeddings")
     np.save(directory / "descriptor.npy", z[-1])
@@ -216,6 +223,8 @@ def execute_candidate(evaluator, config, output, raw, identity, parent_id, vecto
               "descriptor_file": f"candidates/{identity:06d}/descriptor.npy",
               "descriptor": z[-1].tolist(), "temporal_loss_oe_diagnostic": score["loss_oe"],
               "temporal_novelty_diagnostic": score["novelty"]}
+    if environment_identity(effective) is not None:
+        record['environment_identity'] = environment_identity(effective)
     save_json(directory / "candidate.json", record)
     print(f"candidate {identity:06d}, parent {parent_id}, world {config_key(config)}, simulation {score['simulation_seconds']:.2f}s", flush=True)
     return record, score
@@ -239,6 +248,7 @@ def search(args):
     require(not output.is_relative_to(raw) and not raw.is_relative_to(output), "Keep compact output separate from raw storage")
     output.mkdir(parents=True)
     raw.mkdir(parents=True)
+    config = snapshot_environment(config, output / 'environment')
     source = source_record(output)
     save_json(output / "search_settings.json", settings)
     save_json(output / "base_config.json", config)

@@ -43,6 +43,9 @@ class FoodEditor(ttk.Frame):
         row = ttk.Frame(controls); row.pack(fill='x')
         self.button(row, 'Open design copy', self.open, side='left')
         self.button(row, 'Save new version', self.save, side='left')
+        row = ttk.Frame(controls); row.pack(fill='x')
+        self.button(row, 'Import environment bundle', self.import_environment, side='left')
+        self.button(row, 'Export environment bundle', self.export_environment, side='left')
         self.saved_label = tk.StringVar(value=f'User designs: {USER_DESIGNS.relative_to(Path(__file__).resolve().parents[1])}')
         ttk.Label(controls, textvariable=self.saved_label, wraplength=410).pack(fill='x')
         self.tool = tk.StringVar(value='Brush')
@@ -78,6 +81,8 @@ class FoodEditor(ttk.Frame):
         ttk.Label(movement, textvariable=self.schedule, wraplength=410).pack(fill='x')
         self.label(movement, 'Only remaining reserves move. No replenishment is added. Copied release schedules and founder placement are retained.')
         self.button(controls, 'Use in Run', self.use)
+        self.button(controls, 'Use in Search', self.use_search)
+        self.label(controls, 'Search uses a frozen copy. Supervised keeps food settings fixed; temporal novelty and illumination vary only declared reserve movement. Preparing settings never starts a job.')
         self.label(controls, 'Start on the Run tab creates a fresh CPU execution. Repeated runs can follow different trajectories.')
         self.accounting = tk.StringVar()
         ttk.Label(drawing, textvariable=self.accounting, wraplength=1100, style='Notice.TLabel').pack(fill='x', padx=6, pady=6)
@@ -168,6 +173,7 @@ class FoodEditor(ttk.Frame):
         self.draw()
 
     def replace(self, design):
+        self.imported_config = None
         self.generation += 1
         self.cancel_stroke()
         self.model = EditorModel(design)
@@ -205,6 +211,14 @@ class FoodEditor(ttk.Frame):
                                  'source_provenance': design.provenance}
             design.name = 'Copy of ' + design.name[:112]
             self.replace(design)
+            companion = Path(path).parent / 'config.json'
+            if companion.is_file():
+                from scripts.coralai_workbench import configuration, read_json
+                config = configuration(read_json(companion))
+                reference = config['env_options'].get('food_design')
+                if not reference or Path(reference['spec_file']).resolve() != Path(path).resolve():
+                    raise ValueError('Saved companion configuration references a different environment')
+                self.imported_config = config
 
     def save(self):
         self.prepare()
@@ -216,11 +230,46 @@ class FoodEditor(ttk.Frame):
     def use(self):
         reference = self.save()
         # This is a pending boundary. An active run and its effective config stay intact.
-        self.desktop.model.pending = pending_design(self.desktop.model.pending, reference)
+        base = getattr(self, 'imported_config', None) or self.desktop.model.pending
+        self.desktop.model.pending = pending_design(base, reference)
+        self.imported_config = None
         self.desktop.model.provenance = {'food_design': reference, 'operation': 'new exploratory run from user design'}
         self.desktop.sync_run(source_label=f'Food design: {self.model.design.name}')
         self.desktop.book.select(self.desktop.run_tab)
         self.desktop.message.set('Food design copied to pending Run settings. Start creates a fresh original-Coralai CPU execution.')
+
+    def use_search(self):
+        self.use()
+        if not self.desktop.mode.get().startswith('Original'):
+            self.desktop.mode.set('Original supervised target search')
+            self.desktop.change_mode()
+        self.desktop.refresh_inherited_summary()
+        self.desktop.book.select(self.desktop.launch_tab)
+        self.desktop.message.set('Saved food copied to pending search settings. Choose an original mode and Preview workload. Nothing has started.')
+
+    def export_environment(self):
+        from scripts.coralai_environment_bundle import export_bundle
+        path = self.desktop.exports.destinations.bundle(self, 'environment')
+        if path is None:return
+        reference = self.save()
+        config = deepcopy(getattr(self, 'imported_config', None) or self.desktop.model.pending)
+        self.desktop.exports.submit('Portable original-Coralai environment inputs', path,
+            lambda: export_bundle(reference, config, path))
+
+    def import_environment(self):
+        from scripts.coralai_environment_bundle import import_bundle
+        path = filedialog.askopenfilename(parent=self, title='Import portable environment',
+            initialdir=self.desktop.exports.destinations.initial(),
+            filetypes=[('Coralai environment bundle', '*.coralai-env.zip'), ('ZIP archive', '*.zip')])
+        if not path:return
+        def loaded(value):
+            reference, config = value
+            self.replace(load_design(reference))
+            self.reference = reference
+            self.imported_config = config
+            self.saved_label.set(reference['spec_file'])
+            self.desktop.message.set('Imported a fresh library item. Use in Run or Use in Search applies its saved settings; nothing has started.')
+        self.desktop.async_call(lambda: import_bundle(path), loaded)
 
     def apply_lock(self):
         self.commit([self.budget])

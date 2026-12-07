@@ -59,6 +59,21 @@ def effective_configuration(config):
     return result
 
 
+def comparable_configuration(config):
+    """Compare validated food contents/settings after a runner freezes its assets.
+
+    Keep runnable configurations and historical non-design contracts unchanged.
+    A copied filename is storage provenance, not a different environment.
+    """
+    from copy import deepcopy
+    result = deepcopy(effective_configuration(config))
+    if (result.get('env_options') or {}).get('food_design'):
+        from experiments.coral_dev.food_design import environment_identity
+        identity = environment_identity(result)
+        result['env_options'] = dict(identity['trail_settings'], food_design=identity)
+    return result
+
+
 def validate_checkpoint_resume(checkpoint_dir, physics_contract):
     """Reject continuation in live code with an unknown/different run contract.
 

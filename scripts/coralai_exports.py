@@ -34,7 +34,7 @@ def verify_result(description, path, main_image=None):
             if expected is not None and digest(path)!=expected:raise ValueError('Export image hash mismatch')
     else:
         if main_image is None:
-            image=next((path/name for name in ['comparison.png','contact_sheet.png','gallery.png','gallery_001.png'] if (path/name).is_file()),None)
+            image=next((path/name for name in ['comparison.png','contact_sheet.png','gallery.png','gallery_001.png','preview.png'] if (path/name).is_file()),None)
         else:image=Path(main_image).resolve()
         if image is None or not image.is_relative_to(path):raise ValueError('Export has no supported main image')
         files=sorted(p for p in path.rglob('*') if p.is_file() and p.name!='workbench_export.json')

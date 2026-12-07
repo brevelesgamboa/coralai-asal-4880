@@ -29,7 +29,9 @@ from scripts.evaluate_survival import measure_state
 from substrates.coralai import render_checkpoint, render_state
 
 sys.path[:0] = [str(ROOT / "external/coralai"), str(ROOT / "external/coralai/coralai/dependencies/PyTorch-NEAT")]
-from coralai.provenance import effective_configuration, simulator_fingerprint
+from coralai.provenance import comparable_configuration, simulator_fingerprint
+from scripts.coralai_environment_bundle import snapshot_environment
+from external.coralai.experiments.coral_dev.food_design import environment_identity, validate_config
 
 
 def require(condition, message):
@@ -40,7 +42,7 @@ def require(condition, message):
 def reference_contract(config, settings, updates, model_sha256, renderer=OCCUPANCY):
     """Identity of the simulator, full effective config, and scoring/sampling path."""
     return {"schema_version": 1, "simulator": simulator_fingerprint(),
-            "effective_config": effective_configuration(config),
+            "effective_config": comparable_configuration(config),
             "scoring": {"view": settings["scoring_view"], "model": settings["model"],
                         "renderer": renderer_metadata(renderer, [config["shape"]] * 2),
                         "revision": settings["revision"], "weights_sha256": model_sha256,
@@ -65,7 +67,7 @@ def validate_reference(run, expected):
         require(manifest["contract"] == expected, "implementation/config/scoring/sampling contract differs")
         meta = read_json(run / "meta.json")
         require(meta["simulator_provenance"] == expected["simulator"], "simulator implementation differs")
-        require(effective_configuration(meta["effective_config"]) == expected["effective_config"], "effective configuration differs")
+        require(comparable_configuration(meta["effective_config"]) == expected["effective_config"], "effective configuration differs")
         require(meta["completed_steps"] == expected["effective_config"]["steps"], "run is incomplete")
         files = reference_files(expected["sampled_updates"])
         require(set(manifest["capture_sha256"]) == set(files), "capture coverage differs")
@@ -107,6 +109,7 @@ def validate_setup(config, settings):
     from jsonschema import Draft202012Validator
 
     Draft202012Validator(read_json(ROOT / "schemas/coralai_temporal_search.schema.json")).validate(settings)
+    validate_config(config)
     require(config["env"] == "trail" and config["backend"] == config["device"] == "cpu" and not config.get("resume_from"), "Use fresh CPU trail runs")
     require(config["seed"] == settings["simulation_seed"], "Simulation seeds differ")
     updates = settings["sampled_updates"]
@@ -151,6 +154,7 @@ class TemporalEvaluator:
 
     def simulate(self, config, directory, *, run_directory=None, repeatability_trace=False):
         directory.mkdir(parents=True, exist_ok=False)
+        config = snapshot_environment(config, directory / 'environment')
         save_json(directory / "input_config.json", config)
         run_directory = Path(run_directory) if run_directory is not None else directory / "run"
         require(not run_directory.exists(), "Raw run destination must be fresh")
@@ -184,11 +188,19 @@ class TemporalEvaluator:
             run, simulation_seconds = reuse.resolve(), 0.0
         meta = read_json(run / "meta.json")
         require(meta.get("simulator_provenance") == contract["simulator"], "Simulator source changed or is unverifiable; require fresh evaluation")
-        require(effective_configuration(meta["effective_config"]) == contract["effective_config"], "Effective run configuration differs")
+        actual_config = comparable_configuration(meta['effective_config'])
+        require(actual_config == contract["effective_config"], "Effective run configuration differs")
         require(meta["completed_steps"] == config["steps"] and meta["seed"] == config["seed"], "Incomplete/mismatched run")
         for key in ("shape", "steps", "env", "env_param", "env_options", "infra_decay", "defense_coeff", "radiate_interval", "cleanup_interval", "emergency_pop_cap"):
-            require(meta["effective_config"][key] == config[key], f"Reference setting differs: {key}")
-        save_json(directory / "effective_config.json", read_json(run / "config.json"))
+            require(actual_config[key] == contract['effective_config'][key], f"Reference setting differs: {key}")
+        recorded = read_json(run / 'config.json')
+        # Compact candidate artifacts own the design even when raw runs move.
+        identity = environment_identity(recorded)
+        if identity is not None and not (directory / 'environment').exists():
+            recorded = snapshot_environment(recorded, directory / 'environment')
+        elif identity is not None:
+            recorded['env_options']['food_design'] = read_json(directory / 'input_config.json')['env_options']['food_design']
+        save_json(directory / "effective_config.json", recorded)
         (directory / "scoring_images").mkdir()
         measurements, images = [], []
         started = time.perf_counter()
@@ -224,6 +236,8 @@ class TemporalEvaluator:
                      renderer=renderer_metadata(renderer, [config["shape"]] * 2),
                      simulation_seconds=simulation_seconds, scoring_seconds=time.perf_counter() - started,
                      measurements=measurements, resource_budget=meta["resource_budget"], reused=bool(reuse))
+        if identity is not None:
+            score['environment_identity'] = environment_identity(recorded)
         save_json(directory / "scores.json", score)
         if reuse is None:
             save_json(run / "reference_compatibility.json", {"contract": contract,
@@ -361,6 +375,8 @@ def make_artifacts(output, configs, scores, selected_directory):
 
 def provenance(args, output, starting_hashes):
     sources = ["main_opt.py", "asal_metrics.py", "scripts/coralai_temporal.py", "scripts/clip_scoring.py", "scripts/coralai_search.py", "scripts/evaluate_survival.py", "scripts/score_entropy.py", "substrates/coralai.py", "foundation_models/clip.py", "scripts/setup_novelty_env.sh", "tests/test_coralai_temporal.py", "schemas/coralai_temporal_search.schema.json", "configs/asal_novelty_pilot/search.json", "configs/asal_novelty_pilot/requirements.lock.txt", "configs/dynamic_energy_demo/fixed.json", "configs/dynamic_energy_demo/dynamic.json", "external/coralai/experiments/coral_dev/environments.py", "external/coralai/experiments/coral_dev/experiment.py", "external/coralai/experiments/coral_dev/headless_coral.py"]
+    sources += ['scripts/coralai_environment_bundle.py','scripts/coralai_food_designs.py','scripts/coralai_workbench.py',
+                'external/coralai/coralai/provenance.py','external/coralai/experiments/coral_dev/food_design.py']
     hashes = {}
     for relative in sources:
         source = ROOT / relative
@@ -397,6 +413,7 @@ def run_search(args):
     protected = {str(p.relative_to(ROOT)): sha256(p) for p in (ROOT / "scripts/coralai_search.py", ROOT / "configs/coralai_supervised.search.json")}
     output = Path(args.save_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)
+    config = snapshot_environment(config, output / 'environment')
     save_json(output / "search_settings.json", settings)
     save_json(output / "base_config.json", config)
     started = time.perf_counter()
@@ -448,7 +465,8 @@ def run_search(args):
     search_seconds = time.perf_counter() - search_started
     validation = compare_budgets(all_scores)
     rows = make_artifacts(output, [fixed_config, config, best_config], [fixed, hand, best], best_directory)
-    save_json(output / "selected_config.json", best_config)
+    from scripts.coralai_environment_bundle import save_selected_config
+    save_selected_config(best_config, output / 'selected_config.json')
     save_json(output / "selection.json", {"selected_id": best_id, "selected_artifacts": str(best_directory), "loss_improvement_vs_hand": hand["loss_oe"] - best["loss_oe"], "comparison": rows})
     write_csv(output / "candidates.csv", [{k: v for k, v in row.items() if k != "vector"} for row in candidates])
     for path, digest in protected.items(): require(sha256(ROOT / path) == digest, "Protected #26 file changed")

@@ -145,7 +145,20 @@ def load_design(reference):
             pixels = np.asarray(image).T.copy()
         if not np.isin(pixels, [0, 255]).all() or spec['reserves']['dtype'] != 'float32':
             raise ValueError('Mask must be binary and reserves float32')
-        a = np.load(path.parent / 'reserves.npy', allow_pickle=False)
+        reserve_path = path.parent / 'reserves.npy'
+        # Bound allocation from an imported NPY header before numpy loads it.
+        with reserve_path.open('rb') as stream:
+            version = np.lib.format.read_magic(stream)
+            if version not in ((1, 0), (2, 0)):
+                raise ValueError('Unsupported reserve storage version')
+            reader = (np.lib.format.read_array_header_1_0 if version == (1, 0)
+                      else np.lib.format.read_array_header_2_0)
+            shape, _, dtype = reader(stream)
+            if shape != grid or dtype != np.dtype('float32'):
+                raise ValueError('Reserve header dimensions or dtype do not match the design')
+            if reserve_path.stat().st_size != stream.tell() + int(np.prod(grid)) * 4:
+                raise ValueError('Reserve file size does not match its dimensions')
+        a = np.load(reserve_path, allow_pickle=False)
         if a.shape != grid:
             raise ValueError('Reserve dimensions do not match the design')
         design = Design(spec['name'], a, spec['trail_settings'], spec['provenance'])
@@ -175,6 +188,20 @@ def validate_config(config):
     if set(config['env_options']) - allowed:
         raise ValueError('Food designs cannot be combined with other geometry or capacity options')
     trail_settings(design.settings | {k: v for k, v in config['env_options'].items() if k != 'food_design'})
+
+
+def environment_identity(config):
+    """Validated content and effective behavior, independent of asset location."""
+    if not (config.get('env_options') or {}).get('food_design'):
+        return None
+    validate_config(config)
+    design = load_design(config['env_options']['food_design'])
+    compiled = compile_design(design)
+    settings = design.settings | {k: v for k, v in config['env_options'].items() if k != 'food_design'}
+    return dict(backend='original_coralai', contract=CONTRACT, grid=list(design.capacity.shape),
+                mask_sha256=compiled['mask_sha256'], capacity_sha256=compiled['capacity_sha256'],
+                covered_cells=compiled['covered_cells'], initial_reserve_total=compiled['initial_reserve_total'],
+                trail_settings=trail_settings(settings))
 
 
 def distribute_budget(mask, budget):
