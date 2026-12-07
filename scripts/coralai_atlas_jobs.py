@@ -15,6 +15,7 @@ import uuid
 from scripts.coralai_atlas import (ROOT,JOBS,INTERPRETER,CLIP_WEIGHT_SHA,Atlas,validate_budget,
     cached_clip,generation_command)
 from scripts.coralai_workbench import Catalog,read_json,atomic_json,digest
+from external.coralai.coralai.process_liveness import owner_alive
 
 TERMINAL={'completed','interrupted','failed'}
 
@@ -187,8 +188,7 @@ def worker(job):
             process=subprocess.Popen(command,cwd=ROOT,env=os.environ.copy(),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
             while process.poll() is None:
                 if (job/'cancel.json').exists():interrupted=True
-                try:os.kill(plan['owner_pid'],0)
-                except ProcessLookupError:interrupted=True
+                if not owner_alive(plan.get('owner_pid')):interrupted=True
                 if interrupted:
                     publish('cancelling',backend_pid=process.pid,**actual_progress(job,plan))
                     stop_group(process)

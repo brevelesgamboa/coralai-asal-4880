@@ -1,8 +1,8 @@
 """Optional file IPC at completed-update boundaries for the existing GGUI runner."""
 import json
-import os
 from pathlib import Path
 import time
+from .process_liveness import owner_alive
 
 
 def atomic_json(path, value):
@@ -48,11 +48,8 @@ class InteractiveControl:
         while True:
             request = json.loads((self.directory / "request.json").read_text())
             owner = self.metadata["interactive"].get("owner_pid")
-            if owner is not None:
-                try:
-                    os.kill(owner, 0)
-                except ProcessLookupError:
-                    request = {"action": "stop"}
+            if not owner_alive(owner):
+                request = {"action": "stop"}
             action = request["action"]
             if action == "stop":
                 self.stopped = True
