@@ -11,7 +11,7 @@ DISPLAY_LEGEND = ('Derived saved-state display: R energy, G infrastructure, B lo
                   'each channel uses its existing min/max display normalization. '
                   'Food-region boundaries are resource guides, not walls.')
 HSV_DISPLAY_LEGEND = ('Derived saved-state HSV display (non-scoring): distinct hues per local controller ID, '
-                      'infrastructure brightness, energy glow, green residual reserve background. '
+                      'infrastructure brightness, energy glow, green background from energy and infrastructure. '
                       'Food-region boundaries are resource guides, not walls.')
 
 
@@ -82,19 +82,21 @@ def derived_display(atlas, entry, mode='minmax'):
         'renderer': renderer_id, 'controller_mapping': proof, 'legend': legend_text}
 
 
-def export_display(image, provenance, storage=RAW):
+def export_display(image, provenance, storage=RAW, path=None):
     storage = Path(storage); storage.mkdir(parents=True, exist_ok=True)
-    path = storage / f'derived_{uuid.uuid4().hex}.png'
+    path = Path(path) if path is not None else storage / f'derived_{uuid.uuid4().hex}.png'
+    if path.exists() or path.with_suffix('.json').exists():raise ValueError('Export destination already exists')
+    path.parent.mkdir(parents=True,exist_ok=True)
     image.save(path)
     atomic_json(path.with_suffix('.json'), provenance | {'sha256': digest(path), 'export_dimensions_wh': list(image.size)})
     return path
 
 
-def export_contact_sheet(atlas, storage=RAW, tile=384, columns=8, derived=False, display_mode='minmax'):
+def export_contact_sheet(atlas, storage=RAW, tile=384, columns=8, derived=False, display_mode='minmax', destination=None):
     """Export saved or derived contact sheet + individual PNGs with full provenance."""
     atlas.load()
     storage = Path(storage); storage.mkdir(parents=True, exist_ok=True)
-    destination = storage / f'gallery_{uuid.uuid4().hex}'
+    destination = Path(destination) if destination is not None else storage / f'gallery_{uuid.uuid4().hex}'
     destination.mkdir()
     actual_cols = min(columns, max(1, len(atlas.entries)))
     rows = max(1, (len(atlas.entries) + actual_cols - 1) // actual_cols)
@@ -122,7 +124,8 @@ def export_contact_sheet(atlas, storage=RAW, tile=384, columns=8, derived=False,
             image = entry.image()
         name = f'{prefix}row_{entry.row:04d}_id_{str(entry.identity).replace(":", "_")}.png'
         image.save(destination / name)
-        thumb = image.copy(); thumb.thumbnail((tile, tile), Image.Resampling.NEAREST)
+        factor = min(tile/image.width, tile/image.height)
+        thumb = image.resize((max(1,round(image.width*factor)),max(1,round(image.height*factor))),Image.Resampling.NEAREST)
         x, y = (index % actual_cols) * tile, 72 + (index // actual_cols) * (tile + 32)
         page.paste(thumb, (x + (tile - thumb.width) // 2, y + (tile - thumb.height) // 2))
         draw.text((x + 8, y + tile + 4), str(entry.identity), font=font, fill='white')

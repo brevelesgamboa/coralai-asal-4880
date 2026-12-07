@@ -165,10 +165,12 @@ class Atlas:
             result['reason']='Load settings for a new execution; shared-study records have no standalone candidate re-execution CLI.'
         return result
 
-    def export_png(self,index,storage=RAW):
+    def export_png(self,index,storage=RAW,path=None):
         entry=self.entries[index]
         storage=Path(storage); storage.mkdir(parents=True,exist_ok=True)
-        path=storage/f'atlas_{uuid.uuid4().hex}.png'
+        path=Path(path) if path is not None else storage/f'atlas_{uuid.uuid4().hex}.png'
+        if path.exists() or path.with_suffix('.json').exists():raise ValueError('Export destination already exists')
+        path.parent.mkdir(parents=True,exist_ok=True)
         if entry.preview:
             entry.image()  # Check the recorded source before copying its bytes.
             path.write_bytes(entry.preview.read_bytes())

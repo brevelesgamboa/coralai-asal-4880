@@ -113,6 +113,9 @@ class Desktop:
         self.ui_scale_combo.pack(side='right')
         self.ui_scale_combo.bind('<<ComboboxSelected>>', lambda _event: self.change_ui_scale())
         self._scaled_combos.append(self.ui_scale_combo)
+        from scripts.coralai_exports import ExportPanel
+        self.exports=ExportPanel(self)
+        ttk.Button(top_bar,text='Exports',command=self.exports.show).pack(side='right',padx=4)
         self.book = ttk.Notebook(root)
         self.book.pack(fill='both', expand=True)
         self.run_tab, self.atlas_tab, self.launch_tab, self.study_tab = [ttk.Frame(self.book) for _ in range(4)]
@@ -126,6 +129,9 @@ class Desktop:
         from scripts.coralai_food_editor import FoodEditor
         self.food_editor = FoodEditor(self.book, self)
         self.book.add(self.food_editor, text='Food designer')
+        from scripts.coralai_comparison_ui import ComparisonWorkspace
+        self.comparison=ComparisonWorkspace(self.book,self)
+        self.book.add(self.comparison,text='Compare')
         self.apply_ui_scale(self.current_ui_scale)
         self.message_label = ttk.Label(root, textvariable=self.message, wraplength=1200)
         self.message_label.pack(fill='x', padx=6, pady=3)
@@ -133,7 +139,7 @@ class Desktop:
         # No application key shortcuts. Native Entry/Treeview bindings own input.
         root.protocol('WM_DELETE_WINDOW', self.close)
         self.book.select({'run':self.run_tab, 'atlases':self.atlas_tab, 'launch':self.launch_tab,
-                          'study':self.study_tab, 'measurements':self.study_tab, 'food':self.food_editor}.get(args.tab,self.run_tab))
+                          'study':self.study_tab, 'measurements':self.study_tab, 'food':self.food_editor, 'compare':self.comparison}.get(args.tab,self.run_tab))
         self.root.after(16, self.poll)
 
     def _set_wrap(self, labels, width):
@@ -339,6 +345,7 @@ class Desktop:
             def loaded(frame):
                 self.live_static_image = None
                 self.live_state = frame['state']
+                self.live_origin={'execution_id':run['execution_id'],'source':str(path)}
                 self.frame_update = frame.get('completed_updates', run['completed_updates'])
                 self.frame_stamp = f"inspected:{run['execution_id']}:{self.frame_update}"
                 self.show_live(force=True)
@@ -348,7 +355,9 @@ class Desktop:
             shot = run['final_screenshot']
             def loaded_png(img):
                 self.live_state = None
+                self.frame_update = None
                 self.live_static_image = img
+                self.live_origin={'execution_id':run['execution_id'],'source':str(shot),'source_sha256':digest(shot),'operation':'copy recorded screenshot'}
                 self.frame_stamp = f"inspected_png:{run['execution_id']}"
                 self.paint(self.live_canvas, img, ('live-png', self.frame_stamp))
                 self.live_legend.configure(text=f'Saved run screenshot: {shot.name}')
@@ -672,23 +681,28 @@ class Desktop:
         self.message.set(f'Transferred {self.entry.label} settings to Run tab. Press Start NEW execution to launch.')
 
     def export_selected(self):
-        if self.image is None:raise ValueError('Choose a saved entry first')
-        if self.entry is None:
-            raise ValueError('Select an individual entry before exporting its view')
-        if self.display_provenance and 'unavailable' not in self.display_provenance:
-            path=export_display(self.image,self.display_provenance)
-        else:path=self.atlas.export_png(self.entry.row)
-        self.message.set(str(path))
+        if self.image is None or self.entry is None:raise ValueError('Select an individual saved entry first')
+        expected=(str(self.atlas.directory),self.entry.row,self._active_display_mode(self.atlas))
+        if self.preview_token!=expected:raise ValueError('Wait for the selected view to finish loading')
+        path=self.exports.destinations.choose(self.root,name='selected_view.png')
+        if path is None:return
+        image,provenance,atlas,entry=self.image,self.display_provenance,self.atlas,self.entry
+        def work():
+            if provenance and 'unavailable' not in provenance:return export_display(image,provenance,path=path)
+            return atlas.export_png(entry.row,path=path)
+        self.exports.submit('Selected saved view PNG',path,work)
 
     def export_sheet(self):
         if self.atlas is None:raise ValueError('Choose an archive first')
+        destination=self.exports.destinations.bundle(self.root,'gallery')
+        if destination is None:return
         atlas=self.atlas
         display_mode=Desktop._active_display_mode(self,atlas)
         derived=atlas.backend=='original' and display_mode!='scoring'
         tile=max(384, self.image.width if self.image is not None and atlas.backend=='jax' else 384)
-        self.message.set('Exporting contact sheet and individual PNGs in background; original archive remains unchanged.')
-        self.async_call(lambda:export_contact_sheet(atlas,tile=tile,derived=derived,display_mode=('hsv' if display_mode=='hsv' else 'minmax')),
-                        lambda path:self.message.set(str(path)))
+        self.exports.submit('Contact sheet and individual PNGs',destination,
+            lambda:export_contact_sheet(atlas,tile=tile,derived=derived,
+                display_mode=('hsv' if display_mode=='hsv' else 'minmax'),destination=destination))
 
     def render_highres_jax(self):
         if self.atlas is None or self.atlas.backend!='jax':
@@ -697,7 +711,10 @@ class Desktop:
             raise ValueError('Stop the active worker first')
         if self.entry is None:raise ValueError('Select one entry to run again at high resolution')
         size=int(self.highres_size.get())
-        self.jobs.start(spec={'render_size':size},atlas=self.atlas,entry=self.entry,operation='highres')
+        destination=self.exports.destinations.bundle(self.root,'highres')
+        if destination is None:return
+        self.jobs.start(spec={'render_size':size},atlas=self.atlas,entry=self.entry,operation='highres',output_dir=destination)
+        self.exports.track_job(self.jobs.job,'New high-resolution JAX simulation result (no CLIP)',destination)
         self.active_search_plan={'operation':'highres','backend':'jax','render_size':size,'evaluations':1}
         self._warmup_ticks=0
         self._last_completed_job=None
@@ -707,7 +724,10 @@ class Desktop:
         if self.atlas is None:raise ValueError('Choose an archive first')
         if self.model.active or self.jobs.active:raise ValueError('Stop the active worker first')
         if operation=='reexecute' and self.entry is None:raise ValueError('Choose an entry first')
-        self.jobs.start(atlas=self.atlas,entry=self.entry,operation=operation)
+        destination=self.exports.destinations.bundle(self.root,'native_gallery') if operation=='export' else None
+        if operation=='export' and destination is None:return
+        self.jobs.start(atlas=self.atlas,entry=self.entry,operation=operation,output_dir=destination)
+        if destination is not None:self.exports.track_job(self.jobs.job,'Native saved-gallery export',destination)
         self.active_search_plan={'operation':operation,'backend':self.atlas.backend,'evaluations':1}
         self._warmup_ticks=0
         self._last_completed_job=None
@@ -1022,9 +1042,18 @@ class Desktop:
         self.paint(self.live_canvas, image, identity)
 
     def export_live(self):
-        mode = self._live_mode()
-        self.message.set(str(self.model.export_png(image=self.live_state, scoring=(mode == 'scoring'),
-                                                   frame_update=self.frame_update, mode=mode)))
+        if self.live_state is None and self.live_static_image is None:raise ValueError('No saved live view is available')
+        path=self.exports.destinations.choose(self.root,name='live_view.png')
+        if path is None:return
+        mode,state,update=self._live_mode(),self.live_state,self.frame_update
+        origin=getattr(self,'live_origin',{})
+        identity=origin.get('execution_id') or (self.model.job.name if self.model.job else 'unavailable')
+        if self.live_static_image is not None:
+            image=self.live_static_image
+            self.exports.submit('Saved run screenshot PNG',path,lambda:export_display(image,origin,path=path))
+        else:
+            self.exports.submit('Saved live-state PNG',path,lambda:self.model.export_png(image=state,
+                scoring=(mode=='scoring'),frame_update=update,mode=mode,path=path,execution_id=identity))
 
     def poll(self):
         started=time.perf_counter()
@@ -1048,6 +1077,7 @@ class Desktop:
 
     def poll_workers(self):
         status=self.model.status();search=self.jobs.status()
+        if self.jobs.job is not None:self.exports.observe_job(self.jobs.job,search)
         now=time.monotonic();updates=status.get('completed_updates',0)
         if updates < self.last_sim[1]:
             self.sim_samples=[(now,updates)]
@@ -1097,7 +1127,9 @@ class Desktop:
                 jbanner=f"JOB {self.jobs.job.name[-8:]} FAILED: {search['error'].splitlines()[0]}"
             elif jstatus=='completed':
                 if search.get('operation')=='highres':
-                    jbanner=f"HIGH-RES EXPORT COMPLETE ({self.jobs.job / 'highres'})"
+                    jbanner="HIGH-RES SIMULATION FINISHED | Verify output in Exports"
+                elif search.get('operation')=='export':
+                    jbanner='SAVED GALLERY WRITTEN | Verify output in Exports'
                 elif search.get('operation')=='supervised':
                     jbanner=f"SUPERVISED SEARCH COMPLETE | Click 'Load best supervised config to Run tab' | elapsed {elapsed}s"
                 else:
@@ -1118,18 +1150,21 @@ class Desktop:
                 if done_tok!=self._last_completed_job:
                     self._last_completed_job=done_tok
                     if jstatus=='completed' and search.get('operation')=='highres':
-                        self.message.set(f"High-res JAX render saved: {self.jobs.job / 'highres'}")
+                        self.message.set("High-resolution simulation finished. Export verification is in progress.")
         # Disk/state work only while a simulation is active or just finalized.
         if self.model.job:
             path=self.model.job/'control/live_state.pt'
             if path.exists() and path.stat().st_mtime_ns!=self.frame_stamp and not self.busy:
-                self.busy=True;stamp=path.stat().st_mtime_ns
+                self.busy=True;stamp=path.stat().st_mtime_ns;frame_job=self.model.job
                 def read_frame():
                     import torch
                     return torch.load(path,map_location='cpu',weights_only=True)
                 def got_frame(frame):
-                    self.busy=False;self.frame_stamp=stamp;self.live_static_image=None
+                    self.busy=False
+                    if self.model.job!=frame_job:return
+                    self.frame_stamp=stamp;self.live_static_image=None
                     self.live_state=frame['state'];self.frame_update=frame['completed_updates']
+                    self.live_origin={'execution_id':frame_job.name,'source':str(path)}
                     self.show_live()
                 future=self.pool.submit(read_frame)
                 # Reset busy even if a worker fails to read a frame.
@@ -1149,7 +1184,7 @@ def main():
     parser.add_argument('--window-size',type=int,nargs=2,default=(1440,900))
     parser.add_argument('--ui-scale',type=float,default=None,help='Optional UI font scale multiplier (0.75..2.0); auto-detected otherwise')
     parser.add_argument('--dpi-scale',type=float,help='Optional Tk pixel/point scaling override; platform default otherwise')
-    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food'],default='run')
+    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food','compare'],default='run')
     args=parser.parse_args()
     if args.ui_scale is not None and not .75<=args.ui_scale<=2:parser.error('UI scale must be 0.75..2')
     if args.dpi_scale is not None and not .5<=args.dpi_scale<=4:parser.error('Tk scaling must be 0.5..4 pixels per point')

@@ -202,3 +202,6 @@ results/week14_benchmark/
 
 # Persistent, locally authored original-Coralai food bundles (not study evidence).
 /data/user_designs/original_coralai/
+
+# Persistent user-facing workbench visual exports.
+/data/exports/coralai/

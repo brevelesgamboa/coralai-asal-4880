@@ -271,7 +271,8 @@ class Workbench:
                          ROOT / "scripts/coralai_atlas_jobs.py", ROOT / "scripts/coralai_desktop.py",
                          ROOT / "scripts/coralai_gui_display.py", ROOT / "scripts/coralai_gui_search.py",
                          ROOT / "scripts/coralai_gui_fonts.py", ROOT / "scripts/coralai_food_editor.py",
-                         ROOT / "scripts/coralai_food_designs.py",
+                         ROOT / "scripts/coralai_food_designs.py", ROOT / "scripts/coralai_comparison.py",
+                         ROOT / "scripts/coralai_comparison_ui.py", ROOT / "scripts/coralai_exports.py",
                          ROOT / "configs/coralai_gui_profiles.json"]},
                     "reproducibility": "New simulation; parallel numerical execution can change trajectories"})
         self.stop_requested = False
@@ -321,10 +322,12 @@ class Workbench:
                     self.process.wait(timeout=5)
         return self.status()
 
-    def export_png(self, image=None, recorded=None, scoring=False, frame_update=None, mode=None):
+    def export_png(self, image=None, recorded=None, scoring=False, frame_update=None, mode=None, path=None, execution_id=None):
         """Copy an identified recorded PNG or reuse the existing state exporter."""
         self.storage.mkdir(parents=True, exist_ok=True)
-        path = self.storage / f"export_{uuid.uuid4().hex}.png"
+        path = Path(path) if path is not None else self.storage / f"export_{uuid.uuid4().hex}.png"
+        if path.exists() or path.with_suffix(".json").exists():raise ValueError("Export destination already exists")
+        path.parent.mkdir(parents=True,exist_ok=True)
         if recorded is not None:
             shutil.copyfile(recorded, path)
             provenance = {"operation": "copy saved artifact", "source": str(recorded), "source_sha256": digest(recorded)}
@@ -345,7 +348,7 @@ class Workbench:
                 out = render_rotation_rgb(image)
                 renderer_name = ROTATION_RGB
             out.save(path)
-            provenance = {"operation": "export current saved live state", "execution_id": self.job.name,
+            provenance = {"operation": "export current saved live state", "execution_id": execution_id or self.job.name,
                           "completed_updates": frame_update, "renderer": renderer_name}
         atomic_json(path.with_suffix(".json"), provenance | {"sha256": digest(path)})
         return path

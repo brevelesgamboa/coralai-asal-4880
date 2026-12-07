@@ -44,7 +44,7 @@ def action_command(plan,job,clip):
             raise ValueError(caps.get('reason') or 'High-resolution JAX rendering requires a verified identified JAX archive')
         render_size=int(plan.get('render_size',512))
         command=[str(INTERPRETER),str(ROOT/'illumination_results/res.py'),'--run_dir',str(source),
-                 '--render_size',str(render_size),'--output_dir',str(job/'highres')]
+                 '--render_size',str(render_size),'--output_dir',str(plan.get('output_dir',job/'highres'))]
         if plan.get('entry_id') is not None:
             command.extend(['--candidate_ids',str(plan['entry_id'])])
         return command
@@ -53,15 +53,16 @@ def action_command(plan,job,clip):
     if atlas.backend=='jax':
         # Native exporter/re-executor writes beside the archive. Use a fresh
         # copy, retaining the original source, metadata and hashes unchanged.
-        shutil.copytree(source,job/'archive')
-        command=[str(INTERPRETER),str(ROOT/'illumination_results/res.py'),'--run_dir',str(job/'archive'),'--offline']
+        target=Path(plan.get('output_dir',job/'archive'))
+        shutil.copytree(source,target)
+        command=[str(INTERPRETER),str(ROOT/'illumination_results/res.py'),'--run_dir',str(target),'--offline']
         if operation=='reexecute':
             command.extend(['--candidate_ids',str(plan['entry_id'])])
             if clip:command.extend(['--clip_model_path',str(clip)])
         return command
     command=[str(INTERPRETER),'-m','scripts.coralai_illuminate',
              'reexecute' if operation=='reexecute' else 'export',
-             '--run-dir',str(source),'--output-dir',str(job/('reexecution' if operation=='reexecute' else 'export'))]
+             '--run-dir',str(source),'--output-dir',str(plan.get('output_dir',job/('reexecution' if operation=='reexecute' else 'export')))]
     if operation=='reexecute':command.extend(['--candidate-id',str(plan['entry_id']),'--raw-dir',str(job/'raw')])
     return command
 
@@ -103,8 +104,8 @@ def actual_progress(job,plan):
             stage='supervised search completed'
         return {'stage':stage,'evaluated_candidates':evaluated,'completed_iterations':cand_dirs//pop,'log_tail':tail}
     if op=='highres':
-        rendered=len(list((job/'highres').glob('row_*.png')))
-        return {'stage':f'rendering {plan.get("render_size", 512)}px JAX PNGs from saved state',
+        rendered=len(list(Path(plan.get('output_dir',job/'highres')).glob('row_*.png')))
+        return {'stage':f'rendering {plan.get("render_size", 512)}px new JAX simulation result from saved controllers',
                 'evaluated_candidates':rendered,'log_tail':tail}
     if op=='generate' and plan.get('backend')=='jax':
         return {'stage':'initializing offline CLIP and compiling JAX rollout (first batch takes ~10-30s)',
@@ -243,7 +244,7 @@ class AtlasJobs:
             self.log.close();self.log=None
         return result
 
-    def start(self,spec=None,*,atlas=None,entry=None,operation='generate'):
+    def start(self,spec=None,*,atlas=None,entry=None,operation='generate',output_dir=None):
         if self.active:raise ValueError('An atlas job is already active')
         if operation not in {'generate','export','reexecute','supervised','highres'}:raise ValueError('Unsupported atlas operation')
         if operation=='generate':
@@ -273,6 +274,12 @@ class AtlasJobs:
             if not caps['reexecute' if operation=='reexecute' else 'saved_export']:raise ValueError(caps['reason'])
             plan={'operation':operation,'backend':atlas.backend,'source':str(atlas.directory),'kind':atlas.kind,
                   'entry_id':entry.identity if entry else None}
+        if output_dir is not None:
+            if operation not in {'export','highres'}:raise ValueError('A visual output destination requires export or highres')
+            output_dir=Path(output_dir).resolve()
+            if output_dir.exists():raise ValueError('Visual output destination must be fresh')
+            output_dir.parent.mkdir(parents=True,exist_ok=True)
+            plan['output_dir']=str(output_dir)
         if self.process is not None:self.status()
         self.storage.mkdir(parents=True,exist_ok=True)
         identity=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'_'+uuid.uuid4().hex
