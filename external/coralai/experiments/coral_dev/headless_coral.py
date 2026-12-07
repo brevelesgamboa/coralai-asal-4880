@@ -110,6 +110,8 @@ if cli_args.repeatability_trace and (args.env != "trail" or args.resume_from):
 
 from environments import make_env
 try:
+    from food_design import validate_config as validate_food_design_config
+    validate_food_design_config(vars(args))
     configured_env = make_env(args.env, args.env_param, args.env_options)
 except (ValueError, TypeError) as error:
     parser.error(str(error))
@@ -176,6 +178,9 @@ def main():
     )
     # A repeated command must never overwrite an earlier experiment.
     run_dir.mkdir(parents=True, exist_ok=False)
+    if getattr(configured_env, "food_design", None) is not None:
+        reference = configured_env.freeze_design(run_dir / "environment")
+        args.env_options = args.env_options | {"food_design": reference}
     with (run_dir / "config.json").open("w") as file:
         json.dump(vars(args), file, indent=2)
     shape = (args.shape, args.shape)

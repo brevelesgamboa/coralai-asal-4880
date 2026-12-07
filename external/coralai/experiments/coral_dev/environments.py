@@ -590,10 +590,18 @@ class TrailEnvironment(StartEnvironment):
                  shift_cells: int = 1,
                  reverse_after_update: int = 0,
                  release_schedule: dict = None,
-                 resource_layout: dict = None):
+                 resource_layout: dict = None,
+                 food_design=None):
         if resource_layout is not None:
             from resource_geometry import validate_layout
             validate_layout(resource_layout)
+        if food_design is not None:
+            from food_design import compile_design
+            if resource_layout is not None:
+                raise ValueError("A food design cannot also use resource_layout")
+            compile_design(food_design)
+        self.food_design = food_design
+        self.food_design_reference = None
         self.resource_layout = resource_layout
         self.layout_metadata = None
         if spawn not in {"spread", "corner"}:
@@ -704,11 +712,20 @@ class TrailEnvironment(StartEnvironment):
         device = substrate.torch_device
         inds = substrate.ti_indices[None]
 
-        trail, prog = self._build_trail(w, h, device)
+        if self.food_design is not None:
+            from food_design import compile_design
+            compiled = compile_design(self.food_design)
+            if compiled["capacity"].shape != (w, h):
+                raise ValueError("Food design grid does not match the substrate")
+            trail = torch.from_numpy(compiled["mask"].astype("float32")).to(device)
+            self._capacity = torch.from_numpy(compiled["capacity"]).to(device)
+        else:
+            trail, prog = self._build_trail(w, h, device)
         if self.resource_layout is not None:
             from resource_geometry import rearrange_ribbon
             trail, prog, self.layout_metadata = rearrange_ribbon(trail, prog, self.resource_layout)
-        self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
+        if self.food_design is None:
+            self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
         self._step_count = 0
         self._initial_capacity = float(self._capacity.double().sum())
         self._requested = self._delivered = self._clipped = 0.0
@@ -727,6 +744,16 @@ class TrailEnvironment(StartEnvironment):
         mem[0, inds.energy].zero_()
         mem[0, inds.energy].add_(lit * self.init_energy).clamp_(0, 100)
         mem[0, inds.infra].add_(lit * self.seed_infra).clamp_(0, 100)
+
+    def freeze_design(self, directory):
+        """Snapshot loaded values and effective release/movement settings before running."""
+        if self.food_design is None:
+            return None
+        from food_design import save_design, SETTINGS
+        effective = self.food_design.copy()
+        effective.settings = {k: getattr(self, k) for k in SETTINGS}
+        self.food_design_reference = save_design(effective, directory)
+        return self.food_design_reference
 
     def step(self, substrate):
         inds = substrate.ti_indices[None]
@@ -770,6 +797,17 @@ class TrailEnvironment(StartEnvironment):
         return True
 
     def to_dict(self) -> dict:
+        if self.food_design is not None:
+            from food_design import compile_design, SETTINGS
+            compiled = compile_design(self.food_design)
+            return {"name": self.name, **{k: getattr(self, k) for k in SETTINGS},
+                    "init_energy": self.init_energy, "seed_infra": self.seed_infra,
+                    "n_founders": self.n_founders, "founder_radius": self.founder_radius,
+                    "margin_frac": self.margin_frac, "spawn_frac": self.spawn_frac,
+                    "food_design": self.food_design_reference,
+                    "food_design_contract": compiled["contract"],
+                    **{k: compiled[k] for k in ("mask_sha256", "capacity_sha256",
+                        "covered_cells", "initial_reserve_total")}}
         return {
             "name": self.name, "n_lanes": self.n_lanes,
             "spawn": self.spawn,
@@ -811,15 +849,24 @@ def make_env(env_name: str, param=None, options=None) -> StartEnvironment:
     options = {} if options is None else options
     if not isinstance(options, dict):
         raise ValueError("env_options must be a JSON object")
-    trail_supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout"}
+    trail_supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout", "food_design"}
     patch_supported = {"weather_seed"}
     if options:
         if env_name == "trail":
             if set(options) - trail_supported:
-                raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout")
+                raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout, food_design")
         elif env_name == "patches":
             if set(options) - patch_supported:
                 raise ValueError("patches env_options supports only weather_seed")
         else:
             raise ValueError("env_options supports only trail or patches options")
+    if "food_design" in options:
+        from food_design import load_design, SETTINGS, trail_settings
+        if env_name != "trail" or param is not None or set(options) - (set(SETTINGS) | {"food_design"}):
+            raise ValueError("Food designs require trail without other geometry/capacity options or env_param")
+        design = load_design(options["food_design"])
+        settings = trail_settings(design.settings | {k: v for k, v in options.items() if k != "food_design"})
+        result = cls(food_design=design, **settings)
+        result.food_design_reference = options["food_design"]
+        return result
     return cls(param, **options) if param is not None else cls(**options)

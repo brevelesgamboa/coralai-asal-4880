@@ -123,6 +123,9 @@ class Desktop:
         self.make_atlas()
         self.make_launch()
         self.make_study()
+        from scripts.coralai_food_editor import FoodEditor
+        self.food_editor = FoodEditor(self.book, self)
+        self.book.add(self.food_editor, text='Food designer')
         self.apply_ui_scale(self.current_ui_scale)
         self.message_label = ttk.Label(root, textvariable=self.message, wraplength=1200)
         self.message_label.pack(fill='x', padx=6, pady=3)
@@ -130,7 +133,7 @@ class Desktop:
         # No application key shortcuts. Native Entry/Treeview bindings own input.
         root.protocol('WM_DELETE_WINDOW', self.close)
         self.book.select({'run':self.run_tab, 'atlases':self.atlas_tab, 'launch':self.launch_tab,
-                          'study':self.study_tab, 'measurements':self.study_tab}.get(args.tab,self.run_tab))
+                          'study':self.study_tab, 'measurements':self.study_tab, 'food':self.food_editor}.get(args.tab,self.run_tab))
         self.root.after(16, self.poll)
 
     def _set_wrap(self, labels, width):
@@ -143,8 +146,11 @@ class Desktop:
         """All widget families share named fonts; changing scale preserves drafts."""
         self.current_ui_scale = max(.75, min(2., float(scale)))
         fonts = self.typography.apply(self.current_ui_scale)
-        for field in (*self.fields, *self.search_fields):
+        editor_fields = self.food_editor.fields if hasattr(self, 'food_editor') else []
+        for field in (*self.fields, *self.search_fields, *editor_fields):
             field.apply_scale(fonts['entry'], error_wrap=round(420*fonts['unit']))
+        if hasattr(self, 'food_editor'):
+            self.food_editor.apply_scale(fonts)
         for widget in self._mono_texts:
             widget.configure(font=fonts['mono'])
         for combo in self._scaled_combos:
@@ -276,7 +282,7 @@ class Desktop:
             self.pending_modified = True
         pending = self.model.pending
         env_opts = pending.get('env_options') or {}
-        layout = (env_opts.get('resource_layout') or {}).get('kind')
+        layout = 'user food design' if env_opts.get('food_design') else (env_opts.get('resource_layout') or {}).get('kind')
         env_desc = f"{pending['env']} ({layout})" if layout else pending['env']
         mut_desc = 'enabled' if pending['mutation_enabled'] else 'disabled'
         state_desc = 'Modified in form (used on Start)' if self.pending_modified else 'Clean match with loaded settings'
@@ -798,7 +804,7 @@ class Desktop:
         if self.mode.get() == 'Original supervised target search':
             p = self.model.pending
             env_opts = p.get('env_options') or {}
-            layout = (env_opts.get('resource_layout') or {}).get('kind') or 'plain'
+            layout = 'user food design' if env_opts.get('food_design') else (env_opts.get('resource_layout') or {}).get('kind') or 'plain'
             self.inherited_summary.set(
                 f"Inherited Run tab settings: {self.loaded_label} | {p['shape']}x{p['shape']} | "
                 f"{p['steps']} steps | trail ({layout}) | mutation={'on' if p['mutation_enabled'] else 'off'}"
@@ -1143,7 +1149,7 @@ def main():
     parser.add_argument('--window-size',type=int,nargs=2,default=(1440,900))
     parser.add_argument('--ui-scale',type=float,default=None,help='Optional UI font scale multiplier (0.75..2.0); auto-detected otherwise')
     parser.add_argument('--dpi-scale',type=float,help='Optional Tk pixel/point scaling override; platform default otherwise')
-    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements'],default='run')
+    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food'],default='run')
     args=parser.parse_args()
     if args.ui_scale is not None and not .75<=args.ui_scale<=2:parser.error('UI scale must be 0.75..2')
     if args.dpi_scale is not None and not .5<=args.dpi_scale<=4:parser.error('Tk scaling must be 0.5..4 pixels per point')

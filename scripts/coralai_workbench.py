@@ -73,6 +73,8 @@ def configuration(value):
         raise ValueError("Run settings create a fresh execution; checkpoint resume is separate")
     if result["env"] != "trail":
         raise ValueError("This GUI slice supports the recorded trail food configurations")
+    from external.coralai.experiments.coral_dev.food_design import validate_config
+    validate_config(result)
     return result
 
 
@@ -80,6 +82,8 @@ def validate_shape_for_config(config, shape):
     """Validate editable world grid size against any active native-geometry resource layout."""
     if type(shape) is not int or not 32 <= shape <= 512:
         raise ValueError("Grid size must be an integer from 32 to 512")
+    from external.coralai.experiments.coral_dev.food_design import validate_config
+    validate_config(config | {"shape": shape})
     layout = (config.get("env_options") or {}).get("resource_layout")
     if layout is not None and shape != 400:
         raise ValueError("Food-geometry presets require their native 400x400 world; load Baseline or Handmade for custom grid sizes")
@@ -249,6 +253,13 @@ class Workbench:
         self.job = self.storage / identity
         self.job.mkdir()
         (self.job / "control").mkdir()
+        reference = self.effective['env_options'].get('food_design')
+        if reference is not None:
+            from external.coralai.experiments.coral_dev.food_design import load_design, save_design
+            design = load_design(reference)
+            design.settings.update({k: v for k, v in self.effective['env_options'].items() if k != 'food_design'})
+            frozen = save_design(design, self.job / 'environment')
+            self.effective['env_options']['food_design'] = frozen
         atomic_json(self.job / "config.json", self.effective)
         atomic_json(self.job / "launch.json", {"execution_id": identity, "purpose": "GUI exploratory execution",
                     "owner_pid": os.getpid(),
@@ -259,7 +270,8 @@ class Workbench:
                          ROOT / "scripts/coralai_gui_controls.py", ROOT / "scripts/coralai_atlas.py",
                          ROOT / "scripts/coralai_atlas_jobs.py", ROOT / "scripts/coralai_desktop.py",
                          ROOT / "scripts/coralai_gui_display.py", ROOT / "scripts/coralai_gui_search.py",
-                         ROOT / "scripts/coralai_gui_fonts.py",
+                         ROOT / "scripts/coralai_gui_fonts.py", ROOT / "scripts/coralai_food_editor.py",
+                         ROOT / "scripts/coralai_food_designs.py",
                          ROOT / "configs/coralai_gui_profiles.json"]},
                     "reproducibility": "New simulation; parallel numerical execution can change trajectories"})
         self.stop_requested = False

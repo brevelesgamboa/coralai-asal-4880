@@ -199,3 +199,6 @@ results/week14/**/runs/
 results/week14/**/failed_attempts/
 results/week14_smoke/
 results/week14_benchmark/
+
+# Persistent, locally authored original-Coralai food bundles (not study evidence).
+/data/user_designs/original_coralai/

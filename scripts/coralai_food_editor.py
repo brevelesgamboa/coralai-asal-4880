@@ -1,0 +1,391 @@
+"""Native Tk food-layout designer within the existing workbench."""
+from copy import deepcopy
+from pathlib import Path
+import math
+import tkinter as tk
+from tkinter import ttk, filedialog
+
+import numpy as np
+from PIL import Image, ImageTk
+from scripts.coralai_gui_controls import EntryField, ScrollPanel, integer
+from scripts.coralai_food_designs import (EditorModel, USER_DESIGNS, Viewport, from_config,
+    generated_mask, load_design, pending_design, reserve_value, stroke_cells)
+from external.coralai.experiments.coral_dev.food_design import (
+    Design, compile_design, dimensions, distribute_budget, preview, trail_settings, sha)
+
+
+class FoodEditor(ttk.Frame):
+    def __init__(self, parent, desktop):
+        super().__init__(parent)
+        self.desktop = desktop
+        self.model = EditorModel()
+        self.fields = []
+        self.generation = 0
+        self.stroke_start = self.previous = None
+        self.stroke_original = None
+        self.photo = self.viewport = None
+        self._view = None
+        self._draw_pending = False
+        self.reference = None
+        pane = ttk.Panedwindow(self, orient='horizontal')
+        pane.pack(fill='both', expand=True)
+        panel, drawing = ScrollPanel(pane, width=440), ttk.Frame(pane)
+        self.controls_panel = panel
+        pane.add(panel, weight=3); pane.add(drawing, weight=7)
+        controls = panel.body
+        ttk.Label(controls, text='Original Coralai finite food', style='Banner.TLabel').pack(anchor='w')
+        self.label(controls, 'Green cells hold finite reserves. Boundaries guide resources; they are not walls. Editing always makes a copy.')
+        self.name = self.field(controls, 'Design name', 'Untitled food', self.parse_name)
+        self.width = self.field(controls, 'Grid width (cells)', 48, integer(32, 512))
+        self.height = self.field(controls, 'Grid height (cells, same as width)', 48, integer(32, 512))
+        self.button(controls, 'New blank grid', self.blank)
+        self.button(controls, 'Copy pending environment', self.copy_pending)
+        row = ttk.Frame(controls); row.pack(fill='x')
+        self.button(row, 'Open design copy', self.open, side='left')
+        self.button(row, 'Save new version', self.save, side='left')
+        self.saved_label = tk.StringVar(value=f'User designs: {USER_DESIGNS.relative_to(Path(__file__).resolve().parents[1])}')
+        ttk.Label(controls, textvariable=self.saved_label, wraplength=410).pack(fill='x')
+        self.tool = tk.StringVar(value='Brush')
+        tools = ttk.Combobox(controls, textvariable=self.tool, values=['Brush', 'Eraser', 'Rectangle'], state='readonly')
+        tools.pack(fill='x', pady=(8, 2)); desktop._scaled_combos.append(tools)
+        self.brush = self.field(controls, 'Brush / eraser size (cells)', 1, integer(1, 64))
+        self.reserve = self.field(controls, 'New-cell reserve (float32 units)', 20., reserve_value)
+        self.button(controls, 'Uniform reserve on food', self.uniform)
+        self.budget = self.field(controls, 'Initial reserve budget (whole units)', 1000, integer(0, 2**40))
+        self.lock = tk.BooleanVar(value=False)
+        ttk.Checkbutton(controls, text='Lock initial reserve budget', variable=self.lock,
+                        command=lambda: desktop.safe(self.toggle_lock)).pack(anchor='w')
+        self.label(controls, 'Locked reserves share the budget using adjacent float32 values. Empty food cannot hold a positive budget. This is not total energy delivered during a run.')
+        row = ttk.Frame(controls); row.pack(fill='x')
+        self.button(row, 'Undo (20 edits)', self.undo, side='left')
+        self.button(row, 'Clear', self.clear, side='left')
+        generator = ttk.LabelFrame(controls, text='Existing matched-area generators')
+        generator.pack(fill='x', pady=6)
+        self.area = self.field(generator, 'Generated covered cells', 180, integer(1, 512**2))
+        self.radius = self.field(generator, 'Ring radius / spiral outer radius', 14., self.positive)
+        self.inner = self.field(generator, 'Spiral inner radius', 4., self.positive)
+        self.turns = self.field(generator, 'Spiral turns', 1.5, self.positive)
+        for title, kind in [('Ring', 'ring'), ('Two patches', 'two_patches'), ('Spiral', 'spiral')]:
+            self.button(generator, title, lambda k=kind: self.generate(k))
+        self.label(generator, 'Generators replace the mask. Native topology, overlap and boundary checks apply; invalid geometry is rejected.')
+        movement = ttk.LabelFrame(controls, text='Existing finite-reserve behavior')
+        movement.pack(fill='x', pady=6)
+        self.interval = self.field(movement, 'Move every N updates (0 off)', 0, integer(0, 2**31-1))
+        self.cells = self.field(movement, 'Move cells along +y (wraps)', 1, integer(0, 2**31-1))
+        self.reverse = self.field(movement, 'Reverse strictly after update (0 off)', 0, integer(0, 2**31-1))
+        self.rate = self.field(movement, 'Release per food cell per update', .02, reserve_value)
+        self.schedule = tk.StringVar()
+        ttk.Label(movement, textvariable=self.schedule, wraplength=410).pack(fill='x')
+        self.label(movement, 'Only remaining reserves move. No replenishment is added. Copied release schedules and founder placement are retained.')
+        self.button(controls, 'Use in Run', self.use)
+        self.label(controls, 'Start on the Run tab creates a fresh CPU execution. Repeated runs can follow different trajectories.')
+        self.accounting = tk.StringVar()
+        ttk.Label(drawing, textvariable=self.accounting, wraplength=1100, style='Notice.TLabel').pack(fill='x', padx=6, pady=6)
+        top = ttk.Frame(drawing); top.pack(fill='x')
+        ttk.Label(top, text='Preview zoom (grid stays fixed):').pack(side='left')
+        self.zoom = tk.StringVar(value='Fit')
+        combo = ttk.Combobox(top, textvariable=self.zoom, state='readonly', width=7, values=['Fit', '1x', '2x', '4x', '8x', '16x', '32x'])
+        combo.pack(side='left'); desktop._scaled_combos.append(combo)
+        combo.bind('<<ComboboxSelected>>', lambda e: self.draw())
+        frame = ttk.Frame(drawing); frame.pack(fill='both', expand=True)
+        frame.rowconfigure(0, weight=1); frame.columnconfigure(0, weight=1)
+        self.canvas = tk.Canvas(frame, background='#101722', highlightthickness=0, borderwidth=0, takefocus=True)
+        xbar, ybar = ttk.Scrollbar(frame, orient='horizontal', command=self.canvas.xview), ttk.Scrollbar(frame, command=self.canvas.yview)
+        self.canvas.configure(xscrollcommand=lambda first,last: self.view_changed('x', xbar, first, last),
+                              yscrollcommand=lambda first,last: self.view_changed('y', ybar, first, last))
+        self.canvas.grid(row=0, column=0, sticky='nsew'); ybar.grid(row=0, column=1, sticky='ns'); xbar.grid(row=1, column=0, sticky='ew')
+        self.canvas.bind('<Configure>', lambda e: self.draw())
+        self.canvas.bind('<ButtonPress-1>', lambda e: desktop.safe(lambda: self.press(e)))
+        self.canvas.bind('<B1-Motion>', lambda e: desktop.safe(lambda: self.drag(e)))
+        self.canvas.bind('<ButtonRelease-1>', lambda e: desktop.safe(lambda: self.release(e)))
+        self.canvas.bind('<Escape>', lambda e: self.cancel_stroke())
+        self.canvas.bind('<MouseWheel>', lambda e: self.canvas.yview_scroll(-1 if e.delta > 0 else 1, 'units'))
+        self.canvas.bind('<Button-4>', lambda e: self.canvas.yview_scroll(-1, 'units'))
+        self.canvas.bind('<Button-5>', lambda e: self.canvas.yview_scroll(1, 'units'))
+        self.label(drawing, 'Resource mask preview, not the binary occupancy scoring view. x increases right; y increases down. Drag to paint; Rectangle fills the dragged box. Escape cancels a stroke.')
+        self.update_labels()
+
+    def label(self, parent, text):
+        label = ttk.Label(parent, text=text, wraplength=410)
+        label.pack(fill='x', pady=3)
+        parent.bind('<Configure>', lambda e: label.configure(wraplength=max(180, e.width-24)) if e.widget is parent else None, add='+')
+
+    def button(self, parent, text, action, side='top'):
+        ttk.Button(parent, text=text, command=lambda: self.desktop.safe(action)).pack(side=side, fill='x', expand=side!='top', pady=2)
+
+    def field(self, parent, label, value, parse):
+        field = EntryField(parent, label, value, parse)
+        field.pack(fill='x', pady=2)
+        parent.bind('<Configure>', lambda e: field.label_widget.configure(wraplength=max(180,e.width-24)) if e.widget is parent else None, add='+')
+        self.fields.append(field)
+        return field
+
+    @staticmethod
+    def parse_name(text):
+        if not text.strip() or len(text) > 120:
+            raise ValueError('Enter a name of 1 to 120 characters')
+        return text
+
+    @staticmethod
+    def positive(text):
+        value = float(text)
+        if not np.isfinite(value) or value <= 0:
+            raise ValueError('Enter a finite positive value')
+        return value
+
+    def commit(self, fields):
+        self.desktop.commit(fields)
+
+    def apply_scale(self, fonts):
+        self.controls_panel.canvas.configure(width=round(360*fonts['unit']))
+
+    def current_settings(self):
+        self.commit([self.interval, self.cells, self.reverse, self.rate])
+        return trail_settings(self.model.design.settings | dict(
+            shift_interval=self.interval.model.committed, shift_cells=self.cells.model.committed,
+            reverse_after_update=self.reverse.model.committed, inject_rate=self.rate.model.committed))
+
+    def prepare(self):
+        self.commit([self.name, self.width, self.height, self.reserve, self.brush, self.budget])
+        if dimensions([self.width.model.committed, self.height.model.committed]) != self.model.design.capacity.shape:
+            raise ValueError('Grid fields differ from the current design. Create a new blank explicitly to change dimensions')
+        self.model.design.name = self.name.model.committed
+        self.model.design.settings = self.current_settings()
+        self.model.brush_reserve = self.reserve.model.committed
+        if self.lock.get() and self.model.locked_budget != self.budget.model.committed:
+            self.apply_lock()
+        compile_design(self.model.design)
+
+    def update_labels(self):
+        c = compile_design(self.model.design)
+        span = c['reserve_range']
+        reserve = 'none (empty mask)' if span is None else f'{span[0]:.9g}' if span[0] == span[1] else f'{span[0]:.9g} to {span[1]:.9g} (varies)'
+        self.accounting.set(f"Grid: {self.model.design.capacity.shape[0]} x {self.model.design.capacity.shape[1]} | Covered cells: {c['covered_cells']}\n"
+                            f"Reserve per food cell: {reserve} | Compiled initial reserve total: {c['initial_reserve_total']:.17g}\n"
+                            f"Initial budget lock: {self.model.locked_budget if self.model.locked_budget is not None else 'off'} | Finite reserves, no replenishment")
+        schedule = self.model.design.settings['release_schedule']
+        self.schedule.set(f'Copied release schedule: {schedule}' if schedule else 'Release schedule: every update; no replenishment')
+        self.draw()
+
+    def replace(self, design):
+        self.generation += 1
+        self.cancel_stroke()
+        self.model = EditorModel(design)
+        self.lock.set(False); self.reference = None
+        self.name.reset(design.name)
+        self.width.reset(design.capacity.shape[0]); self.height.reset(design.capacity.shape[1])
+        settings = design.settings
+        for entry, key in [(self.interval, 'shift_interval'), (self.cells, 'shift_cells'),
+                           (self.reverse, 'reverse_after_update'), (self.rate, 'inject_rate')]:
+            entry.reset(settings[key])
+        self.saved_label.set('Editable copy. Save creates a new version; source artifacts are preserved.')
+        self.update_labels()
+
+    def blank(self):
+        self.commit([self.name, self.width, self.height])
+        shape = dimensions([self.width.model.committed, self.height.model.committed])
+        self.replace(Design(self.name.model.committed, np.zeros(shape, dtype=np.float32)))
+
+    def copy_pending(self):
+        self.desktop.prepare_run()
+        config, provenance = deepcopy(self.desktop.model.pending), deepcopy(self.desktop.model.provenance)
+        self.desktop.message.set('Copying exact initial reserves from pending original-Coralai settings...')
+        self.generation += 1
+        token = self.generation
+        self.desktop.async_call(lambda: from_config(config, provenance),
+            lambda design: self.replace(design) if self.generation == token else None)
+
+    def open(self, path=None):
+        path = path or filedialog.askopenfilename(parent=self, title='Open an environment copy', initialdir=USER_DESIGNS,
+                                                   filetypes=[('Food environment', '*.json')])
+        if path:
+            design = load_design(path)
+            design.provenance = {'operation': 'editable copy', 'source_spec': str(Path(path).resolve()),
+                                 'source_spec_sha256': sha(Path(path).read_bytes()),
+                                 'source_provenance': design.provenance}
+            design.name = 'Copy of ' + design.name[:112]
+            self.replace(design)
+
+    def save(self):
+        self.prepare()
+        self.reference = self.model.save()
+        self.saved_label.set(self.reference['spec_file'])
+        self.desktop.message.set(f"Saved new food design version: {self.reference['spec_file']}")
+        return self.reference
+
+    def use(self):
+        reference = self.save()
+        # This is a pending boundary. An active run and its effective config stay intact.
+        self.desktop.model.pending = pending_design(self.desktop.model.pending, reference)
+        self.desktop.model.provenance = {'food_design': reference, 'operation': 'new exploratory run from user design'}
+        self.desktop.sync_run(source_label=f'Food design: {self.model.design.name}')
+        self.desktop.book.select(self.desktop.run_tab)
+        self.desktop.message.set('Food design copied to pending Run settings. Start creates a fresh original-Coralai CPU execution.')
+
+    def apply_lock(self):
+        self.commit([self.budget])
+        budget = self.budget.model.committed
+        candidate = distribute_budget(self.model.design.capacity > 0, budget)
+        self.model.remember()
+        self.model.design.capacity = candidate
+        self.model.locked_budget = budget
+
+    def toggle_lock(self):
+        try:
+            if self.lock.get():
+                self.apply_lock()
+            else:
+                self.model.locked_budget = None
+        except ValueError:
+            self.lock.set(self.model.locked_budget is not None)
+            raise
+        self.update_labels()
+
+    def uniform(self):
+        self.commit([self.reserve])
+        self.model.set_reserve(self.reserve.model.committed)
+        self.edited()
+
+    def undo(self):
+        self.cancel_stroke()
+        self.model.undo()
+        self.edited()
+
+    def clear(self):
+        self.model.change(np.zeros_like(self.model.design.capacity, dtype=bool))
+        self.edited()
+
+    def generate(self, kind):
+        self.prepare()
+        self.commit([self.area, self.radius, self.inner, self.turns])
+        shape = self.model.design.capacity.shape
+        args = (kind, shape, self.area.model.committed, self.radius.model.committed, self.inner.model.committed, self.turns.model.committed)
+        self.generation += 1
+        token = self.generation
+        self.desktop.message.set('Compiling the existing native food generator...')
+        def done(mask):
+            if token != self.generation:
+                self.desktop.message.set('Discarded generator preview because the design was edited meanwhile.')
+                return
+            self.model.change(mask)
+            self.edited()
+            self.desktop.message.set('Native food generator applied. Inspect the compiled reserve budget before running.')
+        self.desktop.async_call(lambda: generated_mask(*args), done)
+
+    def edited(self):
+        self.generation += 1
+        self.reference = None
+        self.saved_label.set('Unsaved editable copy. Save creates a new version.')
+        self.update_labels()
+
+    def view_changed(self, axis, bar, first, last):
+        bar.set(first, last)
+        value = (float(first), float(last))
+        if self._view is None:
+            self._view = {}
+        if self._view.get(axis) == value:
+            return
+        self._view[axis] = value
+        if not self._draw_pending:
+            self._draw_pending = True
+            self.after_idle(self.draw)
+
+    def draw(self):
+        self._draw_pending = False
+        if not hasattr(self, 'canvas'):
+            return
+        w, h = self.model.design.capacity.shape
+        cw, ch = max(1, self.canvas.winfo_width()), max(1, self.canvas.winfo_height())
+        if self.zoom.get() == 'Fit':
+            scale = min(cw/w, ch/h)
+        else:
+            scale = float(self.zoom.get()[:-1])
+        # Use the exact rendered integer dimensions for pointer transforms.
+        pw, ph = max(1, round(w*scale)), max(1, round(h*scale))
+        scale = pw/w
+        left, top = max(0, (cw-pw)/2), max(0, (ch-ph)/2)
+        self.viewport = Viewport(w, h, scale, left, top)
+        self.canvas.configure(scrollregion=(0, 0, max(cw, pw), max(ch, ph)))
+        # Rasterize only visible cells when zoomed. A 512-grid at 32x must not
+        # allocate a 16384-square Tk image just to show one viewport.
+        vx, vy = self.canvas.canvasx(0), self.canvas.canvasy(0)
+        x0, y0 = max(0, math.floor((vx-left)/scale)), max(0, math.floor((vy-top)/scale))
+        x1, y1 = min(w, math.ceil((vx+cw-left)/scale)), min(h, math.ceil((vy+ch-top)/scale))
+        if x1 <= x0 or y1 <= y0:
+            self.canvas.delete('preview')
+            return
+        tile = preview(self.model.design).crop((x0, y0, x1, y1))
+        tile = tile.resize((max(1,round((x1-x0)*scale)), max(1,round((y1-y0)*scale))), Image.Resampling.NEAREST)
+        self.photo = ImageTk.PhotoImage(tile)
+        self.canvas.delete('preview')
+        self.canvas.create_image(left+x0*scale, top+y0*scale, image=self.photo, anchor='nw', tags='preview')
+        self.canvas.tag_lower('preview')
+
+    def event_cell(self, event):
+        if self.viewport is None:
+            return None
+        return self.viewport.cell(self.canvas.canvasx(event.x), self.canvas.canvasy(event.y))
+
+    def press(self, event):
+        self.prepare()
+        self.canvas.focus_set()
+        cell = self.event_cell(event)
+        if cell is None:
+            return
+        self.generation += 1
+        self.stroke_start = self.previous = cell
+        self.stroke_original = self.model.design.capacity.copy()
+        if self.tool.get() != 'Rectangle':
+            self.paint_to(cell)
+
+    def paint_to(self, cell):
+        if self.stroke_original is None:
+            return
+        mask = self.model.design.capacity > 0
+        size = self.brush.model.committed
+        for x, y in stroke_cells(self.previous, cell):
+            lo, hi = size//2, (size+1)//2
+            mask[max(0, x-lo):x+hi, max(0, y-lo):y+hi] = self.tool.get() != 'Eraser'
+        self.model.change(mask, remember=False)
+        self.previous = cell
+        self.update_labels()
+
+    def drag(self, event):
+        cell = self.event_cell(event)
+        if cell is None or self.stroke_start is None:
+            return
+        if self.tool.get() == 'Rectangle':
+            a, b = self.stroke_start, cell
+            v = self.viewport
+            self.canvas.delete('outline')
+            self.canvas.create_rectangle(v.left+min(a[0],b[0])*v.scale, v.top+min(a[1],b[1])*v.scale,
+                v.left+(max(a[0],b[0])+1)*v.scale, v.top+(max(a[1],b[1])+1)*v.scale,
+                outline='#f2cf5c', width=2, tags='outline')
+        else:
+            self.paint_to(cell)
+
+    def release(self, event):
+        if self.stroke_original is None:
+            return
+        cell = self.event_cell(event)
+        try:
+            if self.tool.get() == 'Rectangle' and cell is not None:
+                x0, y0 = self.stroke_start; x1, y1 = cell
+                mask = self.model.design.capacity > 0
+                mask[min(x0,x1):max(x0,x1)+1, min(y0,y1):max(y0,y1)+1] = True
+                self.model.change(mask, remember=False)
+            if not np.array_equal(self.stroke_original, self.model.design.capacity):
+                self.model.history.append(self.stroke_original)
+                self.model.history = self.model.history[-self.model.limit:]
+            self.stroke_original = None
+            self.edited()
+        finally:
+            self.cancel_stroke()
+
+    def cancel_stroke(self):
+        if self.stroke_original is not None:
+            self.model.design.capacity = self.stroke_original
+        self.stroke_original = self.stroke_start = self.previous = None
+        if hasattr(self, 'canvas'):
+            self.canvas.delete('outline')
+            self.update_labels()
