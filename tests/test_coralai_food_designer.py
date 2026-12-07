@@ -313,7 +313,9 @@ class NativeDesignerTests(unittest.TestCase):
                 self.assertEqual(configuration(app.model.pending)['shape'],48)
                 editor.model.design.capacity.fill(0)
                 self.assertGreater(load_design(saved).capacity.sum(),0)
-                editor.open(saved['spec_file']); self.assertTrue(editor.model.design.name.startswith('Copy of'))
+                with patch('scripts.coralai_food_editor.protect_draft', return_value=True):
+                    editor.open(saved['spec_file'])
+                self.assertTrue(editor.model.design.name.startswith('Copy of'))
                 self.assertGreater(editor.model.design.capacity.sum(),0)
         finally:
             if app is not None:

@@ -7,12 +7,9 @@ from scripts.coralai_workbench import ROOT, RAW, read_json, digest, atomic_json
 from scripts.coralai_rendering import (render_genome_rgb, render_colony_hsv_rgb, render_scoring_state,
                                        rgb_image, GENOME_RGB, COLONY_HSV_RGB)
 
-DISPLAY_LEGEND = ('Derived saved-state display: R energy, G infrastructure, B local controller ID; '
-                  'each channel uses its existing min/max display normalization. '
-                  'Food-region boundaries are resource guides, not walls.')
-HSV_DISPLAY_LEGEND = ('Derived saved-state HSV display (non-scoring): distinct hues per local controller ID, '
-                      'infrastructure brightness, energy glow, green background from energy and infrastructure. '
-                      'Food-region boundaries are resource guides, not walls.')
+DISPLAY_LEGEND = 'R energy, G infrastructure, B local controller ID; per-channel min/max normalization.'
+HSV_DISPLAY_LEGEND = ('Colony colors: controller-ID hue, infrastructure brightness, energy glow. '
+                      'Background tint uses cell energy and infrastructure.')
 
 
 def saved_run(atlas, entry):

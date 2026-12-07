@@ -12,7 +12,10 @@ from tkinter import ttk
 
 def integer(minimum, maximum):
     def parse(text):
-        value = int(text)
+        try:
+            value = int(text)
+        except ValueError:
+            raise ValueError(f'Enter a whole number from {minimum} to {maximum}') from None
         if not minimum <= value <= maximum:
             raise ValueError(f'Enter an integer from {minimum} to {maximum}')
         return value

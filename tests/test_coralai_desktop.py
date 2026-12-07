@@ -417,7 +417,8 @@ class NativeDesktopTests(unittest.TestCase):
             app.entries.event_generate('<Down>');root.update();self.assertEqual(app.entries.selection(),('e1',))
             before=app.entries.yview();app.entries.event_generate('<Button-5>');root.update()
             self.assertGreaterEqual(app.entries.yview()[0],before[0])
-            app.close()
+            with patch.object(app,'guard_replacement',return_value=True):
+                app.close()
         finally:
             if 'app' in locals() and hasattr(app, 'pool'):
                 app.pool.shutdown(wait=True)

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import sys
 import uuid
+import hashlib
 
 import numpy as np
 from external.coralai.experiments.coral_dev.food_design import (
@@ -11,6 +12,48 @@ from external.coralai.experiments.coral_dev.food_design import (
 
 ROOT = Path(__file__).resolve().parents[1]
 USER_DESIGNS = ROOT / 'data/user_designs/original_coralai'
+
+
+def library_items(storage=None):
+    """Read names from the existing library; IDs and storage remain unchanged."""
+    import json
+    rows = []
+    for path in Path(storage or USER_DESIGNS).glob('*/environment.json'):
+        try:
+            value = json.loads(path.read_text())
+            if not isinstance(value.get('name'),str) or not value['name'].strip() or not isinstance(value.get('trail_settings'),dict):
+                raise ValueError('Invalid library metadata')
+            dimensions(value['grid'])
+            rows.append({'name': value['name'], 'path': path,
+                         'grid': value['grid'], 'settings': value['trail_settings'],
+                         'reference': {'spec_file': str(path.resolve()),
+                                       'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}})
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            rows.append({'name': 'Unreadable environment (see Details)', 'path': path, 'reference': None})
+    return sorted(rows, key=lambda row: (row['name'].casefold(), str(row['path'])))
+
+
+GEOMETRY_FIELDS = {'ring': ('area','radius'), 'two_patches': ('area',),
+                   'spiral': ('area','radius','inner','turns')}
+
+
+def geometry_area(text, size):
+    count = int(text)
+    maximum = (size-2)**2  # Native shapes must leave the grid edge empty.
+    if not 1 <= count <= maximum:
+        raise ValueError(f'Covered cells must be 1..{maximum} for this {size} x {size} grid; topology checks also apply')
+    return count
+
+
+def geometry_error(error, kind, shape, count, radius, inner, turns):
+    detail = f'{kind}: {shape[0]} x {shape[1]} grid, {count} covered cells'
+    if kind == 'spiral':
+        detail += f', inner radius {inner:g}, outer radius {radius:g} cells, {turns:g} turns'
+        if turns > 0:
+            detail += f', coil pitch {(radius-inner)/turns:g} cells'
+    elif kind == 'ring':
+        detail += f', radius {radius:g} cells'
+    return f'{error}. {detail}. Adjust area or shape dimensions; the last valid preview is retained.'
 
 
 def experiment_imports():

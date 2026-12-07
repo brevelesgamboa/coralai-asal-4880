@@ -91,7 +91,9 @@ def _spiral_positions(xs, ys, cx, cy, spec, n):
     cutoff_radius = float(np.sqrt(best_d2.ravel()[positions[-1]]))
     pitch = (r_out - r_in) / turns
     if 2.0 * cutoff_radius >= pitch * 0.8:
-        raise ValueError('Spiral coils too close for implied thickness; self-overlap risk')
+        raise ValueError(f'Spiral coils too close for implied thickness: {2.0*cutoff_radius:.6g} cells '
+                         f'must be below 0.8 x pitch {pitch:.6g} = {pitch*0.8:.6g} cells; '
+                         'reduce area or turns, or increase radial spacing')
     positions = positions[np.lexsort((positions, best_s.ravel()[positions]))]
     extra = {
         'arc_length': total,

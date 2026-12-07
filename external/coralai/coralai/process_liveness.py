@@ -47,6 +47,8 @@ def owner_alive(pid):
         return False
     if os.name == 'nt':
         return _windows_alive(pid)
+    if pid > 0x7fffffff:  # POSIX pid_t is signed; avoid Python conversion overflow.
+        return False
     try:
         os.kill(pid, 0)
     except ProcessLookupError:

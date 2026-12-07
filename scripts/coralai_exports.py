@@ -220,7 +220,7 @@ class ExportPanel:
 
     def refresh(self):
         self.list.delete(0,'end')
-        for row in self.destinations.recent:self.list.insert('end',row['description']+' | '+row['path'])
+        for row in self.destinations.recent:self.list.insert('end',row['description']+' | '+Path(row['path']).name)
 
     def present(self,result):
         self.current=result;self.show()
