@@ -5,11 +5,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scripts.coralai_workbench import ROOT, RAW, read_json, digest, atomic_json
 from scripts.coralai_rendering import (render_genome_rgb, render_colony_hsv_rgb, render_scoring_state,
-                                       rgb_image, GENOME_RGB, COLONY_HSV_RGB)
+    render_content_hsv_rgb, rgb_image, GENOME_RGB, COLONY_HSV_RGB, CONTENT_HSV_RGB)
 
 DISPLAY_LEGEND = 'R energy, G infrastructure, B local controller ID; per-channel min/max normalization.'
 HSV_DISPLAY_LEGEND = ('Colony colors: controller-ID hue, infrastructure brightness, energy glow. '
                       'Background tint uses cell energy and infrastructure.')
+CONTENT_DISPLAY_LEGEND = ('Controller-content hue; infrastructure brightness; energy glow. '
+                          'Gray occupied cells: content mapping unavailable. No food overlay.')
 
 
 def saved_run(atlas, entry):
@@ -25,10 +27,10 @@ def saved_run(atlas, entry):
     return run
 
 
-def derived_display(atlas, entry, mode='minmax'):
+def derived_display(atlas, entry, mode='minmax', include_data=False):
     import torch
     import pickle
-    if mode not in {'minmax', 'hsv'}:
+    if mode not in {'minmax', 'hsv', 'content'}:
         raise ValueError(f'Unknown derived display mode: {mode}')
     run = saved_run(atlas, entry)
     meta = read_json(run / 'meta.json')
@@ -52,6 +54,7 @@ def derived_display(atlas, entry, mode='minmax'):
         raise ValueError('Raw final state does not match this recorded scoring image')
     mapping = checkpoint / 'population.pkl'
     proof = 'unavailable'
+    signatures = None
     if mapping.exists():
         # Only repository-owned checkpoint paths are accepted here. This is the
         # same native population format used by the saved-measurement reader.
@@ -65,10 +68,15 @@ def derived_display(atlas, entry, mode='minmax'):
             raise ValueError('Checkpoint controller registry does not match the saved state')
         proof = {'controller_count': n, 'path': str(mapping), 'sha256': digest(mapping),
                  'meaning': 'local controller IDs; colors do not establish content diversity'}
-    renderer_id = COLONY_HSV_RGB if mode == 'hsv' else GENOME_RGB
-    legend_text = HSV_DISPLAY_LEGEND if mode == 'hsv' else DISPLAY_LEGEND
-    rendered = render_colony_hsv_rgb(state) if mode == 'hsv' else render_genome_rgb(state)
-    return rendered, {
+        if mode == 'content' or include_data:
+            from scripts.coralai_secondary import registry
+            from external.coralai.coralai.controller_identity import display_architecture
+            signatures = registry(population, display_architecture())
+    renderer_id = CONTENT_HSV_RGB if mode == 'content' else COLONY_HSV_RGB if mode == 'hsv' else GENOME_RGB
+    legend_text = CONTENT_DISPLAY_LEGEND if mode == 'content' else HSV_DISPLAY_LEGEND if mode == 'hsv' else DISPLAY_LEGEND
+    rendered = (render_content_hsv_rgb(state, signatures) if mode == 'content' else
+                render_colony_hsv_rgb(state) if mode == 'hsv' else render_genome_rgb(state))
+    provenance = {
         'operation': 'derived display from saved state; no simulation or inference',
         'backend': 'original', 'atlas': str(atlas.directory), 'entry_id': entry.identity,
         'recorded_execution_id': entry.provenance.get('recorded_execution_id'),
@@ -77,6 +85,25 @@ def derived_display(atlas, entry, mode='minmax'):
         'recorded_simulator_provenance': meta['simulator_provenance'],
         'completed_updates': update, 'world_dimensions_wh': list(state.shape[2:]),
         'renderer': renderer_id, 'controller_mapping': proof, 'legend': legend_text}
+    if not include_data:return rendered, provenance
+    from scripts.coralai_world_view import FrameData
+    reserves = None
+    resource = run / f'frame_states/resource_{update:07d}.pt'
+    if resource.is_file():
+        resource_state = torch.load(resource, map_location='cpu', weights_only=True)
+    else:
+        resource = resource.with_suffix('.npz')
+        resource_state = None
+        if resource.is_file():
+            with np.load(resource, allow_pickle=False) as saved:
+                resource_state = {k: saved[k].copy() for k in ('completed_update','capacity')}
+    if resource_state is not None:
+        if resource_state['completed_update'] != update:
+            raise ValueError('Saved food reserve timestamp differs from displayed state')
+        reserves = resource_state['capacity']
+        provenance['source_food_reserves'] = str(resource)
+        provenance['source_food_reserves_sha256'] = digest(resource)
+    return rendered, provenance, FrameData(state, reserves, signatures)
 
 
 def export_display(image, provenance, storage=RAW, path=None):
@@ -103,7 +130,7 @@ def export_contact_sheet(atlas, storage=RAW, tile=384, columns=8, derived=False,
     derived_mode = bool(derived and atlas.backend == 'original')
     mode_label = (f'derived saved-state {display_mode} color (non-scoring)'
                   if derived_mode else 'saved pixels')
-    active_legend = (HSV_DISPLAY_LEGEND if display_mode == 'hsv' else DISPLAY_LEGEND) if derived_mode else atlas.legend
+    active_legend = (CONTENT_DISPLAY_LEGEND if display_mode == 'content' else HSV_DISPLAY_LEGEND if display_mode == 'hsv' else DISPLAY_LEGEND) if derived_mode else atlas.legend
     draw.text((12, 8), f'{atlas.label} | {atlas.backend} | {mode_label}', font=font, fill='white')
     draw.text((12, 34), 'Export size enlarges pixels; it adds no simulated detail.', font=font, fill='white')
     records = []

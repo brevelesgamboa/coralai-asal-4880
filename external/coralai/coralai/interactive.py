@@ -12,9 +12,12 @@ def atomic_json(path, value):
 
 
 class InteractiveControl:
-    def __init__(self, directory, run_dir, metadata, state):
+    def __init__(self, directory, run_dir, metadata, state, evolver=None, environment=None):
         self.directory, self.run_dir = Path(directory), Path(run_dir)
         self.metadata, self.state = metadata, state
+        self.evolver, self.environment = evolver, environment
+        from .controller_identity import SignatureCache
+        self.signatures = SignatureCache()
         self.stopped = False
         self.last_frame_time = 0
         self.frame_update = 0
@@ -30,8 +33,23 @@ class InteractiveControl:
         now = time.monotonic()
         if force or now - self.last_frame_time >= .1:
             temporary = self.directory / "live_state.tmp"
-            torch.save({"state": self.state.detach().cpu(), "completed_updates": update,
-                        "execution_id": self.metadata["execution_id"]}, temporary)
+            frame = {"state": self.state.detach().cpu(), "completed_updates": update,
+                     "execution_id": self.metadata["execution_id"]}
+            for key in ('physics_contract', 'simulator_provenance'):
+                if key in self.metadata:frame[key] = self.metadata[key]
+            if self.evolver is not None:
+                try:
+                    frame['controller_signatures'] = self.signatures.mapping(
+                        self.evolver.combined_weights, self.evolver.combined_biases)
+                    frame['controller_signature_definition'] = 'secondary_measurements_v1'
+                except (ValueError, RuntimeError, FileNotFoundError) as error:
+                    # Optional display identity must not stop numerical updates.
+                    frame['controller_mapping_unavailable'] = str(error)
+            if self.environment is not None and hasattr(self.environment, 'resource_state'):
+                resource = self.environment.resource_state()
+                if resource['completed_update'] == update:
+                    frame['food_reserves'] = resource['capacity']
+            torch.save(frame, temporary)
             temporary.replace(self.directory / "live_state.pt")
             self.frame_update = update
             self.last_frame_time = now

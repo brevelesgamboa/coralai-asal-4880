@@ -270,6 +270,8 @@ class Workbench:
                          ROOT / "scripts/coralai_gui_controls.py", ROOT / "scripts/coralai_atlas.py",
                          ROOT / "scripts/coralai_atlas_jobs.py", ROOT / "scripts/coralai_desktop.py",
                          ROOT / "scripts/coralai_gui_display.py", ROOT / "scripts/coralai_gui_search.py",
+                         ROOT / "scripts/coralai_rendering.py", ROOT / "scripts/coralai_world_view.py",
+                         ROOT / "scripts/coralai_world_view_ui.py", ROOT / "configs/shared_three_mode/secondary_measurements.json",
                          ROOT / "scripts/coralai_gui_fonts.py", ROOT / "scripts/coralai_food_editor.py",
                          ROOT / "scripts/coralai_food_designs.py", ROOT / "scripts/coralai_comparison.py",
                          ROOT / "scripts/coralai_comparison_ui.py", ROOT / "scripts/coralai_exports.py",

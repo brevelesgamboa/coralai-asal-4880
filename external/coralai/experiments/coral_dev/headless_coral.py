@@ -317,7 +317,8 @@ def main():
     interactive = None
     if cli_args.interactive_control:
         from coralai.interactive import InteractiveControl
-        interactive = InteractiveControl(cli_args.interactive_control, run_dir, metadata, substrate.mem)
+        interactive = InteractiveControl(cli_args.interactive_control, run_dir, metadata, substrate.mem,
+                                         evolver=evolver, environment=env)
     try:
         for step in range(start_step, end_step):
             if interactive is not None and not interactive.gate(evolver.timestep):

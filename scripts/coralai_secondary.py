@@ -17,6 +17,7 @@ import numpy as np
 import torch
 
 from scripts.score_entropy import score_checkpoint, shannon_bits
+from external.coralai.coralai.controller_identity import controller_signature
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "configs/shared_three_mode/secondary_measurements.json"
@@ -82,28 +83,6 @@ def resource_entropy(values, width):
 
 class MappingUnavailable(ValueError):
     pass
-
-
-def controller_signature(weights, biases, architecture):
-    """Identity of deployed affine contents, with explicit shapes and layout."""
-    def array(value):
-        if torch.is_tensor(value):
-            value = value.detach().cpu().numpy()
-        value = np.asarray(value)
-        require(value.dtype.kind in "fiu" and np.isfinite(value).all(), "Invalid controller numbers")
-        result = value.astype("<f4")
-        require(np.array_equal(value.astype(np.float64), result.astype(np.float64)), "Controller values lose deployed float32 precision")
-        result[result == 0] = 0.  # Canonicalize signed zero.
-        return np.ascontiguousarray(result)
-    w, b = array(weights), array(biases)
-    if w.ndim == 3 and w.shape[0] == 1:
-        w = w[0]
-    n_in, n_out = architecture["n_inputs"], architecture["n_outputs"]
-    require(w.shape == (n_out, n_in), "Incorrect deployed weight shape")
-    require(b.shape in ((n_out,), (n_out, 1), (1, n_out, 1)), "Incorrect deployed bias shape")
-    b = b.reshape(n_out)
-    header = {"architecture": architecture, "W_shape": list(w.shape), "b_shape": list(b.shape), "dtype": "little_endian_float32"}
-    return hashlib.sha256(canonical(header) + b"\0" + w.tobytes() + b.tobytes()).hexdigest()
 
 
 def registry(population, architecture):

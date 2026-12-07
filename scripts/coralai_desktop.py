@@ -15,19 +15,22 @@ from scripts.coralai_workbench import (Workbench, ROOT, RAW, configuration, read
                                       atomic_json, MEASUREMENTS, digest, validate_shape_for_config)
 from scripts.coralai_atlas import AtlasLibrary, demo_spec, validate_budget
 from scripts.coralai_atlas_jobs import AtlasJobs
-from scripts.coralai_gui_display import (derived_display, DISPLAY_LEGEND, HSV_DISPLAY_LEGEND,
-                                        export_display, export_contact_sheet)
+from scripts.coralai_gui_display import (derived_display,
+                                        export_display, export_contact_sheet, CONTENT_DISPLAY_LEGEND)
 from scripts.coralai_gui_policy import (SEARCH_CAPABILITIES, ModeDrafts, Draft, protect_draft,
     example_name, example_group, world_name, gallery_presentation, simulation_name)
 
+from scripts.coralai_world_view import (FrameData, WorldFrame, FOOD_PREVIEW, image_only_metadata, legend as world_legend)
+from scripts.coralai_world_view_ui import WorldViewer
+
 
 ATLAS_VIEW_CHOICES = (
-    'Colony colors',
+    'Controller-content colors',
     'Derived: Min/Max R-energy G-infra B-ID',
     'Recorded: Binary scoring mask (224x224)',
 )
 LIVE_VIEW_CHOICES = (
-    'Colony colors',
+    'Controller-content colors',
     'Derived: R-energy G-infra B-rotation',
     'Binary occupancy scoring view',
 )
@@ -57,6 +60,7 @@ class Desktop:
         self.futures, self.fields, self.search_fields = [], [], []
         self._mono_texts, self._scaled_combos = [], []
         self.cache = ImageCache(48)
+        self.inspection_cache = ImageCache(4)
         self.thumb_cache = ImageCache(256)
         self.atlas = self.entry = self.image = self.photo = self.display_provenance = None
         self.thumb_photos = {}
@@ -64,6 +68,7 @@ class Desktop:
         self.recent_run_records = []
         self.preview_token = self.frame_stamp = self.frame_update = None
         self.live_state = None
+        self.live_data = FrameData()
         self.live_static_image = None
         self.closing = self.busy = self.thumb_inflight = self.thumb_rescan = False
         self.preview_generation = self.archive_generation = 0
@@ -162,6 +167,8 @@ class Desktop:
             field.apply_scale(fonts['entry'], error_wrap=round(420*fonts['unit']))
         if hasattr(self, 'food_editor'):
             self.food_editor.apply_scale(fonts)
+        for name in ('live_viewer','atlas_viewer'):
+            if hasattr(self,name):getattr(self,name).apply_scale(fonts)
         for widget in self._mono_texts:
             widget.configure(font=fonts['mono'])
         for combo in self._scaled_combos:
@@ -316,14 +323,14 @@ class Desktop:
         editor_token = self.food_editor.snapshot() if hasattr(self,'food_editor') else None
         def work():
             design = from_config(config, provenance)
-            return design, preview(design)
+            return design, preview(design), FrameData(reserves=design.capacity.copy())
         def done(value):
             if token != self.view_generation: return
-            design, image = value
+            design, image, data = value
             if editor_token is not None and self.food_editor.snapshot() == editor_token:
                 self.food_editor.replace(design)
-            self.live_state = None; self.live_static_image = image
-            self.live_origin = {'operation':'environment preview', 'configuration':config, 'provenance':provenance}
+            self.live_state = None; self.live_static_image = image; self.live_data = data
+            self.live_origin = {'operation':'environment preview', 'configuration':config, 'provenance':provenance, 'renderer':FOOD_PREVIEW, 'backend':'original', 'environment_preview_id':token}
             self.frame_update = None; self.frame_stamp = ('environment', token)
             self.run_banner.set(f'Environment: {self.loaded_label} | {config["shape"]} x {config["shape"]} cells')
             self.live_legend.configure(text='Food reserves: green covered cells, dark empty cells')
@@ -339,7 +346,7 @@ class Desktop:
         text = tk.Text(window, wrap='word', padx=12, pady=12)
         text.pack(fill='both', expand=True)
         text.insert('1.0', 'Choose an environment, edit settings, then Start simulation. Food-region boundaries guide resources; they are not physical walls. Repeated simulations can follow different trajectories, including with the same seed.\n\n'
-            'Colony colors use local controller ID for hue, infrastructure for brightness and energy for glow. Local IDs do not identify identical controller contents across runs. Binary occupancy scoring is a separate view.\n\n'
+            'Interactive colony colors use canonical controller contents for hue, infrastructure for brightness and energy for glow. Gray occupied cells lack a content mapping. Older recorded colors can use local IDs. Binary occupancy scoring is a separate view.\n\n'
             'An initial reserve budget measures stored food at update zero. Release schedules control delivery and remain separate. Geometry uses the same compiler for preview and execution. Original Coralai designs require the original CPU backend.\n\n'
             'Saved results retain their recorded physics, renderer and source identities. Loading settings prepares a new run using the current backend. World gallery dates are recorded collection labels unless explicitly identified as job timestamps. Early JAX galleries have unrecorded execution dates and weeks.\n\n'
             'Controller diversity: entropy of deployed controller contents in bits. Sampled controller-content persistence: fraction retained between the specified sampled observations. Smoothed resource entropy: spatial resource distribution, in bits; entropy settings and observation windows appear in Study and Compare details.\n\n')
@@ -413,18 +420,17 @@ class Desktop:
         self._scaled_combos.append(live_combo)
         self.live_scoring = tk.BooleanVar(value=False)
         self.button(settings,'View current simulation',self.view_current_simulation)
-        self.button(settings,'Export current live view',self.export_live)
+        self.button(settings,'Export full world PNG',self.export_live)
         settings_panel.refresh_wheel()
 
         self.run_banner = tk.StringVar(value='Choose an environment to preview.')
         self.run_banner_label = ttk.Label(view, textvariable=self.run_banner, style='ActiveRun.TLabel', wraplength=650)
         self.run_banner_label.pack(fill='x')
-        self.live_canvas = tk.Canvas(view,background='#101722',highlightthickness=0)
-        self.live_canvas.pack(fill='both',expand=True)
-        self.live_legend = ttk.Label(view,text=HSV_DISPLAY_LEGEND,wraplength=650)
-        self.live_legend.pack(fill='x')
+        self.live_viewer = WorldViewer(view, self)
+        self.live_viewer.pack(fill='both', expand=True)
+        self.live_canvas = self.live_viewer.canvas
+        self.live_legend = ttk.Label(view,text=CONTENT_DISPLAY_LEGEND,wraplength=650)
         view.bind('<Configure>', lambda e: self._set_wrap((self.run_banner_label, self.live_legend), max(240, e.width - 24)) if e.widget is view else None, add='+')
-        self.live_canvas.bind('<Configure>',lambda event:self.show_live(force=True))
         self.sync_run(source_label=self.loaded_label)
         self._environment_loaded = None
         for field in self.fields:
@@ -491,20 +497,23 @@ class Desktop:
         token = self.view_generation
         self.live_state = self.live_static_image = None
         self.live_origin = {}; self.frame_update = None
-        self.live_canvas.delete('all'); self.live_canvas.display_token = None
+        self.live_viewer.clear()
         self.run_banner.set(
             f"Saved simulation: {simulation_name(run)}"
         )
         if run['live_state'] is not None:
             path = run['live_state']
             def load_tensor():
-                import torch
-                return torch.load(path, map_location='cpu', weights_only=True)
+                from scripts.coralai_world_view import load_live_payload
+                return load_live_payload(path, run['execution_id'])
             def loaded(frame):
                 if token != self.view_generation: return
                 self.live_static_image = None
                 self.live_state = frame['state']
-                self.live_origin={'execution_id':run['execution_id'],'source':str(path)}
+                self.live_data = frame['_inspection']
+                self.live_origin={'execution_id':run['execution_id'],'source':str(path),
+                    'source_payload_sha256':frame['_source_sha256'],
+                    **{k:frame[k] for k in ('physics_contract','simulator_provenance','controller_signature_definition','controller_mapping_unavailable') if k in frame}}
                 self.frame_update = frame.get('completed_updates', run['completed_updates'])
                 self.frame_stamp = f"inspected:{run['execution_id']}:{self.frame_update}"
                 self.show_live(force=True)
@@ -519,7 +528,8 @@ class Desktop:
                 self.live_static_image = img
                 self.live_origin={'execution_id':run['execution_id'],'source':str(shot),'source_sha256':digest(shot),'operation':'copy recorded screenshot'}
                 self.frame_stamp = f"inspected_png:{run['execution_id']}"
-                self.paint(self.live_canvas, img, ('live-png', self.frame_stamp))
+                self.live_data = FrameData()
+                self.show_live(force=True)
                 self.live_legend.configure(text=f'Saved run screenshot: {shot.name}')
                 self.message.set('Saved simulation image loaded.')
             self.async_call(lambda: Image.open(shot).convert('RGB'), loaded_png)
@@ -566,6 +576,7 @@ class Desktop:
             if self.presets.exists('current'): self.presets.selection_set('current')
             effective = self.model.pending
         self.model.start(); self.frame_stamp = None; self.live_state = None; self.live_static_image = None
+        self.live_viewer.clear()
         self.view_kind = 'live'; self.view_generation += 1
         self._last_terminal_run = None
         self.run_banner.set(f"Starting simulation: {self.loaded_label} | seed {effective['seed']} | {effective['shape']} x {effective['shape']} | 0/{effective['steps']} updates")
@@ -580,14 +591,14 @@ class Desktop:
         self.view_kind = 'cleared'; self.view_generation += 1
         self.live_state = self.live_static_image = None
         self.live_origin = {}; self.frame_update = None
-        self.live_canvas.delete('all')
-        self.live_canvas.display_token = None
+        self.live_viewer.clear()
         self.live_legend.configure(text='')
         self.run_banner.set('View cleared')
 
     def view_current_simulation(self):
         self.view_kind = 'live'; self.view_generation += 1; self.frame_stamp = None
         self.live_state = self.live_static_image = None
+        self.live_viewer.clear()
         self.poll_workers()
 
     def save_config(self):
@@ -626,14 +637,13 @@ class Desktop:
         atlas_mode_combo.bind('<<ComboboxSelected>>', lambda _e: self.on_atlas_mode_change())
         self._scaled_combos.append(atlas_mode_combo)
         self.scoring = tk.BooleanVar(value=False)
-        self.atlas_canvas = tk.Canvas(right,background='#101722',highlightthickness=0)
-        self.atlas_canvas.pack(fill='both',expand=True)
-        self.atlas_canvas.bind('<Configure>',lambda event:self.redraw_preview())
+        self.atlas_viewer = WorldViewer(right, self)
+        self.atlas_viewer.pack(fill='both', expand=True)
+        self.atlas_canvas = self.atlas_viewer.canvas
         self.summary = tk.StringVar(); self.legend = tk.StringVar()
         self.summary_label = ttk.Label(right,textvariable=self.summary,wraplength=750)
         self.summary_label.pack(fill='x')
         self.legend_label = ttk.Label(right,textvariable=self.legend,wraplength=750)
-        self.legend_label.pack(fill='x')
         def _wrap_right(event):
             if event.widget is right:
                 self._set_wrap((self.summary_label, self.legend_label), max(240, event.width - 24))
@@ -693,6 +703,8 @@ class Desktop:
         if not selected or not selected[0].startswith('a'):return
         atlas=self.library.archives[int(selected[0][1:])]
         self.atlas=self.entry=None
+        self.atlas_viewer.clear()
+        self.image = None; self.preview_token = None
         self.thumb_photos.clear();self.entry_thumb_tokens.clear();self.thumb_inflight=self.thumb_rescan=False
         self.entries.delete(*self.entries.get_children())
         self.message.set('Loading world gallery...')
@@ -738,7 +750,7 @@ class Desktop:
     def _build_thumbnail_image(self, atlas, index, display_mode):
         entry=atlas.entries[index]
         if display_mode in {'hsv', 'minmax'} and atlas.backend=='original':
-            try:image,_=self.cache.get(('display',str(atlas.directory),entry.row,display_mode),lambda:derived_display(atlas,entry,mode=display_mode))
+            try:image,_=self.cache.get(('display',str(atlas.directory),entry.row,display_mode),lambda:derived_display(atlas,entry,mode='content' if display_mode=='hsv' else display_mode))
             except (ValueError,FileNotFoundError):image=entry.image()
         else:
             image=entry.image()
@@ -818,19 +830,32 @@ class Desktop:
         display_mode=Desktop._active_display_mode(self,atlas)
         self.message.set('Loading recorded scoring pixels.' if display_mode=='scoring' else f'Loading matching saved state for derived {display_mode.upper()} display.')
         def build():
-            if display_mode=='scoring':return entry.image(),None
-            try:return derived_display(atlas,entry,mode=display_mode)
-            except (ValueError,FileNotFoundError) as error:
-                return entry.image(),{'unavailable':str(error)}
+            image = entry.image()
+            if atlas.backend == 'original':
+                try:
+                    derived, provenance, data = derived_display(atlas, entry,
+                        mode='content' if display_mode=='hsv' else 'minmax', include_data=True)
+                    if display_mode=='scoring':
+                        provenance = provenance | {'renderer':'occupancy_binary_nearest_v1',
+                            'operation':'view recorded scoring image with matching saved state'}
+                        return image, provenance, data
+                    return derived, provenance, data
+                except (ValueError, FileNotFoundError) as error:
+                    return image, {'unavailable':str(error)}, FrameData()
+            return image, None, FrameData()
         def done(value):
             if generation!=self.preview_generation or self.closing:return
-            self.image,self.display_provenance=value;self.preview_token=(str(atlas.directory),entry.row,display_mode)
+            self.image,self.display_provenance,data=value
+            image_data, recorded_timing = image_only_metadata(atlas, entry)
+            if data.grid is None:data = image_data
+            self.preview_token=(str(atlas.directory),entry.row,display_mode)
             unavailable=(self.display_provenance or {}).get('unavailable')
-            derived_active=bool(self.display_provenance and not unavailable)
-            if derived_active:
-                self.legend.set(HSV_DISPLAY_LEGEND if display_mode=='hsv' else DISPLAY_LEGEND)
-            else:
-                self.legend.set(atlas.legend)
+            derived_active=bool(display_mode!='scoring' and self.display_provenance and not unavailable)
+            renderer = ((self.display_provenance or {}).get('renderer') if not unavailable else None)
+            if not renderer:
+                renderer = ('occupancy_binary_nearest_v1' if atlas.backend=='original' else
+                            'jax_recorded_rgb' if atlas.kind!='legacy' else 'unrecorded')
+            self.legend.set(world_legend(renderer, atlas.legend))
             config=entry.config or {}
             shape=config.get('shape','unrecorded');steps=config.get('steps','unrecorded')
             if atlas.kind=='jax':
@@ -839,13 +864,24 @@ class Desktop:
             kind_label=(f'derived {display_mode.upper()} preview {self.image.width} x {self.image.height} (scoring image 224 x 224)'
                         if derived_active else f'recorded image {self.image.width} x {self.image.height}')
             self.summary.set(f'{gallery_presentation(atlas)[1]} | {world_name(entry)} | {shape} cells, {steps} updates | {kind_label}')
-            self.message.set(unavailable or 'Saved result loaded. Load selected settings sets up a new trajectory.')
-            self.redraw_preview();self.update_details()
-        key=('display',str(atlas.directory),entry.row,display_mode)
-        self.async_call(lambda:self.cache.get(key,build),done)
+            provenance = deepcopy(entry.provenance) | recorded_timing | (self.display_provenance or {}) | {
+                'atlas':str(atlas.directory), 'entry_id':entry.identity, 'backend':atlas.backend,
+                'renderer':renderer, 'display_mode':'controller-content' if display_mode=='hsv' else display_mode}
+            if atlas.kind=='jax':
+                provenance['recorded_renderer_source_sha256'] = deepcopy(atlas.metadata.get('world_source_sha256',{}))
+            self.atlas_viewer.set_frame(WorldFrame(self.image, provenance, renderer, data, atlas.legend), self.preview_token)
+            self.message.set(unavailable or 'Saved result loaded. Run these settings prepares a new trajectory.')
+            self.update_details()
+        key=('inspectable-display',str(atlas.directory),entry.row,display_mode)
+        self.async_call(lambda:self.inspection_cache.get(key,build),done)
 
     def redraw_preview(self):
-        if self.image is not None:self.paint(self.atlas_canvas,self.image,self.preview_token)
+        if self.image is not None:
+            if self.preview_token=='study-gallery':
+                self.atlas_viewer.set_frame(WorldFrame(self.image,
+                    {'operation':'recorded contact sheet','source':str(self.model.catalog.atlas())},
+                    'unrecorded', recorded_legend='Recorded occupancy contact sheet; each tile is a separate result.'), self.preview_token)
+            else:self.atlas_viewer.schedule_draw()
 
     def paint(self, canvas, image, identity):
         size=(max(1,canvas.winfo_width()),max(1,canvas.winfo_height()))
@@ -886,13 +922,12 @@ class Desktop:
         if self.image is None or self.entry is None:raise ValueError('Select an individual saved entry first')
         expected=(str(self.atlas.directory),self.entry.row,self._active_display_mode(self.atlas))
         if self.preview_token!=expected:raise ValueError('Wait for the selected view to finish loading')
+        frame = self.atlas_viewer.frame
+        if frame is None:raise ValueError('Wait for the saved world to load')
+        image, provenance = frame.image, deepcopy(frame.provenance)
         path=self.exports.destinations.choose(self.root,name='selected_view.png')
-        if path is None:return
-        image,provenance,atlas,entry=self.image,self.display_provenance,self.atlas,self.entry
-        def work():
-            if provenance and 'unavailable' not in provenance:return export_display(image,provenance,path=path)
-            return atlas.export_png(entry.row,path=path)
-        self.exports.submit('Selected saved view PNG',path,work)
+        if path is not None:
+            self.exports.submit('Selected saved view PNG',path,lambda:export_display(image,provenance,path=path))
 
     def export_sheet(self):
         if self.atlas is None:raise ValueError('Choose a world gallery first')
@@ -904,7 +939,7 @@ class Desktop:
         tile=max(384, self.image.width if self.image is not None and atlas.backend=='jax' else 384)
         self.exports.submit('Contact sheet and individual PNGs',destination,
             lambda:export_contact_sheet(atlas,tile=tile,derived=derived,
-                display_mode=('hsv' if display_mode=='hsv' else 'minmax'),destination=destination))
+                display_mode=('content' if display_mode=='hsv' else 'minmax'),destination=destination))
 
     def render_highres_jax(self):
         if self.atlas is None or self.atlas.backend!='jax':
@@ -1279,41 +1314,47 @@ class Desktop:
         return 'rotation'
 
     def show_live(self, force=False):
+        from scripts.coralai_rendering import (render_rotation_rgb, render_content_hsv_rgb,
+            render_scoring_state, rgb_image, CONTENT_HSV_RGB, ROTATION_RGB, OCCUPANCY)
         if self.live_state is None:
             if self.live_static_image is not None:
-                self.paint(self.live_canvas, self.live_static_image, ('live-png', self.frame_stamp))
+                origin = deepcopy(getattr(self,'live_origin',{}))
+                renderer = origin.get('renderer','unrecorded')
+                data = self.live_data if renderer==FOOD_PREVIEW else FrameData()
+                self.live_viewer.set_frame(WorldFrame(self.live_static_image, origin, renderer, data),
+                                           ('live-png', self.frame_stamp))
             return
-        from scripts.coralai_rendering import (render_rotation_rgb, render_colony_hsv_rgb,
-                                               render_scoring_state, rgb_image)
         mode = self._live_mode()
         identity = ('live', self.frame_stamp, mode)
+        state, data = self.live_state, self.live_data
         if mode == 'scoring':
-            builder = lambda: rgb_image(render_scoring_state(self.live_state))
-            legend = 'Binary occupancy scoring: white occupied, black empty.'
+            builder = lambda: rgb_image(render_scoring_state(state))
+            renderer = OCCUPANCY
         elif mode == 'hsv':
-            builder = lambda: render_colony_hsv_rgb(self.live_state)
-            legend = HSV_DISPLAY_LEGEND
+            builder = lambda: render_content_hsv_rgb(state, data.mapping)
+            renderer = CONTENT_HSV_RGB
         else:
-            builder = lambda: render_rotation_rgb(self.live_state)
-            legend = 'R energy, G infrastructure, B rotation; per-channel max normalization.'
-        image = self.cache.get(identity, builder)
-        self.live_legend.configure(text=legend)
-        self.paint(self.live_canvas, image, identity)
+            builder = lambda: render_rotation_rgb(state)
+            renderer = ROTATION_RGB
+        provenance = deepcopy(getattr(self,'live_origin',{})) | {
+            'backend':'original', 'completed_updates':self.frame_update,
+            'renderer':renderer, 'display_mode':'controller-content' if mode=='hsv' else mode, 'operation':'display completed-update state'}
+        generation = self.view_generation
+        def done(image):
+            if (self.closing or generation!=self.view_generation or self.live_state is not state
+                    or self._live_mode()!=mode):return
+            self.live_legend.configure(text=world_legend(renderer))
+            self.live_viewer.set_frame(WorldFrame(image, provenance, renderer, data), identity)
+        self.async_call(lambda:self.cache.get(identity,builder),done)
 
     def export_live(self):
-        if self.live_state is None and self.live_static_image is None:raise ValueError('No saved live view is available')
-        path=self.exports.destinations.choose(self.root,name='live_view.png')
-        if path is None:return
-        mode,state,update=self._live_mode(),self.live_state,self.frame_update
-        origin=getattr(self,'live_origin',{})
-        identity=origin.get('execution_id', 'unavailable')
-        if self.live_static_image is not None:
-            image=self.live_static_image
-            label = 'Food environment preview PNG' if self.view_kind=='environment' else 'Saved run screenshot PNG'
-            self.exports.submit(label,path,lambda:export_display(image,origin,path=path))
-        else:
-            self.exports.submit('Saved live-state PNG',path,lambda:self.model.export_png(image=state,
-                scoring=(mode=='scoring'),frame_update=update,mode=mode,path=path,execution_id=identity))
+        frame = self.live_viewer.frame
+        if frame is None:raise ValueError('Load a world before exporting')
+        # Snapshot before the native dialog can service frame polling.
+        image, provenance = frame.image, deepcopy(frame.provenance)
+        path = self.exports.destinations.choose(self.root,name='world_full.png')
+        if path is not None:
+            self.exports.submit('Full viewed world PNG',path,lambda:export_display(image,provenance,path=path))
 
     def poll(self):
         started=time.perf_counter()
@@ -1408,18 +1449,22 @@ class Desktop:
         # Disk/state work only while a simulation is active or just finalized.
         if self.model.job and self.view_kind == 'live':
             path=self.model.job/'control/live_state.pt'
-            if path.exists() and path.stat().st_mtime_ns!=self.frame_stamp and not self.busy:
+            if path.exists() and path.stat().st_mtime_ns!=self.frame_stamp and not self.busy and time.monotonic()-getattr(self,'last_frame_read',0.)>=.25:
+                self.last_frame_read=time.monotonic()
                 self.busy=True;stamp=path.stat().st_mtime_ns;frame_job=self.model.job
                 view_token = self.view_generation
                 def read_frame():
-                    import torch
-                    return torch.load(path,map_location='cpu',weights_only=True)
+                    from scripts.coralai_world_view import load_live_payload
+                    return load_live_payload(path, frame_job.name)
                 def got_frame(frame):
                     self.busy=False
                     if self.model.job!=frame_job or self.view_kind!='live' or view_token!=self.view_generation:return
                     self.frame_stamp=stamp;self.live_static_image=None
                     self.live_state=frame['state'];self.frame_update=frame['completed_updates']
-                    self.live_origin={'execution_id':frame_job.name,'source':str(path)}
+                    self.live_data=frame['_inspection']
+                    self.live_origin={'execution_id':frame_job.name,'source':str(path),
+                        'source_payload_sha256':frame['_source_sha256'],
+                        **{k:frame[k] for k in ('physics_contract','simulator_provenance','controller_signature_definition','controller_mapping_unavailable') if k in frame}}
                     self.show_live()
                 future=self.pool.submit(read_frame)
                 # Reset busy even if a worker fails to read a frame.

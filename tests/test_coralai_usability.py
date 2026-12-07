@@ -136,10 +136,25 @@ class PolicyTests(unittest.TestCase):
             work=[];app.root=None;app._live_mode=lambda:'hsv'
             app.exports=NS(destinations=NS(choose=lambda *a,**k:Path(tmp)/'view.png'),
                            submit=lambda name,path,action:work.append(action))
-            app.model.export_png=Mock()
+            from scripts.coralai_world_view import WorldFrame
+            app.live_viewer=NS(frame=WorldFrame(Image.new('RGB',(8,8)),
+                {'execution_id':'saved-world','completed_updates':20},'fixture'))
             Desktop.export_live(app);work[0]()
-            self.assertEqual(app.model.export_png.call_args.kwargs['execution_id'],'saved-world')
-            self.assertEqual(app.model.export_png.call_args.kwargs['frame_update'],20)
+            metadata=__import__('json').loads((Path(tmp)/'view.json').read_text())
+            self.assertEqual(metadata['execution_id'],'saved-world')
+            self.assertEqual(metadata['completed_updates'],20)
+            from scripts.coralai_world_view import ViewTransform
+            from scripts.coralai_world_view_ui import WorldViewer
+            def viewport_dialog(*args, **kwargs):
+                Desktop.poll_workers(app)
+                return Path(tmp)/'viewport.png'
+            app.exports.destinations.choose=viewport_dialog
+            viewport=NS(frame=app.live_viewer.frame,transform=ViewTransform((8,8),(100,100)),app=app)
+            viewport.transform.fit()
+            WorldViewer.export(viewport);work[1]()
+            metadata=__import__('json').loads((Path(tmp)/'viewport.json').read_text())
+            self.assertEqual(metadata['execution_id'],'saved-world')
+            self.assertEqual(metadata['completed_updates'],20)
             from concurrent.futures import Future
             app.view_kind='live';app.frame_stamp=None;app.pool=Mock()
             app.pool.submit.return_value=Future()
