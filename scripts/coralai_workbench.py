@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import uuid
 from scripts.coralai_portability import resolve_interpreter
 from external.coralai.coralai.process_control import launch_owned, stop_owned, release_process
