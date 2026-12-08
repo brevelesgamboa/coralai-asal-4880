@@ -27,7 +27,7 @@ from external.coralai.experiments.coral_dev.food_design import environment_ident
 PHYSICS = "coral_dev_perimeter8_v1"
 BOUNDS = {"shift_interval": {"min": 10, "max": 60, "integer": True},
           "shift_cells": {"min": 1, "max": 8, "integer": True}}
-SOURCES = ("scripts/coralai_illuminate.py", "scripts/coralai_temporal.py",
+SOURCES = ("scripts/coralai_illuminate.py", "scripts/coralai_temporal.py", "scripts/coralai_portability.py",
            "scripts/coralai_environment_bundle.py", "scripts/coralai_food_designs.py", "scripts/coralai_workbench.py",
            "scripts/coralai_search.py", "scripts/coralai_rendering.py", "scripts/clip_scoring.py",
            "scripts/evaluate_survival.py", "scripts/analyze_food_movement.py",
@@ -111,7 +111,7 @@ def source_record(output):
     simulator = simulator_fingerprint()
     paths = [ROOT / name for name in SOURCES]
     paths += [ROOT / "external/coralai" / name for name in simulator["source_sha256"]]
-    sources = {str(path.relative_to(ROOT)): sha256(path) for path in paths}
+    sources = {path.relative_to(ROOT).as_posix(): sha256(path) for path in paths}
     for path in paths:
         destination = output / "source" / path.relative_to(ROOT)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -123,7 +123,7 @@ def source_record(output):
 
 
 def seal(output):
-    save_json(output / "manifest.json", {str(p.relative_to(output)): sha256(p)
+    save_json(output / "manifest.json", {p.relative_to(output).as_posix(): sha256(p)
         for p in sorted(output.rglob("*")) if p.is_file() and p.name != "manifest.json"})
 
 
@@ -179,7 +179,7 @@ def export_saved(output, destination):
 
 
 def raw_manifest(run):
-    return {str(p.relative_to(run)): sha256(p) for p in sorted(run.rglob("*")) if p.is_file()}
+    return {p.relative_to(run).as_posix(): sha256(p) for p in sorted(run.rglob("*")) if p.is_file()}
 
 
 def controller_record(run):
@@ -216,7 +216,9 @@ def execute_candidate(evaluator, config, output, raw, identity, parent_id, vecto
     shutil.copyfile(directory / "scoring_images" / f"update_{config['steps']:07d}.png", directory / "preview.png")
     save_json(directory / "run_meta.json", meta)
     save_json(directory / "initial_controller.json", controller_record(run))
-    save_json(directory / "raw_manifest.json", {"run": str(run), "sha256": raw_manifest(run)})
+    from scripts.coralai_portability import repository_relative
+    save_json(directory / "raw_manifest.json", {"run": str(run),
+        "run_relative_to_repository": repository_relative(run), "sha256": raw_manifest(run)})
     record = {"candidate_id": identity, "parent_id": parent_id, "config": effective,
               "optimizer_vector": vector, "duplicate_proposals_rejected": duplicates,
               "simulation_seed": config["seed"], "physics_contract": PHYSICS, "renderer": score["renderer"],
@@ -288,6 +290,7 @@ def search(args):
         "simulator": "original Torch/Taichi Coralai via headless_coral.py subprocess; not the JAX simulator",
         "physics_contract": PHYSICS, "renderer": renderer_metadata(OCCUPANCY, (48, 48)),
         "model": evaluator.model_identity, "source": source, "raw_directory": str(raw),
+        "raw_directory_relative": raw.relative_to(ROOT).as_posix(),
         "optimizer_seed": args.seed, "optimizer_rng": "NumPy default_rng; separate from simulation RNG",
         "simulation_seed": args.eval_seed, "simulation_seed_role": args.seed_role,
         "parameters": BOUNDS, "mutation_sigma_normalized": args.sigma,

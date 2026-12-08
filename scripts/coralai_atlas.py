@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import pickle
 import uuid
+from scripts.coralai_portability import resolve_interpreter
 
 import numpy as np
 from PIL import Image
@@ -13,7 +14,6 @@ from scripts.coralai_workbench import (ROOT, RAW, STUDY, ORIGINAL_ARCHIVE, Catal
                                        configuration, digest, read_json, atomic_json)
 
 JOBS = RAW / "atlas_jobs"
-INTERPRETER = ROOT / ".venv-novelty/bin/python"
 CLIP_REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
 CLIP_WEIGHT_SHA = "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c"
 CONFIRMATION = {610001,610002,610003}
@@ -289,14 +289,14 @@ def generation_command(spec,job,clip):
     job,clip=Path(job),Path(clip)
     common=['--seed',str(spec['optimizer_seed'])]
     if spec['backend']=='jax':
-        return [str(INTERPRETER),str(ROOT/'main_illuminate.py'),'--substrate','coralai',
+        return [resolve_interpreter(),str(ROOT/'main_illuminate.py'),'--substrate','coralai',
             '--substrate_config',str(ROOT/'configs/atlas_validation.json'),'--foundation_model','clip',
             '--clip_model_path',str(clip),'--offline','--eval_seed',str(spec['simulation_seed']),
             '--grid',str(spec['grid']),'--render_size',str(spec['render_size']),
             '--pop_size',str(spec['pop_size']),'--n_child',str(spec['n_child']),'--n_iters',str(spec['n_iters']),
             '--rollout_steps',str(spec['rollout_steps']),'--k_nbrs',str(min(2,spec['pop_size']-1)),
             '--record_selection','--save_dir',str(job/'archive'),'--progress_file',str(job/'progress.json'),*common]
-    return [str(INTERPRETER),'-m','scripts.coralai_illuminate','search',
+    return [resolve_interpreter(),'-m','scripts.coralai_illuminate','search',
         '--config',str(job/'config.json'),'--search-config',str(job/'search.json'),
         '--output-dir',str(job/'archive'),'--raw-dir',str(job/'raw'),
         '--eval-seed',str(spec['simulation_seed']),'--seed-role','development_smoke',

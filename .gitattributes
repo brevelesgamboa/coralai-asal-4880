@@ -3,4 +3,26 @@ results/week12/controller_lookup_fix/seed42_452f3b2_20261111/**/*.csv whitespace
 results/week12/asal_novelty_pilot/seed303_452f3b2_20261111/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
 # Preserve archived evidence bytes and recorded fingerprints across checkouts.
+results/** -text
 results/week14/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Active fingerprinted sources must have identical working bytes on Windows.
+# These rules do not renormalize existing files or historical snapshots.
+main_*.py text eol=lf
+asal_metrics.py text eol=lf
+rollout.py text eol=lf
+util.py text eol=lf
+scripts/*.py text eol=lf
+scripts/setup_novelty_env.sh text eol=lf
+substrates/*.py text eol=lf
+foundation_models/*.py text eol=lf
+external/coralai/coralai/**/*.py text eol=lf
+external/coralai/experiments/coral_dev/*.py text eol=lf
+external/coralai/experiments/coral_dev/*.config text eol=lf
+configs/*.json text eol=lf
+configs/asal_novelty_pilot/* text eol=lf
+configs/dynamic_energy_demo/*.json text eol=lf
+configs/shared_three_mode/*.json text eol=lf
+schemas/coralai*.json text eol=lf
+tests/test_coralai*.py text eol=lf
+launch_coralai.cmd text eol=crlf

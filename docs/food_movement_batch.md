@@ -29,6 +29,40 @@ For an explicitly requested new CPU environment, use Python 3.11, install `torch
 
 Shared maintenance code is limited to [analysis_stats.py](../scripts/analysis_stats.py) (average ranks and correlations) and [food_movement_records.py](../scripts/food_movement_records.py) (capture schedule and run identity). Old scorer imports continue to expose the shared correlation functions. The single-model `score_food_movement_batch_vision.py` CLI remains a compatibility wrapper; it is not a replacement for pinned follow-up scoring. Keep archived source copies, evidence, and compatibility CLIs even when newer workflows supersede them.
 
+### Windows CPU setup and acceptance
+
+**Windows preparation implemented; native testing pending.** Use Windows 11 x64 CPython 3.11 from the official installer, including Tcl/Tk, pip and the Python launcher. From PowerShell:
+
+```powershell
+Set-Location 'C:\path with spaces\coralai-asal-4880'
+py -3.11 -m scripts.setup_windows
+.\launch_coralai.cmd
+```
+
+Setup refuses an existing `.venv-novelty`. `--venv 'C:\fresh environment'` chooses another fresh directory; then set `$env:CORALAI_PYTHON = 'C:\fresh environment\Scripts\python.exe'` before launching. Workers normally use the running interpreter; this explicit override propagates to new jobs. Double-click `launch_coralai.cmd`, or invoke its full quoted path from another directory with PowerShell's `&` operator. The launcher changes to the repository, enables UTF-8 locally, and retains failure messages. No global configuration changes are required.
+
+Setup explicitly installs `torch==2.7.1+cpu`, the unchanged `configs/asal_novelty_pilot/requirements.lock.txt`, then vendored Coralai and PyTorch-NEAT with `--no-deps`. Coralai declares legacy `dask` and `noise` extras unused by these active paths; setup does not resolve them or change the scientific pins. A missing pinned Windows wheel fails visibly and retains the incomplete environment for inspection. Windows package installation has not been tested here.
+
+Browsing, designing, saved-image export and simulation need no CLIP download. Only when model-backed search is wanted, explicitly run:
+
+```powershell
+.\.venv-novelty\Scripts\python.exe -m scripts.setup_windows --download-only
+```
+
+This downloads only the six required CLIP assets at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268` into `.cache/atlas-hf/hub`, verifies the recorded weight hash, and starts no job. First-time setup also accepts `--download-clip`. Search workers retain offline loading and CPU defaults.
+
+Copied raw recordings can be supplied with `.\launch_coralai.cmd --data-root 'D:\Coral data'`; that root must mirror repository-relative locations such as `.cache/shared_three_mode_study_20261205/`. Existing absolute references are rebased only at known repository anchors. Recorded metadata and accessed captures remain hash checked. Compact recorded previews and measurements remain available without raw data. New relative manifest keys use `/`. Scoped LF attributes protect active source fingerprints; historical bytes and strict source checks stay intact. Generated temporal-search reproduction uses `python reproduce.py --repo REPOSITORY --output FRESH_DIRECTORY` with `reproduction.json`, after restoring its recorded source/runtime. This creates a new execution and promises no identical trajectory. Missing peak-memory telemetry is recorded as null.
+
+Native Windows acceptance remains open:
+
+1. Run setup in a checkout containing spaces and Unicode. Confirm CPU Torch, Tk imports, refusal to overwrite, and useful dependency failures. Model download remains optional.
+2. Run `.\.venv-novelty\Scripts\python.exe -m unittest tests.test_coralai_portability tests.test_process_liveness -v`. The Windows test must actually clean its disposable Job Object descendants. The Linux session test and unavailable local raw fixture can skip.
+3. Launch from another directory and by double-click. Physically type into seed/target fields; test focus, editing, clipboard, mode drafts, fonts, DPI scaling and scrolling.
+4. Browse saved galleries with raw data absent, then with an explicitly copied data root. Import/export an environment, compare saved captures, preview a saved export, Copy path and select it in real Explorer. Test spaces, Unicode, fallback errors and recent exports.
+5. Separately authorize a tiny CPU development run to accept Taichi compilation, Start/Pause/Resume/Stop, close/cancel descendant cleanup and interrupted status. No study, search, inference or GPU run is part of this preparation.
+
+Preparation verification: the full affected suite passed 192 checks with nine platform/display skips. Final launch/failure checks passed 29 checks with one native Windows skip. All 7,781 frozen manifest entries remain unchanged. These Linux checks use fixtures, saved data and mocked Windows APIs, with disposable sleeping process trees only. No packages or models were downloaded, and no simulations, searches or inference ran. Mocked Explorer calls and programmatic events do not establish physical desktop acceptance.
+
 ### Corrected direction contract
 
 `CoralDevExperiment.run_physics` now passes the eight perimeter offsets to exploration. Previously it passed the full nine-entry neighborhood, so forward at heading 0 selected the center and left could write heading 8. Headings 0..7 index `(1,0), (1,1), (0,1), (-1,1), (-1,0), (-1,-1), (0,-1), (1,-1)` in array `(x,y)` coordinates; forward/left/right select `h`, `(h-1)%8`, `(h+1)%8`, with grid wrapping. The center remains in the energy-flow neighborhood. Controller dimensions remain 24 inputs and 10 outputs. Independent live-caller fixtures are in [test_coralai_directions.py](../tests/test_coralai_directions.py).
@@ -45,7 +79,7 @@ Use the existing environment and one launcher from the repository root:
 .venv-novelty/bin/python -m scripts.coralai_gui
 ```
 
-Owner monitoring uses a shared non-destructive process query. Windows opens a limited-query handle and closes it after reading exit status; inaccessible owners are conservatively treated as alive. This does not establish Windows readiness: worker interpreter paths, process-group cancellation and descendant cleanup still need Windows preparation and native acceptance.
+Owner monitoring uses a shared non-destructive process query. Windows opens a limited-query handle and closes it after reading exit status; inaccessible owners are conservatively treated as alive. Windows workers wait for assignment to an owned kill-on-close Job Object before starting their command. Nested workers and descendants stay contained. Linux retains isolated sessions and verified process-group cleanup. Shutdown is bounded; incomplete jobs keep their status and logs.
 
 `run.py --workbench` opens native Tk controls around the existing original-Coralai worker and JAX/original atlas runners. Text size is centralized in `coralai_gui_fonts.py`, including named fonts, dialogs, menus, lists, logs, entries and row heights. This portable Tk cannot resolve the formerly hardcoded DejaVu family: every requested size fell back to a fixed 13-pixel font. The GUI now measures available families and selects scalable Liberation Sans on this host. Theme changes preserve the shared fonts, drafts and focus; the live Text size selector saves its preference under ignored GUI storage. Explicit `--ui-scale` overrides it. Initial window dimensions are logical pixels and follow Tk DPI; `--dpi-scale` optionally overrides pixels per point. Focused fields scroll into view; long status text can no longer hide the Text size selector. Native editing remains in Tk.
 
@@ -57,7 +91,7 @@ Recorded results retain their original physics, renderer and source identity. **
 
 In Create / search, choose a mode and edit its applicable fields, then Preview workload and explicitly Start search. Text-guided search alone shows the text target. Each mode preserves its draft, including incomplete edits; inactive fields do not block validation. Changes invalidate workload previews. The 128-world JAX gallery profile requires explicitly selecting JAX and retains the existing 1,728-evaluation, 864,000-update plan. Original text-guided search inherits simulation grid and duration; temporal novelty uses its 200-update sampling schedule, and original illumination requires 48x48 with 200 updates. Compatibility and movement bounds remain visible. Initialization is indeterminate until measured progress exists. Open world gallery or Run selected settings becomes available when compatible saved artifacts exist.
 
-Usability and shape-control verification: 150 fixture/saved-data checks passed in the shell; all 11 display-dependent checks passed separately through native Tk, including text events, sliders, stale callbacks, scaling, imports, comparison exports and mocked Start dispatch. Historical 400x400 geometry/capacity parity also passes. No simulator job, model inference or scientific search ran. All 7,781 frozen manifest entries verified unchanged. Physical keyboard use, manual visual acceptance and actual Fedora file-manager opening remain outstanding. Windows still needs interpreter/setup paths, process-tree cleanup, Unix-only memory helpers, Explorer support, portable source fingerprints and native Windows 11 acceptance.
+Usability and shape-control verification: 150 fixture/saved-data checks passed in the shell; all 11 display-dependent checks passed separately through native Tk, including text events, sliders, stale callbacks, scaling, imports, comparison exports and mocked Start dispatch. Historical 400x400 geometry/capacity parity also passes. No simulator job, model inference or scientific search ran. All 7,781 frozen manifest entries verified unchanged. Physical keyboard use, manual visual acceptance and actual Fedora file-manager opening remain outstanding. Windows preparation is described below; native acceptance remains pending.
 
 Raw executions and worker logs stay in fresh ignored `.cache/coralai_gui/` directories with effective settings, seed, execution identity and source/physics provenance. User-facing visual exports use the persistent destination described below. The export action writes a compact contact sheet plus individual saved or derived PNGs with IDs, row indices and attribution. Existing exported test4 contact sheet and nine derived original previews are under `.cache/coralai_gui/repair_verification_fb291db81a494d528c06bb891ef8c9e5/`.
 

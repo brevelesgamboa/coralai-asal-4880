@@ -153,7 +153,7 @@ def capture_sources(output, protocol_path):
     p = read_json(protocol_path)
     extras = [ROOT / name for name in EXTRA_SOURCES] + [protocol_path, ROOT / p["confirmation_seed_audit"]["path"]]
     for source in extras:
-        name = str(source.relative_to(ROOT))
+        name = source.relative_to(ROOT).as_posix()
         record["source_sha256"][name] = sha256(source)
         target = output / "source" / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -222,7 +222,7 @@ class SharedEvaluations:
             "cache_key": key, "contract_sha256": canonical_hash(self.contract), "physics_contract": PHYSICS,
             "renderer": OCCUPANCY, "supervised_loss": text_loss, "temporal_loss": score["loss_oe"],
             "descriptor": z[-1].tolist(), "measurements": ecosystem_measurements(score["run"], score["measurements"]),
-            "artifacts": str(directory.relative_to(self.output)), "raw_run": score["run"],
+            "artifacts": directory.relative_to(self.output).as_posix(), "raw_run": score["run"],
             "simulation_seconds": score["simulation_seconds"], "scoring_seconds": score["scoring_seconds"],
             "total_seconds": time.perf_counter() - started, "reexecution_of": reexecution_of}
         save_json(directory / "shared_scores.json", result)
@@ -356,7 +356,7 @@ def verify_evidence(output, *, live_sources=False):
         evaluations[identity] = evaluation
     all_records = []
     for path in (output / "candidates").glob("*.json"):
-        require(str(path.relative_to(output)) in manifest, "Candidate is absent from manifest")
+        require(path.relative_to(output).as_posix() in manifest, "Candidate is absent from manifest")
         record = read_json(path)
         require(record["contract_sha256"] == canonical_hash(contract), "Candidate contract differs")
         per_seed = [evaluations[i] for i in record["evaluation_ids"]]
@@ -464,7 +464,8 @@ def run_protocol(args):
     elapsed = time.perf_counter() - started
     save_json(output / "meta.json", {"protocol_id": p["protocol_id"], "protocol_sha256": canonical_hash(p), "profile": profile,
         "physics_contract": PHYSICS, "renderer": OCCUPANCY, "model": service.evaluator.model_identity, "source": source,
-        "raw_directory": str(raw), "proposals": len(candidates), "simulator_executions": service.attempts,
+        "raw_directory": str(raw), "raw_directory_relative": raw.relative_to(ROOT).as_posix(),
+        "proposals": len(candidates), "simulator_executions": service.attempts,
         "cache_hits": sum(r["cache_hit"] for r in service.requests), "evaluation_requests": len(service.requests),
         "simulation_seeds_executed": sorted({e["simulation_seed"] for e in service.evaluations}), "confirmation_executions": 0,
         "wall_seconds": elapsed, "simulation_seconds": sum(e["simulation_seconds"] for e in service.evaluations),

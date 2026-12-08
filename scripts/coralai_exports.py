@@ -3,6 +3,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from pathlib import Path
 import shutil
+import os
 import subprocess
 import tkinter as tk
 from tkinter import ttk, filedialog
@@ -61,16 +62,26 @@ def verify_result(description, path, main_image=None):
     with Image.open(image) as im:im.verify()
     manifest_path=(path/'workbench_export.json') if path.is_dir() else path.with_suffix('.export.json')
     atomic_json(manifest_path,{'description':description,'verified_at':datetime.now(timezone.utc).isoformat(),
-        'main_image':str(image),'files':{str(f.relative_to(path) if path.is_dir() else f.name):digest(f) for f in files},
+        'main_image':str(image),'files':{f.relative_to(path).as_posix() if path.is_dir() else f.name:digest(f) for f in files},
         'operation':'Verify existing exported files; no simulation or model inference',
-        'export_source_sha256':{str(p.relative_to(ROOT)):digest(p) for p in [Path(__file__),ROOT/'scripts/coralai_rendering.py',ROOT/'scripts/coralai_gui_display.py']}})
+        'export_source_sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in [Path(__file__),ROOT/'scripts/coralai_rendering.py',ROOT/'scripts/coralai_gui_display.py']}})
     return Result(description,str(path),str(image),str(manifest_path))
 
 
-def show_in_folder(path, run=subprocess.run, which=shutil.which):
-    """Fedora file selection over FileManager1, then folder open as fallback."""
+def show_in_folder(path, run=subprocess.run, which=shutil.which, platform=None):
+    """Select with Explorer or Fedora FileManager1, then open the parent folder."""
     path=Path(path).resolve()
     errors=[]
+    if (platform or os.name)=='nt':
+        explorer = str(Path(os.environ.get('WINDIR',r'C:\Windows'))/'explorer.exe')
+        commands = [[explorer,'/select,',str(path)], [explorer,str(path.parent)]] if path.is_file() else [[explorer,str(path)]]
+        for command in commands:
+            try:
+                result=run(command,check=False,capture_output=True,text=True,timeout=10)
+                if result.returncode==0:return
+                errors.append(result.stderr.strip())
+            except (OSError,subprocess.SubprocessError) as error:errors.append(str(error))
+        raise ValueError('Could not open Explorer. Use the visible path or Copy path. '+'; '.join(errors))
     if path.is_file() and which('gdbus'):
         try:
             # D-Bus expects a GVariant string array. Single quotes are URI escaped.

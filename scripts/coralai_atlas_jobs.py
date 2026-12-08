@@ -12,10 +12,12 @@ import sys
 import time
 import uuid
 
-from scripts.coralai_atlas import (ROOT,JOBS,INTERPRETER,CLIP_WEIGHT_SHA,Atlas,validate_budget,
+from scripts.coralai_atlas import (ROOT,JOBS,CLIP_WEIGHT_SHA,Atlas,validate_budget,
     cached_clip,generation_command)
 from scripts.coralai_workbench import Catalog,read_json,atomic_json,digest
 from external.coralai.coralai.process_liveness import owner_alive
+from external.coralai.coralai.process_control import launch_owned, stop_owned, release_process
+from scripts.coralai_portability import resolve_interpreter
 
 TERMINAL={'completed','interrupted','failed'}
 
@@ -44,7 +46,7 @@ def action_command(plan,job,clip):
         if atlas.backend!='jax' or not caps['saved_export']:
             raise ValueError(caps.get('reason') or 'High-resolution JAX rendering requires a verified identified JAX archive')
         render_size=int(plan.get('render_size',512))
-        command=[str(INTERPRETER),str(ROOT/'illumination_results/res.py'),'--run_dir',str(source),
+        command=[resolve_interpreter(),str(ROOT/'illumination_results/res.py'),'--run_dir',str(source),
                  '--render_size',str(render_size),'--output_dir',str(plan.get('output_dir',job/'highres'))]
         if plan.get('entry_id') is not None:
             command.extend(['--candidate_ids',str(plan['entry_id'])])
@@ -56,12 +58,12 @@ def action_command(plan,job,clip):
         # copy, retaining the original source, metadata and hashes unchanged.
         target=Path(plan.get('output_dir',job/'archive'))
         shutil.copytree(source,target)
-        command=[str(INTERPRETER),str(ROOT/'illumination_results/res.py'),'--run_dir',str(target),'--offline']
+        command=[resolve_interpreter(),str(ROOT/'illumination_results/res.py'),'--run_dir',str(target),'--offline']
         if operation=='reexecute':
             command.extend(['--candidate_ids',str(plan['entry_id'])])
             if clip:command.extend(['--clip_model_path',str(clip)])
         return command
-    command=[str(INTERPRETER),'-m','scripts.coralai_illuminate',
+    command=[resolve_interpreter(),'-m','scripts.coralai_illuminate',
              'reexecute' if operation=='reexecute' else 'export',
              '--run-dir',str(source),'--output-dir',str(plan.get('output_dir',job/('reexecution' if operation=='reexecute' else 'export')))]
     if operation=='reexecute':command.extend(['--candidate-id',str(plan['entry_id']),'--raw-dir',str(job/'raw')])
@@ -120,17 +122,8 @@ def actual_progress(job,plan):
 
 
 def stop_group(process,timeout=5):
-    """Terminate the CLI and its simulator children, then reap the direct child."""
-    try:os.killpg(process.pid,signal.SIGTERM)
-    except ProcessLookupError:pass
-    try:process.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        try:os.killpg(process.pid,signal.SIGKILL)
-        except ProcessLookupError:pass
-        process.wait(timeout=5)
-    # The leader can exit before a descendant. Ensure no group member survives.
-    try:os.killpg(process.pid,signal.SIGKILL)
-    except ProcessLookupError:pass
+    """Compatibility name for shared owned-worker containment."""
+    stop_owned(process,timeout)
 
 
 def prepare_inputs(plan,job):
@@ -185,7 +178,7 @@ def worker(job):
         atomic_json(job/'command.json',{'argv':command,'cwd':str(ROOT),'clip_snapshot':str(clip) if clip else None,
             'environment':{k:os.environ.get(k) for k in ['JAX_PLATFORMS','HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','OMP_NUM_THREADS']}})
         with (job/'backend.log').open('w') as log:
-            process=subprocess.Popen(command,cwd=ROOT,env=os.environ.copy(),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            process=launch_owned(command,popen=subprocess.Popen,cwd=ROOT,env=os.environ.copy(),stdout=log,stderr=subprocess.STDOUT)
             while process.poll() is None:
                 if (job/'cancel.json').exists():interrupted=True
                 if not owner_alive(plan.get('owner_pid')):interrupted=True
@@ -195,6 +188,7 @@ def worker(job):
                     break
                 publish('running',backend_pid=process.pid,**actual_progress(job,plan))
                 time.sleep(.15)
+            release_process(process)
         # A cancellation arriving after successful completion does not turn a
         # completed archive into an interrupted result.
         status='completed' if process.returncode==0 else ('interrupted' if interrupted else 'failed')
@@ -214,6 +208,8 @@ def worker(job):
     except Exception as error:
         if process and process.poll() is None:stop_group(process)
         publish('interrupted' if interrupted else 'failed',error=str(error),partial=True)
+    finally:
+        if process is not None:release_process(process)
 
 
 class AtlasJobs:
@@ -261,6 +257,7 @@ class AtlasJobs:
             atomic_json(path,result)
         if exited and self.log:
             self.log.close();self.log=None
+        if exited and self.process is not None:release_process(self.process)
         return result
 
     def start(self,spec=None,*,atlas=None,entry=None,operation='generate',output_dir=None):
@@ -320,7 +317,8 @@ class AtlasJobs:
                         ['scripts/coralai_atlas_jobs.py','scripts/coralai_atlas.py','scripts/coralai_desktop.py',
                          'scripts/coralai_gui_controls.py','scripts/coralai_gui_search.py',
                          'scripts/coralai_environment_bundle.py','scripts/coralai_food_designs.py',
-                         'configs/coralai_gui_profiles.json']})
+                         'configs/coralai_gui_profiles.json','scripts/coralai_portability.py',
+                         'external/coralai/coralai/process_control.py']})
         atomic_json(self.job/'plan.json',plan)
         self.log=(self.job/'worker.log').open('w')
         environment=os.environ.copy()
@@ -328,8 +326,8 @@ class AtlasJobs:
                            XLA_PYTHON_CLIENT_PREALLOCATE='false',PYTHONUNBUFFERED='1',
                            MALLOC_TRIM_THRESHOLD_='131072')
         try:
-            self.process=self.popen([str(INTERPRETER),'-m','scripts.coralai_atlas_jobs',str(self.job)],
-                cwd=ROOT,env=environment,stdout=self.log,stderr=subprocess.STDOUT,start_new_session=True)
+            self.process=launch_owned([resolve_interpreter(),'-m','scripts.coralai_atlas_jobs',str(self.job)],popen=self.popen,
+                cwd=ROOT,env=environment,stdout=self.log,stderr=subprocess.STDOUT)
         except OSError as error:
             self.process=None;self.log.close();self.log=None
             atomic_json(self.job/'status.json',{'status':'failed','error':str(error),'partial':True})
@@ -344,15 +342,7 @@ class AtlasJobs:
         if self.active:
             try:self.process.wait(timeout=15)
             except subprocess.TimeoutExpired:
-                # The wrapper's handler stops the separate backend process group.
-                self.process.terminate()
-                try:self.process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    status=self.status()
-                    if status.get('backend_pid'):
-                        try:os.killpg(status['backend_pid'],signal.SIGKILL)
-                        except ProcessLookupError:pass
-                    self.process.kill();self.process.wait(timeout=5)
+                stop_owned(self.process,timeout=5)
         return self.status()
 
 

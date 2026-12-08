@@ -120,7 +120,7 @@ def run(args):
     started = time.perf_counter()
     source = capture_sources(output, p_path)
     for path in (ROOT / "scripts/coralai_repeatability.py", plan_path):
-        name = str(path.relative_to(ROOT))
+        name = path.relative_to(ROOT).as_posix()
         source["source_sha256"][name] = sha256(path)
         target = output / "source" / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -148,7 +148,7 @@ def run(args):
             z = np.load(directory / "embeddings.npy")
             values = objectives(z, text)
             record.update(execution_id=f"{label}_r{repetition}", repetition=repetition, configuration=label,
-                raw_run=score["run"], scoring_directory=str(directory.relative_to(output)), objectives=values,
+                raw_run=score["run"], scoring_directory=directory.relative_to(output).as_posix(), objectives=values,
                 common_measurements=ecosystem_measurements(score["run"], score["measurements"]))
             save_json(directory / "execution.json", record)
             records.append(record)

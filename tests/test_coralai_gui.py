@@ -99,14 +99,13 @@ class GuiTests(unittest.TestCase):
         def launch(command, **kwargs):
             calls.append((command, kwargs))
             return process
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix='jax GUI path Zoë ') as tmp:
             model = Workbench(self.catalog, tmp, launch)
             self.assertEqual(model.status()['status'], 'ready')
             first = model.start(paused=True)
             command, kwargs = calls[0]
-            self.assertTrue(command[1].endswith('/experiments/coral_dev/headless_coral.py'))
+            self.assertEqual(Path(command[1]), ROOT/'external/coralai/experiments/coral_dev/headless_coral.py')
             self.assertIn('--interactive-control', command)
-            self.assertNotIn('jax', ' '.join(command))
             self.assertEqual(kwargs['cwd'], first)
             self.assertEqual(read_json(first/'control/request.json')['action'], 'pause')
             effective = deepcopy(model.effective)

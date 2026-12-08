@@ -308,6 +308,7 @@ class JobTests(unittest.TestCase):
             atomic_json(jobs.job/'plan.json',{'operation':'generate'})
             self.assertEqual(jobs.generated_archive,jobs.job/'archive')
 
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'Linux /proc process-group check')
     def test_cancel_terminates_real_dummy_descendants(self):
         # No simulator: exercise an actual CLI process group with a sleeping child.
         with tempfile.TemporaryDirectory() as tmp:

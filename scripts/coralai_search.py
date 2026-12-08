@@ -186,7 +186,7 @@ def validate_setup(config, settings):
 
 
 def provenance(output):
-    sources = [Path("main_opt.py"), Path("scripts/coralai_search.py"),
+    sources = [Path("main_opt.py"), Path("scripts/coralai_search.py"), Path("scripts/coralai_portability.py"),
                Path("scripts/coralai_environment_bundle.py"), Path("scripts/coralai_food_designs.py"),
                Path("scripts/coralai_workbench.py"), Path("external/coralai/coralai/provenance.py"),
                Path("external/coralai/experiments/coral_dev/food_design.py"),
@@ -200,7 +200,8 @@ def provenance(output):
               "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "versions": {name: version(name) for name in
                            ("jax", "jaxlib", "evosax", "flax", "transformers", "numpy", "pillow", "torch", "taichi")},
-              "source_sha256": {str(path): sha256(ROOT / path) for path in sources}}
+              "source_sha256": {path.as_posix(): sha256(ROOT / path) for path in sources},
+              "argv": [sys.executable, *sys.argv]}
     save_json(output / "execution.json", record)
     (output / "requirements-used.txt").write_text(subprocess.check_output(
         [sys.executable, "-m", "pip", "freeze"], text=True))

@@ -40,7 +40,7 @@ def simulator_fingerprint():
     if loaded is not None and Path(loaded.__file__).resolve() != CORALAI_ROOT / "coralai/evolver.py":
         raise ValueError("Controller source is not this repository's evolver.py")
     return {"schema_version": 1,
-            "source_sha256": {str(p.relative_to(CORALAI_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            "source_sha256": {p.relative_to(CORALAI_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in sorted(files)},
             "package_versions": {name: version(name) for name in ("torch", "taichi", "neat-python", "numpy")},
             "python_version": list(sys.version_info[:3])}

@@ -398,7 +398,7 @@ def analyze(args):
     for path in [Path(__file__).resolve(), ROOT / "scripts/score_entropy.py", SPEC]:
         destination = output / "source" / path.name
         shutil.copyfile(path, destination)
-        sources[str(path.relative_to(ROOT))] = sha(path)
+        sources[path.relative_to(ROOT).as_posix()] = sha(path)
     save(output / "provenance.json", {"analysis_id": spec["analysis_id"], "specification_sha256": SPEC_SHA256,
         "source_sha256": sources, "python": sys.version, "packages": {n: version(n) for n in ["numpy", "torch", "matplotlib"]},
         "operation": "Saved-data post-study secondary analysis; no simulation, model inference or new selection",
@@ -410,7 +410,7 @@ def analyze(args):
 
 
 def seal(output):
-    save(output / "manifest.json", {str(p.relative_to(output)): sha(p) for p in sorted(output.rglob("*")) if p.is_file() and p.name != "manifest.json"})
+    save(output / "manifest.json", {p.relative_to(output).as_posix(): sha(p) for p in sorted(output.rglob("*")) if p.is_file() and p.name != "manifest.json"})
 
 
 def resource_sensitivity(summary):

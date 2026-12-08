@@ -8,7 +8,6 @@ import io
 import json
 import os
 from pathlib import Path
-import resource
 import shutil
 import subprocess
 import sys
@@ -22,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.score_food_movement_followup_vision import read_json, save_json, sha256, write_csv, require
 from scripts.coralai_rendering import (render_rotation_rgb, render_genome_rgb, scoring_image,
     renderer_metadata, ROTATION_RGB, GENOME_RGB)
+from scripts.coralai_portability import peak_rss_mib
 
 FOLLOWUP = ROOT / 'results/week14/food_movement_followup'
 COHORTS = {'exploratory': (ROOT/'results/week14/food_movement_batch', FOLLOWUP/'original_vision_scoring'),
@@ -262,7 +262,7 @@ def score(output, model_name):
     write_csv(output/f'{model_name}_repeat_controls.csv',repeats,list(repeats[0]))
     save_json(output/f'{model_name}_execution.json',{'model':model_info,'prompt':protocol['prompt'],
         'versions':{p:version(p) for p in packages},'python':sys.executable,'batch_size':protocol['batch_sizes'][model_name],
-        'seconds':time.perf_counter()-started,'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        'seconds':time.perf_counter()-started,'peak_rss_kib':(rss*1024 if (rss:=peak_rss_mib()) is not None else None),
         'n_scores':4200,'repeat_scores':len(repeats),'repeat_max_abs_difference':max(r['abs_difference'] for r in repeats),
         'protocol_sha256':sha256(output/'protocol.json'),'mappings_sha256':sha256(output/'mappings.json'),
         'frames_sha256':sha256(output/'frames.json'),'script_sha256':sha256(Path(__file__))})

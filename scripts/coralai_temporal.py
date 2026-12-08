@@ -375,7 +375,7 @@ def make_artifacts(output, configs, scores, selected_directory):
 
 def provenance(args, output, starting_hashes):
     sources = ["main_opt.py", "asal_metrics.py", "scripts/coralai_temporal.py", "scripts/clip_scoring.py", "scripts/coralai_search.py", "scripts/evaluate_survival.py", "scripts/score_entropy.py", "substrates/coralai.py", "foundation_models/clip.py", "scripts/setup_novelty_env.sh", "tests/test_coralai_temporal.py", "schemas/coralai_temporal_search.schema.json", "configs/asal_novelty_pilot/search.json", "configs/asal_novelty_pilot/requirements.lock.txt", "configs/dynamic_energy_demo/fixed.json", "configs/dynamic_energy_demo/dynamic.json", "external/coralai/experiments/coral_dev/environments.py", "external/coralai/experiments/coral_dev/experiment.py", "external/coralai/experiments/coral_dev/headless_coral.py"]
-    sources += ['scripts/coralai_environment_bundle.py','scripts/coralai_food_designs.py','scripts/coralai_workbench.py',
+    sources += ['scripts/coralai_portability.py','scripts/coralai_environment_bundle.py','scripts/coralai_food_designs.py','scripts/coralai_workbench.py',
                 'external/coralai/coralai/provenance.py','external/coralai/experiments/coral_dev/food_design.py']
     hashes = {}
     for relative in sources:
@@ -388,16 +388,10 @@ def provenance(args, output, starting_hashes):
     (output / "working-tree.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary", "HEAD"], cwd=ROOT))
     environment = {key: os.environ.get(key) for key in ("JAX_PLATFORMS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "TI_CPU_MAX_NUM_THREADS", "TI_OFFLINE_CACHE_FILE_PATH", "MPLCONFIGDIR", "HF_HUB_OFFLINE")}
     save_json(output / "execution.json", {"source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "branch": subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip(), "command": shlex.join([sys.executable, *sys.argv]), "environment": environment, "python": sys.version, "versions": {p: version(p) for p in ("torch", "taichi", "neat-python", "numpy", "Pillow", "jax", "jaxlib", "evosax", "flax", "transformers", "matplotlib", "jsonschema")}, "source_sha256": hashes, "protected_starting_files_sha256": starting_hashes,
-        "restore": "Checkout source_commit, apply working-tree.patch and overlay source/. Run setup_novelty_env.sh, then reproduce.sh with a fresh output directory. Cached references require a matching content/config/scoring/sampling manifest; --coralai_fresh_references explicitly re-evaluates both baselines. CPU scheduling can cause small floating-point variation."})
+        "restore": "Restore source_commit, working-tree.patch and source/. Set up the CPU environment for your platform, then use python reproduce.py --repo REPOSITORY --output FRESH_DIRECTORY. reproduction.json records portable argv. Cached references require matching content/config/scoring/sampling manifests. Parallel numerical execution can change trajectories."})
     (output / "requirements-used.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True))
-    argv = sys.argv[1:]
-    argv = argv[:]
-    argv[argv.index("--save_dir") + 1] = "__FRESH_OUTPUT__"
-    command = shlex.join([str(ROOT / ".venv-novelty/bin/python"), "main_opt.py", *argv]).replace("__FRESH_OUTPUT__", '"${1:?Pass a fresh output directory}"')
-    lines = ["#!/bin/sh", "set -eu", "cd " + shlex.quote(str(ROOT))]
-    lines += ["export " + key + "=" + shlex.quote(value) for key, value in environment.items() if value is not None]
-    lines.append(command)
-    (output / "reproduce.sh").write_text("\n".join(lines) + "\n")
+    from scripts.coralai_portability import write_reproduction
+    write_reproduction(output, ['main_opt.py', *sys.argv[1:]], environment)
 
 
 def run_search(args):
@@ -410,7 +404,7 @@ def run_search(args):
     config, settings = read_json(args.coralai_config), read_json(args.coralai_search_config)
     validate_setup(config, settings)
     require(args.time_sampling == len(settings["sampled_updates"]), "time_sampling must match sampled_updates")
-    protected = {str(p.relative_to(ROOT)): sha256(p) for p in (ROOT / "scripts/coralai_search.py", ROOT / "configs/coralai_supervised.search.json")}
+    protected = {p.relative_to(ROOT).as_posix(): sha256(p) for p in (ROOT / "scripts/coralai_search.py", ROOT / "configs/coralai_supervised.search.json")}
     output = Path(args.save_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)
     config = snapshot_environment(config, output / 'environment')

@@ -119,7 +119,7 @@ def run_search(args):
     validate_setup(config, settings)
     require(args.time_sampling == len(settings["sampled_updates"]), "time_sampling must match sampled_updates")
     seeds, penalty = plan["search_seeds"], plan["spread_penalty"]
-    protected = {str(p.relative_to(ROOT)): sha256(p) for p in (ROOT / "scripts/coralai_search.py", ROOT / "scripts/coralai_temporal.py",
+    protected = {p.relative_to(ROOT).as_posix(): sha256(p) for p in (ROOT / "scripts/coralai_search.py", ROOT / "scripts/coralai_temporal.py",
                                                                ROOT / "configs/coralai_supervised.search.json")}
     output = Path(args.save_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)

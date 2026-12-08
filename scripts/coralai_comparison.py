@@ -21,6 +21,7 @@ from scripts.coralai_gui_display import DISPLAY_LEGEND, HSV_DISPLAY_LEGEND
 from scripts.coralai_secondary import (SPEC, SPEC_SHA256, resource_entropy, registry,
     controller_counts, sampled_persistence, MappingUnavailable)
 from scripts.score_entropy import score_checkpoint
+from scripts.coralai_portability import resolve_recorded
 
 MODES = {'hsv': (COLONY_HSV_RGB, HSV_DISPLAY_LEGEND+' Local-ID hues do not identify the same controller contents across executions.'),
          'minmax': (GENOME_RGB, DISPLAY_LEGEND+' Per-frame normalization is not a shared numeric color scale; ID colors do not establish shared contents.'),
@@ -158,14 +159,22 @@ class Library:
     def recorded(self, folder, base, identity, roles, prefix):
         if base not in self.manifests:self.manifests[base]=read_json(base/'manifest.json')
         manifest = self.manifests[base]
-        prefix_path=str(folder.relative_to(base))+'/'
+        prefix_path=folder.relative_to(base).as_posix()+'/'
         expected = {str((base/p).resolve()): h for p,h in manifest.items() if p.startswith(prefix_path)}
         def checked_json(path):
             if digest(path) != expected[str(path.resolve())]:
                 raise ValueError(f'Recorded input changed: {path}')
             return read_json(path)
         raw = checked_json(folder/'raw_manifest.json')
-        run = Path(raw['run']).resolve()
+        # Verify the execution identity eagerly, then verify large captures on
+        # access through Execution.checked. Compact previews need no raw data.
+        identity_hashes = {p:h for p,h in raw['sha256'].items() if p in {'meta.json', 'config.json'}}
+        raw_unavailable = None
+        try:
+            run = resolve_recorded(raw['run'], relative=raw.get('run_relative_to_repository'), hashes=identity_hashes)
+        except FileNotFoundError as error:
+            raw_unavailable = str(error)
+            run = ROOT/'.cache/unavailable_recorded_data'/f'{prefix}_{identity}'
         expected.update({str((run/p).resolve()):h for p,h in raw['sha256'].items()})
         meta = checked_json(folder/'run_meta.json')
         config = checked_json(folder/'effective_config.json')
@@ -178,6 +187,7 @@ class Library:
         record = Execution(f'{prefix}:{identity}', f"{title} | {shared.get('phase','smoke')} execution {identity} | seed {seed} | r{replicate if replicate is not None else '?'}",
             run, meta, config, folder, expected, roles=roles, execution_id=identity,
             replicate=replicate, phase=shared.get('phase','smoke'))
+        if raw_unavailable:record.unavailable.append(raw_unavailable)
         for path in [base/'manifest.json', folder/'raw_manifest.json', folder/'run_meta.json', folder/'effective_config.json']:
             record.checked(path)
         score = record.json(folder/'scores.json')
@@ -235,7 +245,9 @@ class Library:
         path = checkpoint/'population.pkl'
         if not path.is_file():return None
         # Discovery supplies only repository-owned study/workbench native files.
-        if not record.run.is_relative_to(ROOT):
+        from os import environ
+        data_root = environ.get('CORALAI_DATA_ROOT')
+        if not record.run.is_relative_to(ROOT) and not (data_root and record.run.is_relative_to(Path(data_root).resolve())):
             raise ValueError('Controller registries require repository-owned recordings')
         try:
             with record.checked(path).open('rb') as stream:
@@ -440,6 +452,6 @@ def export_comparison(images, data, destination):
     atomic_json(destination/'manifest.json',{'schema_version':1,'operation':data['operation'],
         'inputs':data['inputs'],'frames':data['frames'],'display_mode':data['display_mode'],
         'renderer':data['renderer'],'renderer_source_sha256':data['renderer_source_sha256'],'definitions':data['definitions'],'source_identities':data['sources'],
-        'implementation_sha256':{str(Path(__file__).relative_to(ROOT)):digest(__file__)},
+        'implementation_sha256':{Path(__file__).relative_to(ROOT).as_posix():digest(__file__)},
         'files':{name:digest(destination/name) for name in ['comparison.png','comparison.json']}})
     return destination

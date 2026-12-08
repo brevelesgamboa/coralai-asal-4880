@@ -201,11 +201,11 @@ class ReplicatedEvaluations:
                 "renderer": OCCUPANCY, "model_identity": self.evaluator.model_identity,
                 "supervised_loss": text_loss, "temporal_loss": score["loss_oe"], "descriptor": z[-1].tolist(),
                 "measurements": shared.ecosystem_measurements(score["run"], score["measurements"]),
-                "artifacts": str(directory.relative_to(self.output)), "raw_run": score["run"],
+                "artifacts": directory.relative_to(self.output).as_posix(), "raw_run": score["run"],
                 "simulation_seconds": score["simulation_seconds"], "scoring_seconds": score["scoring_seconds"],
                 "total_seconds": time.perf_counter() - started}
             save_json(directory / "shared_scores.json", result)
-            save_json(directory / "completion_manifest.json", {str(f.relative_to(directory)): sha256(f)
+            save_json(directory / "completion_manifest.json", {f.relative_to(directory).as_posix(): sha256(f)
                 for f in sorted(directory.rglob("*")) if f.is_file() and f.name != "completion_manifest.json"})
             self.evaluations.append(result)
             self.cache[key] = result
@@ -287,7 +287,7 @@ def freeze_confirmation(service, selections, selected, references):
     path = service.output / "confirmation_gate.json"
     configs = {f"confirm_{r['logical_id']}": effective_configuration(with_seed(r["config"], 303))
                for r in list(references.values()) + [r for group in selected.values() for r in group]}
-    frozen = {str(f.relative_to(service.output)): sha256(f) for f in sorted((service.output / "candidates").glob("*.json"))
+    frozen = {f.relative_to(service.output).as_posix(): sha256(f) for f in sorted((service.output / "candidates").glob("*.json"))
               if read_json(f)["phase"] == "training"}
     gate = {"selection_sha256": sha256(service.output / "selections.json"), "training_record_sha256": frozen,
         "allowed_configurations": configs, "training_execution_attempts": sum(a["phase"] == "training" for a in service.execution_attempts),
@@ -323,8 +323,8 @@ def export_records(output, records, evaluations):
                 destination = folder / f"{record['logical_id']}_s{seed}_r{replicate}.png"
                 shutil.copyfile(source, destination)
                 entries.append({"logical_id": record["logical_id"], "execution_id": identity, "simulation_seed": seed,
-                    "execution_replicate_id": replicate, "path": str(destination.relative_to(output)),
-                    "source": str(source.relative_to(output)), "sha256": sha256(destination)})
+                    "execution_replicate_id": replicate, "path": destination.relative_to(output).as_posix(),
+                    "source": source.relative_to(output).as_posix(), "sha256": sha256(destination)})
     # The first confirmation seed/replicate is a fixed display rule, never a selection.
     shown = [e for e in entries if e["simulation_seed"] == 610001 and e["execution_replicate_id"] == 0]
     gallery = Image.new("RGB", (224 * len(shown), 266), "#202020")
@@ -513,7 +513,8 @@ def run_study(args):
         shared.require_sources(source)
         service.ledger()
         save_json(output / "meta.json", {"protocol_id": ID, "protocol_sha256": shared.canonical_hash(p), "profile": "study",
-            "source": source, "plan": plan, "raw_directory": str(raw), "proposals": len(candidates),
+            "source": source, "plan": plan, "raw_directory": str(raw),
+            "raw_directory_relative": raw.relative_to(ROOT).as_posix(), "proposals": len(candidates),
             "distinct_proposed_configurations": len({shared.canonical_hash(r["config"]) for r in candidates}),
             "proposals_by_mode": {name: row["proposal_count"] for name, row in selections.items()},
             "simulator_executions": service.attempts, "cache_hits": sum(r["cache_hit"] for r in service.requests),

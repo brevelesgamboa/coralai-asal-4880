@@ -4,6 +4,7 @@ import uuid
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scripts.coralai_workbench import ROOT, RAW, read_json, digest, atomic_json
+from scripts.coralai_portability import image_font, resolve_recorded
 from scripts.coralai_rendering import (render_genome_rgb, render_colony_hsv_rgb, render_scoring_state,
     render_content_hsv_rgb, rgb_image, GENOME_RGB, COLONY_HSV_RGB, CONTENT_HSV_RGB)
 
@@ -20,10 +21,25 @@ def saved_run(atlas, entry):
     if atlas.kind == 'study':
         identity = entry.provenance['recorded_execution_id']
         run = ROOT / f'.cache/shared_three_mode_study_20261205/evaluations/candidates/{identity:06d}/run'
+        folder = atlas.directory / f'evaluations/candidates/{identity:06d}'
     else:
-        run = Path(atlas.metadata['raw_directory']) / f'candidates/{int(entry.identity):06d}/run'
+        raw = resolve_recorded(atlas.metadata['raw_directory'], relative=atlas.metadata.get('raw_directory_relative'))
+        run = raw / f'candidates/{int(entry.identity):06d}/run'
+        folder = atlas.directory / f'candidates/{int(entry.identity):06d}'
+    raw_manifest = folder/'raw_manifest.json'
+    manifest = read_json(atlas.directory/'manifest.json')
+    if digest(raw_manifest) != manifest[raw_manifest.relative_to(atlas.directory).as_posix()]:
+        raise ValueError('Recorded raw manifest hash mismatch')
+    recorded = read_json(raw_manifest)
+    identities = {p:h for p,h in recorded['sha256'].items() if p in {'meta.json', 'config.json'}}
+    run = resolve_recorded(recorded.get('run', run), relative=recorded.get('run_relative_to_repository'), hashes=identities)
     if not run.is_dir():
         raise ValueError('Matching raw state is unavailable; use the recorded scoring view')
+    update = read_json(run/'meta.json')['completed_steps']
+    checkpoint = f'checkpoint_{update:07d}/'
+    used = {p:h for p,h in recorded['sha256'].items() if p.startswith(checkpoint) or
+            p in {f'frame_states/resource_{update:07d}.pt', f'frame_states/resource_{update:07d}.npz'}}
+    resolve_recorded(run, hashes=used)
     return run
 
 
@@ -126,7 +142,7 @@ def export_contact_sheet(atlas, storage=RAW, tile=384, columns=8, derived=False,
     rows = max(1, (len(atlas.entries) + actual_cols - 1) // actual_cols)
     page = Image.new('RGB', (actual_cols * tile, rows * (tile + 32) + 72), '#101722')
     draw = ImageDraw.Draw(page)
-    font = ImageFont.truetype('DejaVuSans.ttf', 18)
+    font = image_font(18)
     derived_mode = bool(derived and atlas.backend == 'original')
     mode_label = (f'derived saved-state {display_mode} color (non-scoring)'
                   if derived_mode else 'saved pixels')

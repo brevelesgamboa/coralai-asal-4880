@@ -1,6 +1,7 @@
 """Explicit original-backend supervised plans, using the existing public CLI."""
 from copy import deepcopy
-from scripts.coralai_atlas import ROOT, INTERPRETER, CONFIRMATION
+from scripts.coralai_atlas import ROOT, CONFIRMATION
+from scripts.coralai_portability import resolve_interpreter
 from scripts.coralai_gui_controls import target
 from scripts.coralai_workbench import configuration, read_json
 
@@ -33,7 +34,7 @@ def supervised_plan(spec, prompt, pending):
 
 
 def supervised_command(plan,job):
-    return [str(INTERPRETER),str(ROOT/'main_opt.py'),'--substrate','coralai',
+    return [resolve_interpreter(),str(ROOT/'main_opt.py'),'--substrate','coralai',
             '--coralai_config',str(job/'config.json'),'--coralai_search_config',str(job/'search.json'),
             '--coralai_objective','supervised','--pop_size',str(plan['pop_size']),
             '--coralai_renderer','occupancy_binary_nearest_v1',
@@ -78,7 +79,7 @@ def temporal_plan(spec, pending, illumination=False):
 
 
 def temporal_command(plan,job):
-    return [str(INTERPRETER),str(ROOT/'main_opt.py'),'--substrate','coralai',
+    return [resolve_interpreter(),str(ROOT/'main_opt.py'),'--substrate','coralai',
             '--coralai_config',str(job/'config.json'),'--coralai_search_config',str(job/'search.json'),
             '--coralai_objective','temporal_novelty','--coralai_fresh_references',
             '--coef_prompt','0','--coef_oe','1','--time_sampling',str(len(plan['settings']['sampled_updates'])),

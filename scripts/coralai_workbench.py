@@ -11,6 +11,8 @@ import shutil
 import subprocess
 import sys
 import uuid
+from scripts.coralai_portability import resolve_interpreter
+from external.coralai.coralai.process_control import launch_owned, stop_owned, release_process
 
 ROOT = Path(__file__).resolve().parents[1]
 CORAL = ROOT / "external/coralai"
@@ -111,7 +113,7 @@ class Catalog:
         def add(label, logical, role):
             path = self.study / "candidates" / f"{logical}.json"
             self.presets.append(Preset(label, configuration(read_json(path)["config"]),
-                {"configuration_source": str(path.relative_to(ROOT)), "sha256": digest(path),
+                {"configuration_source": path.relative_to(ROOT).as_posix(), "sha256": digest(path),
                  "recorded_physics": self.contract["physics_contract"],
                  "recorded_source_revision": self.source_revision,
                  "recorded_scoring_renderer": self.contract["renderer"]["name"]}, logical, role))
@@ -137,7 +139,7 @@ class Catalog:
             path = ROOT / "results/week14" / directory / "analysis" / f"{stem}_seed42_config.json"
             meta = read_json(path.with_name(f"{stem}_seed42_meta.json"))
             self.presets.append(Preset(name + " (400x400)", configuration(read_json(path)),
-                {"configuration_source": str(path.relative_to(ROOT)), "sha256": digest(path),
+                {"configuration_source": path.relative_to(ROOT).as_posix(), "sha256": digest(path),
                  "recorded_physics": meta.get("physics_contract", "not recorded; see source fingerprint"),
                  "recorded_simulator_provenance": meta["simulator_provenance"],
                  "interpretation": "Historical food settings, new execution uses current corrected physics"}))
@@ -146,7 +148,7 @@ class Catalog:
             path = ORIGINAL_ARCHIVE / f"candidates/{candidate_id:06d}/candidate.json"
             self.presets.append(Preset(f"Original smoke archive {candidate_id:06d}",
                 configuration(read_json(path)["config"]),
-                {"configuration_source": str(path.relative_to(ROOT)), "sha256": digest(path),
+                {"configuration_source": path.relative_to(ROOT).as_posix(), "sha256": digest(path),
                  "recorded_physics": original["physics_contract"],
                  "recorded_source_revision": original["source"]["git_head"],
                  "recorded_scoring_renderer": original["renderer"]["name"]}, f"smoke:{candidate_id:06d}"))
@@ -186,7 +188,7 @@ class Catalog:
         path = base / ("export/gallery.png" if original else "export/confirmation_gallery.png")
         manifest = read_json(base / "manifest.json")
         # The atlas is an existing saved export, never regenerated in the GUI.
-        relative = str(path.relative_to(base))
+        relative = path.relative_to(base).as_posix()
         if original:
             # This historical gallery was exported after its study manifest.
             # Preserve that evidence; individual previews remain hash checked.
@@ -219,6 +221,7 @@ class Workbench:
             return {"status": "ready", "completed_updates": 0}
         path = self.job / "control/status.json"
         result = read_json(path) if path.exists() else {"status": "starting", "completed_updates": 0}
+        if self.process is None:return result
         exit_code = self.process.poll()
         if exit_code is not None and (result["status"] not in TERMINAL or
                                       (exit_code != 0 and result["status"] == "completed")):
@@ -238,6 +241,7 @@ class Workbench:
         if exit_code is not None and self._log is not None:
             self._log.close()
             self._log = None
+        if exit_code is not None:release_process(self.process)
         return result
 
     @property
@@ -265,7 +269,7 @@ class Workbench:
                     "owner_pid": os.getpid(),
                     "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     "preset_provenance": self.provenance,
-                    "interface_source_sha256": {str(p.relative_to(ROOT)): digest(p) for p in
+                    "interface_source_sha256": {p.relative_to(ROOT).as_posix(): digest(p) for p in
                         [Path(__file__), ROOT / "scripts/coralai_gui.py", CORAL / "experiments/coral_dev/workbench.py",
                          ROOT / "scripts/coralai_gui_controls.py", ROOT / "scripts/coralai_atlas.py",
                          ROOT / "scripts/coralai_atlas_jobs.py", ROOT / "scripts/coralai_desktop.py",
@@ -275,23 +279,26 @@ class Workbench:
                          ROOT / "scripts/coralai_gui_fonts.py", ROOT / "scripts/coralai_food_editor.py",
                          ROOT / "scripts/coralai_food_designs.py", ROOT / "scripts/coralai_comparison.py",
                          ROOT / "scripts/coralai_comparison_ui.py", ROOT / "scripts/coralai_exports.py",
-                         ROOT / "configs/coralai_gui_profiles.json"]},
+                         ROOT / "configs/coralai_gui_profiles.json", ROOT / "scripts/coralai_portability.py",
+                         CORAL / "coralai/process_control.py"]},
                     "reproducibility": "New simulation; parallel numerical execution can change trajectories"})
         self.stop_requested = False
         self.command("pause" if paused else "resume")
-        command = [sys.executable, str(CORAL / "experiments/coral_dev/headless_coral.py"),
+        command = [resolve_interpreter(), str(CORAL / "experiments/coral_dev/headless_coral.py"),
                    "--config", str(self.job / "config.json"), "--output-dir", str(self.job / "run"),
                    "--interactive-control", str(self.job / "control")]
         self._log = (self.job / "worker.log").open("w")
         environment = os.environ.copy()
         environment["PYTHONPATH"] = str(CORAL) + os.pathsep + environment.get("PYTHONPATH", "")
+        self.process = None
         try:
-            self.process = self.popen(command, cwd=self.job, env=environment,
+            self.process = launch_owned(command, popen=self.popen, cwd=self.job, env=environment,
                                       stdout=self._log, stderr=subprocess.STDOUT)
-        except Exception:
+        except Exception as error:
             self._log.close()
             self._log = None
-            atomic_json(self.job / "control/status.json", {"status": "failed", "completed_updates": 0})
+            atomic_json(self.job / "control/status.json", {"status": "failed", "completed_updates": 0,
+                "error": str(error), "detail": "Worker launch failed; inputs and worker.log were retained"})
             raise
         return self.job
 
@@ -316,12 +323,7 @@ class Workbench:
             try:
                 self.process.wait(timeout=30)
             except subprocess.TimeoutExpired:
-                self.process.terminate()
-                try:
-                    self.process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    self.process.kill()
-                    self.process.wait(timeout=5)
+                stop_owned(self.process, timeout=5)
         return self.status()
 
     def export_png(self, image=None, recorded=None, scoring=False, frame_update=None, mode=None, path=None, execution_id=None):

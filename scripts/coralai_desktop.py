@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import time
 import tkinter as tk
@@ -1506,11 +1507,15 @@ class Desktop:
 def main():
     parser=argparse.ArgumentParser(description='Coralai native desktop workbench')
     parser.add_argument('--config',type=Path)
+    parser.add_argument('--data-root',type=Path,help='Copied data root mirroring repository-relative .cache/results locations')
     parser.add_argument('--window-size',type=int,nargs=2,default=(1440,900))
     parser.add_argument('--ui-scale',type=float,default=None,help='Optional UI font scale multiplier (0.75..2.0); auto-detected otherwise')
     parser.add_argument('--dpi-scale',type=float,help='Optional Tk pixel/point scaling override; platform default otherwise')
     parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food','compare'],default='run')
     args=parser.parse_args()
+    if args.data_root:
+        if not args.data_root.is_dir():parser.error('Data root must be an existing directory')
+        os.environ['CORALAI_DATA_ROOT']=str(args.data_root.resolve())
     if args.ui_scale is not None and not .75<=args.ui_scale<=2:parser.error('UI scale must be 0.75..2')
     if args.dpi_scale is not None and not .5<=args.dpi_scale<=4:parser.error('Tk scaling must be 0.5..4 pixels per point')
     try:root=tk.Tk()

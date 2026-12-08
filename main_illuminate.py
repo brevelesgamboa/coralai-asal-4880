@@ -9,7 +9,7 @@ import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
-import resource
+from scripts.coralai_portability import peak_rss_mib
 import subprocess
 import sys
 import time
@@ -451,7 +451,7 @@ def main(args):
             save_archive(output, pop, substrate, metadata, history, traces)
     metadata.update(status='complete', completed_iterations=args.n_iters,
         evaluated_candidates=args.pop_size+args.n_iters*args.n_child, iteration_seconds=iteration_seconds,
-        elapsed_seconds=time.perf_counter()-started, peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024)
+        elapsed_seconds=time.perf_counter()-started, peak_rss_mib=peak_rss_mib())
     archive = save_archive(output, pop, substrate, metadata, history, traces)
     mapping = export_gallery(output, metadata, archive)
     metadata['counts'] = mapping['counts']
