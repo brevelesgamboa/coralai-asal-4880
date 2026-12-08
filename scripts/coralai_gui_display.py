@@ -2,7 +2,7 @@
 from pathlib import Path
 import uuid
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scripts.coralai_workbench import ROOT, RAW, read_json, digest, atomic_json
 from scripts.coralai_portability import image_font, resolve_recorded
 from scripts.coralai_rendering import (render_genome_rgb, render_colony_hsv_rgb, render_scoring_state,
