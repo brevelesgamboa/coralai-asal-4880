@@ -62,6 +62,7 @@ def protect_draft(parent, name, save, ask=None):
     """One explicit Save / Discard / Cancel policy for all draft replacements."""
     if ask is None:
         result = ['cancel']
+        previous_grab = parent.grab_current()
         window = tk.Toplevel(parent)
         window.title('Unsaved changes')
         window.transient(parent.winfo_toplevel())
@@ -71,7 +72,16 @@ def protect_draft(parent, name, save, ask=None):
         for label, value in [('Save','save'), ('Discard','discard'), ('Cancel','cancel')]:
             ttk.Button(row, text=label, command=lambda v=value: choose(v)).pack(side='left', padx=4)
         window.protocol('WM_DELETE_WINDOW', lambda: choose('cancel'))
-        window.grab_set(); window.wait_window()
+        try:
+            window.wait_visibility()
+            window.grab_set()
+            window.focus_set()
+            window.wait_window()
+        except tk.TclError:
+            if window.winfo_exists():raise
+        finally:
+            if window.winfo_exists():window.destroy()
+            if previous_grab is not None and previous_grab.winfo_exists():previous_grab.grab_set()
         decision = result[0]
     else:
         decision = ask()

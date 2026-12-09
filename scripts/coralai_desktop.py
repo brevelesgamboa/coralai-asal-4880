@@ -275,37 +275,43 @@ class Desktop:
         elif selected and self.presets.exists(selected[0]): self.presets.selection_set(selected[0])
 
     def select_environment(self):
+        # Modal waits dispatch queued Treeview events on this same UI thread.
+        if getattr(self, '_selecting_environment', False): return
         selected = self.presets.selection()
         if not selected: return
         iid = selected[0]
         key = iid
         if iid.startswith('d'): key = str(self.environment_items[int(iid[1:])]['path'])
         if key == getattr(self, '_environment_loaded', 'p1'): return
-        if iid.startswith('p'):
-            if not self.load_preset():
-                self.restore_environment_selection()
-                return
-        elif iid.startswith('d'):
-            if not self.guard_replacement():
-                self.restore_environment_selection()
-                return
-            row = self.environment_items[int(iid[1:])]
-            if row['reference'] is None: raise ValueError(f'Cannot read environment: {row["path"]}')
-            self.food_editor.open(row['path'], guarded=True)
-            # The editor is a copy; running the library item uses its exact saved inputs.
-            from scripts.coralai_food_designs import pending_design
-            self.model.pending = pending_design(self.food_editor.imported_config or self.model.pending, row['reference'])
-            self.model.provenance = {'food_design': row['reference'], 'operation': 'library environment'}
-            self.sync_run(source_label=row['name'])
-            self.preview_environment()
-        elif iid == 'current':
-            if self.food_editor.use() is None:
-                self.restore_environment_selection()
-                return
-            self.preview_environment()
-        else: return
-        self._environment_loaded = key
-        if self.presets.exists(iid): self.presets.selection_set(iid)
+        self._selecting_environment = True
+        try:
+            if iid.startswith('p'):
+                if not self.load_preset(iid):
+                    self.restore_environment_selection()
+                    return
+            elif iid.startswith('d'):
+                row = self.environment_items[int(iid[1:])]
+                if not self.guard_replacement():
+                    self.restore_environment_selection()
+                    return
+                if row['reference'] is None: raise ValueError(f'Cannot read environment: {row["path"]}')
+                self.food_editor.open(row['path'], guarded=True)
+                # The editor is a copy; running the library item uses its exact saved inputs.
+                from scripts.coralai_food_designs import pending_design
+                self.model.pending = pending_design(self.food_editor.imported_config or self.model.pending, row['reference'])
+                self.model.provenance = {'food_design': row['reference'], 'operation': 'library environment'}
+                self.sync_run(source_label=row['name'])
+                self.preview_environment()
+            elif iid == 'current':
+                if self.food_editor.use() is None:
+                    self.restore_environment_selection()
+                    return
+                self.preview_environment()
+            else: return
+            self._environment_loaded = key
+            if self.presets.exists(iid): self.presets.selection_set(iid)
+        finally:
+            self._selecting_environment = False
 
     def restore_environment_selection(self):
         key = getattr(self, '_environment_loaded', 'p1')
@@ -541,10 +547,13 @@ class Desktop:
         self.live_scoring.set(self.live_view_mode.get() == LIVE_VIEW_CHOICES[2])
         self.show_live(force=True)
 
-    def load_preset(self):
-        selected = self.presets.selection()
-        if not selected or not selected[0].startswith('p'): return
-        preset = self.model.catalog.presets[int(selected[0][1:])]
+    def load_preset(self, iid=None):
+        if iid is None:
+            selected = self.presets.selection()
+            if not selected:return
+            iid = selected[0]
+        if not iid.startswith('p'):return
+        preset = self.model.catalog.presets[int(iid[1:])]
         if not self.guard_replacement(): return False
         self.model.load(preset)
         self.sync_run(source_label=example_name(preset))

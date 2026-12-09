@@ -25,12 +25,47 @@ from external.coralai.experiments.coral_dev.food_design import Design, save_desi
 
 
 class PolicyTests(unittest.TestCase):
+    def test_prompt_maps_before_grab_and_discard_releases_the_caller(self):
+        root=Mock();root.grab_current.return_value=None
+        window=Mock();shown=[False];exists=[True];actions={}
+        window.wait_visibility.side_effect=lambda:shown.__setitem__(0,True)
+        def grab():
+            if not shown[0]:raise tk.TclError('grab failed: window not viewable')
+        window.grab_set.side_effect=grab
+        window.winfo_exists.side_effect=lambda:exists[0]
+        window.destroy.side_effect=lambda:exists.__setitem__(0,False)
+        window.wait_window.side_effect=lambda:actions['Discard']()
+        def button(*args,**kwargs):
+            actions[kwargs['text']]=kwargs['command']
+            return Mock()
+        with patch('scripts.coralai_gui_policy.tk.Toplevel',return_value=window), \
+             patch('scripts.coralai_gui_policy.ttk.Label'),patch('scripts.coralai_gui_policy.ttk.Frame'), \
+             patch('scripts.coralai_gui_policy.ttk.Button',side_effect=button):
+            save=Mock()
+            self.assertTrue(protect_draft(root,'environment and simulation settings',save))
+            save.assert_not_called()
+        window.wait_visibility.assert_called_once()
+        window.wait_window.assert_called_once()
+        self.assertFalse(exists[0])
+
     def test_save_discard_cancel_and_save_failure(self):
         save = Mock(return_value=Path('/saved'))
         for choice, expected in [('cancel',False),('discard',True),('save',True)]:
             self.assertEqual(protect_draft(None,'design',save,ask=lambda:choice),expected)
         save.assert_called_once()
         self.assertFalse(protect_draft(None,'design',lambda:None,ask=lambda:'save'))
+
+    def test_failed_grab_destroys_the_dialog(self):
+        root=Mock();root.grab_current.return_value=None
+        window=Mock();window.winfo_exists.return_value=True
+        window.grab_set.side_effect=tk.TclError('fixture grab failure')
+        with patch('scripts.coralai_gui_policy.tk.Toplevel',return_value=window), \
+             patch('scripts.coralai_gui_policy.ttk.Label'),patch('scripts.coralai_gui_policy.ttk.Frame'), \
+             patch('scripts.coralai_gui_policy.ttk.Button'):
+            with self.assertRaisesRegex(tk.TclError,'fixture grab failure'):
+                protect_draft(root,'simulation settings',Mock())
+        window.destroy.assert_called_once()
+        window.wait_window.assert_not_called()
 
     def test_actual_changes_and_uncommitted_buffers(self):
         interpreter = tk.Tcl()
@@ -230,6 +265,86 @@ class NativeUsabilityTests(unittest.TestCase):
             if predicate():return
             time.sleep(.01)
         self.fail(self.app.message.get())
+
+    def answer_dialogs(self,choice):
+        dialogs=[]
+        def respond():
+            def find_button(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class()=='TButton' and child.cget('text')==choice:return child
+                    found=find_button(child)
+                    if found is not None:return found
+            for window in reversed(self.root.winfo_children()):
+                if isinstance(window,tk.Toplevel) and window.title()=='Unsaved changes':
+                    if str(window) not in dialogs:dialogs.append(str(window))
+                    button=find_button(window)
+                    if button is not None:button.invoke()
+            self.root.after(10,respond)
+        self.root.after(10,respond)
+        return dialogs
+
+    def test_discard_switches_spiral_to_ribbon_once_with_queued_selection(self):
+        app=self.app
+        app.book.select(app.run_tab)
+        app.presets.selection_set('p12')
+        self.wait(lambda:app._environment_loaded=='p12' and app.live_static_image is not None)
+        app.seed.variable.set('777')
+        app.food_editor.name.variable.set('Unsaved spiral edit')
+        dialogs=self.answer_dialogs('Discard')
+        app.presets.selection_set('p9')
+        self.root.after_idle(lambda:app.presets.event_generate('<<TreeviewSelect>>'))
+        self.wait(lambda:app._environment_loaded=='p9' and app.loaded_label=='Food shape: ribbon (400x400)')
+        self.assertEqual(len(dialogs),1)
+        self.assertEqual(app.model.pending,app.model.catalog.presets[9].config)
+        self.assertEqual(app.presets.selection(),('p9',))
+        self.wait(lambda:not app.food_editor.dirty and not app.run_draft.dirty(app.run_snapshot()))
+        self.assertNotIn('grab failed',app.message.get())
+        self.assertFalse(app.model.active);self.assertFalse(app.jobs.active)
+        for index in (10,12,9):
+            app.presets.selection_set(f'p{index}')
+            self.wait(lambda:app._environment_loaded==f'p{index}' and
+                app.live_origin.get('configuration')==app.model.catalog.presets[index].config)
+        self.assertEqual(len(dialogs),1)
+
+    def test_cancel_preserves_incomplete_fields_mask_and_previous_selection(self):
+        app=self.app
+        app.presets.selection_set('p12')
+        self.wait(lambda:app._environment_loaded=='p12' and app.live_static_image is not None)
+        config=deepcopy(app.model.pending)
+        capacity=app.food_editor.model.design.capacity.copy()
+        app.seed.variable.set('')
+        app.food_editor.name.variable.set('Keep this edit')
+        dialogs=self.answer_dialogs('Cancel')
+        app.presets.selection_set('p9')
+        self.wait(lambda:len(dialogs)==1 and not getattr(app,'_selecting_environment',False))
+        self.root.update()
+        self.assertEqual(app._environment_loaded,'p12')
+        self.assertEqual(app.presets.selection(),('p12',))
+        self.assertEqual(app.model.pending,config)
+        self.assertEqual(app.seed.variable.get(),'')
+        self.assertEqual(app.food_editor.name.variable.get(),'Keep this edit')
+        np.testing.assert_array_equal(app.food_editor.model.design.capacity,capacity)
+        self.assertTrue(app.food_editor.dirty)
+
+    def test_save_preserves_old_settings_then_switches_despite_selector_refresh(self):
+        app=self.app
+        app.model.storage=self.folder/'settings'
+        with patch('scripts.coralai_food_designs.USER_DESIGNS',self.folder/'library'):
+            app.presets.selection_set('p12')
+            self.wait(lambda:app._environment_loaded=='p12' and app.live_static_image is not None)
+            app.seed.variable.set('777')
+            app.food_editor.name.variable.set('Saved spiral edit')
+            dialogs=self.answer_dialogs('Save')
+            app.presets.selection_set('p9')
+            self.wait(lambda:app._environment_loaded=='p9')
+            self.wait(lambda:app.live_origin.get('configuration')==app.model.catalog.presets[9].config)
+            self.assertEqual(len(dialogs),1)
+            saved=[p for p in app.model.storage.glob('settings_*.json') if not p.name.endswith('.provenance.json')]
+            self.assertEqual(len(saved),1)
+            self.assertEqual(__import__('json').loads(saved[0].read_text())['seed'],777)
+            self.assertEqual(library_items(self.folder/'library')[0]['name'],'Saved spiral edit')
+            self.assertEqual(app.model.pending,app.model.catalog.presets[9].config)
+            self.assertFalse(app.model.active)
 
     def test_drafts_geometry_staging_and_stale_import(self):
         app=self.app;editor=app.food_editor
