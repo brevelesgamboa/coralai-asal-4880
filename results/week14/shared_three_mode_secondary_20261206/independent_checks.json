@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "input_state_hashes_checked": 528,
+  "controller_diversity_frames_checked": 528,
+  "controller_histories_checked": 2499,
+  "entropy_arithmetic_comparisons": 1728,
+  "maximum_controller_entropy_error_bits": 4.440892098500626e-15,
+  "maximum_resource_entropy_error_bits": 1.021405182655144e-14,
+  "replicate_to_seed_aggregates_checked": 2430,
+  "arithmetic_tolerance_bits": 2e-12,
+  "tolerance_scope": "Independent float64 arithmetic agreement only; no tolerance on measured treatment effects",
+  "no_simulation_or_inference": true
+}

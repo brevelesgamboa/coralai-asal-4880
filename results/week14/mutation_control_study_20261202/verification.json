@@ -1,0 +1,23 @@
+{
+  "protocol_sha256": "fca473b9621fcf82f1a5f908c4e8b31bf8d1393c7a16191d85e50798c91100be",
+  "base_commit": "7cef6bc4d0bdaf625c06a7b150b502d1c6b87478",
+  "reused_existing_runs": 0,
+  "incompatible_oct1_runs_preserved_untouched": true,
+  "new_simulations_executed": 20,
+  "simulation_attempts": 20,
+  "retries": 0,
+  "seed_gate_files": [
+    "seed42_validation.json",
+    "seed43_validation.json",
+    "seed44_validation.json",
+    "seed45_validation.json",
+    "seed46_validation.json"
+  ],
+  "sequential_seed_gating": "Enforced by run_all; seed N validated all 4 conditions + matched init/weather before seed N+1 launched.",
+  "preflight_cpu_tests_passed": 131,
+  "preflight_novelty_tests_passed": 35,
+  "independent_checks_file": "independent_checks.json",
+  "historical_trees_unchanged": true,
+  "raw_bytes": 677431864,
+  "compact_bytes_before_manifest": 1148181
+}

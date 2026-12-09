@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/.venv-novelty/bin/python",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/external/coralai/experiments/coral_dev/headless_coral.py",
+    "--config",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/shared_three_mode_study_20261205/evaluations/candidates/000218/input_config.json",
+    "--output-dir",
+    "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/.cache/shared_three_mode_study_20261205/evaluations/candidates/000218/run"
+  ],
+  "cwd": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880"
+}

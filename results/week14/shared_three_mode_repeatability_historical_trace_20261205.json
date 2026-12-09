@@ -1,0 +1,41 @@
+{
+  "original_evaluation_id": 12,
+  "reexecution_id": 16,
+  "complete_scientific_effective_configuration_equal": true,
+  "same_recorded_simulator_fingerprint": true,
+  "same_capture_timing": true,
+  "versions": {
+    "torch": "2.7.1+cpu",
+    "taichi": "1.7.4",
+    "neat-python": "0.92",
+    "numpy": "2.2.1"
+  },
+  "historical_threading_runtime_options": "Not recorded per process; same public code and documented launch options, exact historical runtime thread configuration cannot be recovered",
+  "cache_semantics": "Invocation-local cache points to identified original evaluation 12. Reexecution 16 bypassed cache and did not replace its recorded trajectory.",
+  "checkpoint_0": {
+    "genome_keys_equal": true,
+    "registry_sizes": [
+      50,
+      50
+    ],
+    "genomes_equal": true,
+    "weights_equal": true,
+    "biases_equal": true,
+    "python_rng_equal": true,
+    "numpy_rng_equal": true,
+    "torch_rng_equal": true
+  },
+  "checkpoint_200": {
+    "genome_keys_equal": true,
+    "registry_sizes": [
+      56,
+      56
+    ],
+    "genomes_equal": true,
+    "weights_equal": true,
+    "biases_equal": true,
+    "python_rng_equal": true,
+    "numpy_rng_equal": true,
+    "torch_rng_equal": true
+  }
+}

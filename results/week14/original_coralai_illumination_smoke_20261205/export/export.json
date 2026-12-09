@@ -1,0 +1,46 @@
+{
+  "operation": "saved-frame export; no simulation or model inference",
+  "source": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/original_coralai_illumination_smoke_20261205",
+  "physics_contract": "coral_dev_perimeter8_v1",
+  "renderer": {
+    "name": "occupancy_binary_nearest_v1",
+    "version": 1,
+    "occupancy": "genome channel 13 >= 0",
+    "colors": "white occupied, black empty; RGB; no labels or overlays",
+    "orientation": "state[batch, channel, x, y] -> image[row=y, column=x, RGB]",
+    "source_dimensions_wh": [
+      48,
+      48
+    ],
+    "model_input_dimensions_wh": [
+      224,
+      224
+    ],
+    "resize": "Pillow RGB NEAREST to 224x224",
+    "preprocessing": "uint8 binary RGB -> float32 /255; then recorded CLIP normalization",
+    "genome_identity_used": false,
+    "resource_channels_used": false
+  },
+  "entries": [
+    {
+      "candidate_id": 1,
+      "source_preview_sha256": "25657cff18d761198cbcea81802260ffb0700a631eb30a18e15b3aea339db491",
+      "export_preview_sha256": "25657cff18d761198cbcea81802260ffb0700a631eb30a18e15b3aea339db491"
+    },
+    {
+      "candidate_id": 3,
+      "source_preview_sha256": "a0c4c9f3a692e6915e7c418e6bfee2099f486a9b81881c3ea3bd69c8dac8d8d3",
+      "export_preview_sha256": "a0c4c9f3a692e6915e7c418e6bfee2099f486a9b81881c3ea3bd69c8dac8d8d3"
+    },
+    {
+      "candidate_id": 4,
+      "source_preview_sha256": "9deaa8fa7e203337ed59ad2dd3527ecdf88db881ccde4bf48d6a867bc52ed4e5",
+      "export_preview_sha256": "9deaa8fa7e203337ed59ad2dd3527ecdf88db881ccde4bf48d6a867bc52ed4e5"
+    },
+    {
+      "candidate_id": 5,
+      "source_preview_sha256": "5f461e6aa756c56ff024fecb10d030e547cf63ed07b40237a87292e111484d4c",
+      "export_preview_sha256": "5f461e6aa756c56ff024fecb10d030e547cf63ed07b40237a87292e111484d4c"
+    }
+  ]
+}

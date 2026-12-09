@@ -1,0 +1,21 @@
+{
+  "selected_id": 4,
+  "selected_logical_id": "temporal_novelty_o0_c0000",
+  "generations": [
+    {
+      "generation": 0,
+      "candidate_ids": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "losses": [
+        0.8924297504427658,
+        0.8962319546955774,
+        0.8962319546955774,
+        0.8932648751195125
+      ]
+    }
+  ]
+}

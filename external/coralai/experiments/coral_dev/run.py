@@ -17,6 +17,17 @@ Usage:
     python experiments/coral_dev/run.py --backend cpu --device cpu --no-gui --steps 100
 """
 
+import sys
+
+# Keep the established entry point and GGUI framework. The workbench owns its
+# idle window and launches the verified headless runner only after Start.
+if __name__ == "__main__" and "--workbench" in sys.argv:
+    sys.argv.remove("--workbench")
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[4]))
+    from workbench import main as workbench_main
+    workbench_main()
+    raise SystemExit
+
 import argparse
 import csv
 import os
@@ -74,6 +85,7 @@ ti.init(backend_map[args.backend])
 DEVICE = torch.device(args.device)
 
 from coralai.evolver import apply_weights_and_biases
+from coralai.provenance import simulator_fingerprint, validate_checkpoint_resume
 from experiment import EXPERIMENT as exp
 
 # Apply CLI-specified physics parameters to the experiment
@@ -97,6 +109,8 @@ def sync():
 def main():
     import json, shutil
 
+    if args.resume_from:
+        validate_checkpoint_resume(args.resume_from, exp.physics_contract)
     shape = (args.shape, args.shape)
     substrate = exp.make_substrate(shape, DEVICE)
 
@@ -157,6 +171,8 @@ def main():
     with open(os.path.join(run_dir, "meta.json"), "w") as f:
         json.dump({
             "experiment":   exp.name,
+            "physics_contract": exp.physics_contract,
+            "simulator_provenance": simulator_fingerprint(),
             "shape":        list(shape),
             "seed":         args.seed,
             "env":          env.to_dict(),

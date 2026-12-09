@@ -1,0 +1,97 @@
+diff --git a/external/coralai/experiments/coral_dev/environments.py b/external/coralai/experiments/coral_dev/environments.py
+index 90e87d0..e42e1da 100644
+--- a/external/coralai/experiments/coral_dev/environments.py
++++ b/external/coralai/experiments/coral_dev/environments.py
+@@ -520,6 +520,7 @@ class TrailEnvironment(StartEnvironment):
+       shift_interval : int   — completed updates between reserve translations; 0 disables
+       shift_cells    : int   — cells to translate remaining reserve along y, with wrapping
+       reverse_after_update : int — 0 disables; reverse later scheduled shifts strictly after this completed update
++      resource_layout : dict — optional matched-area ring/two_patches; None preserves ribbon
+     """
+     name = "trail"
+ 
+@@ -539,7 +540,13 @@ class TrailEnvironment(StartEnvironment):
+                  shift_interval: int = 0,
+                  shift_cells: int = 1,
+                  reverse_after_update: int = 0,
+-                 release_schedule: dict = None):
++                 release_schedule: dict = None,
++                 resource_layout: dict = None):
++        if resource_layout is not None:
++            from resource_geometry import validate_layout
++            validate_layout(resource_layout)
++        self.resource_layout = resource_layout
++        self.layout_metadata = None
+         if spawn not in {"spread", "corner"}:
+             raise ValueError("trail spawn must be spread or corner")
+         for key, value in (("trail_width", trail_width), ("max_capacity", max_capacity),
+@@ -649,6 +656,9 @@ class TrailEnvironment(StartEnvironment):
+         inds = substrate.ti_indices[None]
+ 
+         trail, prog = self._build_trail(w, h, device)
++        if self.resource_layout is not None:
++            from resource_geometry import rearrange_ribbon
++            trail, prog, self.layout_metadata = rearrange_ribbon(trail, prog, self.resource_layout)
+         self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
+         self._step_count = 0
+         self._initial_capacity = float(self._capacity.double().sum())
+@@ -723,6 +733,8 @@ class TrailEnvironment(StartEnvironment):
+             "shift_interval": self.shift_interval, "shift_cells": self.shift_cells,
+             **({"reverse_after_update": self.reverse_after_update} if self.reverse_after_update else {}),
+             **({"release_schedule": dict(self.release_schedule)} if self.release_schedule is not None else {}),
++            **({"resource_layout": self.resource_layout, "layout_metadata": self.layout_metadata}
++               if self.resource_layout is not None else {}),
+         }
+ 
+ # ---------------------------------------------------------------------------
+@@ -750,7 +762,7 @@ def make_env(env_name: str, param=None, options=None) -> StartEnvironment:
+     options = {} if options is None else options
+     if not isinstance(options, dict):
+         raise ValueError("env_options must be a JSON object")
+-    supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule"}
++    supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout"}
+     if options and (env_name != "trail" or set(options) - supported):
+-        raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule")
++        raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout")
+     return cls(param, **options) if param is not None else cls(**options)
+diff --git a/scripts/analyze_food_movement.py b/scripts/analyze_food_movement.py
+index 1c944fe..ebed1b2 100644
+--- a/scripts/analyze_food_movement.py
++++ b/scripts/analyze_food_movement.py
+@@ -25,11 +25,20 @@ def initial_equality(runs):
+     first_run = next(iter(runs.values()))
+     base = torch.load(first_run / 'initial_state.pt', weights_only=True, map_location='cpu')
+     reserve = load_resource(first_run, 0)['capacity']
+-    with (first_run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
+-        first = pickle.load(stream)
+     for run in runs.values():
+         require(torch.equal(base, torch.load(run / 'initial_state.pt', weights_only=True, map_location='cpu')), 'Initial tensor differs')
+         require(np.array_equal(reserve, load_resource(run, 0)['capacity']), 'Initial reserves differ')
++    return {'starting_states_bitwise_equal': True, 'starting_reserves_bitwise_equal': True,
++            **initial_controller_equality(runs),
++            'initial_state_sha256': {n: sha256(run / 'initial_state.pt') for n, run in runs.items()}}
++
++
++def initial_controller_equality(runs):
++    """Compare controllers/RNG separately when resource geometry changes initial E/I."""
++    first_run = next(iter(runs.values()))
++    with (first_run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
++        first = pickle.load(stream)
++    for run in runs.values():
+         with (run / 'checkpoint_0000000/population.pkl').open('rb') as stream:
+             other = pickle.load(stream)
+         require(first['genome_keys'] == other['genome_keys'] == list(range(50)), 'Initial registries differ')
+@@ -41,11 +50,9 @@ def initial_equality(runs):
+         a, b = first['rng_state']['numpy'], other['rng_state']['numpy']
+         require(a[0] == b[0] and np.array_equal(a[1], b[1]) and a[2:] == b[2:], 'NumPy RNG differs')
+         require(first['rng_state']['python'] == other['rng_state']['python'], 'Python RNG differs')
+-    return {'starting_states_bitwise_equal': True, 'starting_reserves_bitwise_equal': True,
+-        'initial_controller_parameters_equal': True, 'initial_genomes_equal': True,
++    return {'initial_controller_parameters_equal': True, 'initial_genomes_equal': True,
+         'initial_registries_equal': True, 'initial_rng_states_equal': True,
+-        'initial_registered_controllers': len(first['genomes']),
+-        'initial_state_sha256': {n: sha256(run / 'initial_state.pt') for n, run in runs.items()}}
++        'initial_registered_controllers': len(first['genomes'])}
+ 
+ 
+ def same_mask_counts(reference_occupied, moving_occupied, moving_source, initial_source):

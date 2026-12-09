@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "proposals": 45,
+  "executions": 270,
+  "cache_hits": 60,
+  "scalar_selections_reconstructed": true,
+  "archive_retention_reconstructed": true,
+  "raw_hashes_verified": true,
+  "live_sources_verified": true,
+  "maximum_simulator_executions": 336
+}

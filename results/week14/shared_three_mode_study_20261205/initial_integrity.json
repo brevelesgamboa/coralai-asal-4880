@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "execution_ids": [
+    0,
+    1
+  ],
+  "matching_initial_conditions": {
+    "starting_states_bitwise_equal": true,
+    "starting_reserves_bitwise_equal": true,
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50,
+    "initial_state_sha256": {
+      "0": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+      "1": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79"
+    }
+  },
+  "complete_records_captures_provenance_verified": true,
+  "numerical_repeat_equality_required": false
+}

@@ -1,0 +1,399 @@
+{
+  "pairs": {
+    "handmade": {
+      "initial_full_state_bytes_equal": true,
+      "initial_rng_states_equal": true,
+      "initial_genome_order_equal": true,
+      "initial_genomes_equal": true,
+      "initial_controller_parameters_equal": true,
+      "first_numerical_completed_update": 1,
+      "first_genome_id_completed_update": 7,
+      "first_occupancy_completed_update": 7,
+      "first_differing_phase": {
+        "completed_update": 1,
+        "phase": "flow_energy_up",
+        "input_state_bytes_equal": true,
+        "output_buffer_initial_bytes_equal": true,
+        "rng_states_equal": true,
+        "different_channels": [],
+        "output_difference": {
+          "equal_values": false,
+          "equal_bytes": false,
+          "different_values": 41,
+          "maximum_absolute_difference": 5.960464477539063e-08,
+          "mean_absolute_difference": 4.058430628598823e-10
+        },
+        "first_different_output": {
+          "index": [
+            9,
+            32
+          ],
+          "left": 0.3104999363422394,
+          "right": 0.31049996614456177
+        }
+      },
+      "first_rng_divergence": {
+        "python": {
+          "completed_update": 101,
+          "phase": "completed"
+        }
+      },
+      "resource_capacity_equal_all_updates": true,
+      "resource_injection_equal_all_updates": true,
+      "first_controller_parameter_divergence": 101,
+      "first_chunk_event_difference": 16,
+      "chunk_event_counts": [
+        34,
+        34
+      ],
+      "runtime_differences": {
+        "pid": [
+          8249,
+          8334
+        ],
+        "python_hash_probe": [
+          2831121389314594708,
+          -16168081842901991
+        ]
+      },
+      "final": {
+        "completed_update": 200,
+        "state_values_equal": false,
+        "state_bytes_equal": false,
+        "maximum_state_absolute_difference": 57.0,
+        "different_state_values": 27093,
+        "different_genome_ids": 1025,
+        "occupied_mask_disagreement_cells": 778,
+        "left_occupied_cells": 1604,
+        "right_occupied_cells": 1732,
+        "channel_maximum_absolute_difference": [
+          0.9027226567268372,
+          4.8969786912202835,
+          1.0,
+          1.0,
+          0.2921997010707855,
+          0.7461762130260468,
+          0.25310322642326355,
+          1.0,
+          0.5786230266094208,
+          0.573759913444519,
+          0.5706144869327545,
+          0.5682899653911591,
+          7.0,
+          57.0
+        ],
+        "capacity_bytes_equal": true,
+        "last_injection_bytes_equal": true,
+        "controller_parameters_equal": false,
+        "genomes_equal": false,
+        "genome_order_equal": false
+      },
+      "checkpoint_initial_equality": {
+        "starting_states_bitwise_equal": true,
+        "starting_reserves_bitwise_equal": true,
+        "initial_controller_parameters_equal": true,
+        "initial_genomes_equal": true,
+        "initial_registries_equal": true,
+        "initial_rng_states_equal": true,
+        "initial_registered_controllers": 50,
+        "initial_state_sha256": {
+          "handmade_r1": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+          "handmade_r2": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79"
+        }
+      },
+      "execution_ids": [
+        "handmade_r1",
+        "handmade_r2"
+      ],
+      "objectives": [
+        {
+          "temporal_loss": 0.8904623985290527,
+          "supervised_loss": -0.24481990933418274
+        },
+        {
+          "temporal_loss": 0.8884480595588684,
+          "supervised_loss": -0.2441462129354477
+        }
+      ],
+      "objective_difference_second_minus_first": {
+        "temporal_loss": -0.002014338970184326,
+        "supervised_loss": 0.0006736963987350464
+      },
+      "common_measurements": [
+        {
+          "late_occupied_fraction": 0.6802951388888889,
+          "final_occupied_fraction": 0.6961805555555556,
+          "late_occupancy_turnover": 0.2841145833333333,
+          "final_genome_shannon_bits": 0.7083634419937335,
+          "final_occupied_genome_ids": 16
+        },
+        {
+          "late_occupied_fraction": 0.6957465277777778,
+          "final_occupied_fraction": 0.7517361111111112,
+          "late_occupancy_turnover": 0.26614583333333336,
+          "final_genome_shannon_bits": 0.9721797661916617,
+          "final_occupied_genome_ids": 17
+        }
+      ],
+      "embedding_difference": {
+        "equal_values": false,
+        "equal_bytes": false,
+        "different_values": 5120,
+        "maximum_absolute_difference": 0.036277011036872864,
+        "mean_absolute_difference": 0.004806426148917664
+      },
+      "final_scoring_image_difference": {
+        "equal_values": false,
+        "equal_bytes": false,
+        "different_values": 51066,
+        "maximum_absolute_difference": 255.0,
+        "mean_absolute_difference": 86.50769292091837,
+        "different_rgb_pixels": 17022
+      }
+    },
+    "novelty_selected": {
+      "initial_full_state_bytes_equal": true,
+      "initial_rng_states_equal": true,
+      "initial_genome_order_equal": true,
+      "initial_genomes_equal": true,
+      "initial_controller_parameters_equal": true,
+      "first_numerical_completed_update": 5,
+      "first_genome_id_completed_update": 13,
+      "first_occupancy_completed_update": 13,
+      "first_differing_phase": {
+        "completed_update": 5,
+        "phase": "flow_energy_up",
+        "input_state_bytes_equal": true,
+        "output_buffer_initial_bytes_equal": true,
+        "rng_states_equal": true,
+        "different_channels": [],
+        "output_difference": {
+          "equal_values": false,
+          "equal_bytes": false,
+          "different_values": 28,
+          "maximum_absolute_difference": 5.960464477539063e-08,
+          "mean_absolute_difference": 2.0888693861051719e-10
+        },
+        "first_different_output": {
+          "index": [
+            42,
+            0
+          ],
+          "left": 0.12746937572956085,
+          "right": 0.12746939063072205
+        }
+      },
+      "first_rng_divergence": {
+        "python": {
+          "completed_update": 51,
+          "phase": "completed"
+        }
+      },
+      "resource_capacity_equal_all_updates": true,
+      "resource_injection_equal_all_updates": true,
+      "first_controller_parameter_divergence": 51,
+      "first_chunk_event_difference": 11,
+      "chunk_event_counts": [
+        34,
+        34
+      ],
+      "runtime_differences": {
+        "pid": [
+          8289,
+          8379
+        ],
+        "python_hash_probe": [
+          821127586766211698,
+          -3965885001615847638
+        ]
+      },
+      "final": {
+        "completed_update": 200,
+        "state_values_equal": false,
+        "state_bytes_equal": false,
+        "maximum_state_absolute_difference": 58.0,
+        "different_state_values": 26724,
+        "different_genome_ids": 909,
+        "occupied_mask_disagreement_cells": 750,
+        "left_occupied_cells": 1709,
+        "right_occupied_cells": 1655,
+        "channel_maximum_absolute_difference": [
+          0.5295523107051849,
+          6.095786489546299,
+          0.9983028769493103,
+          0.9999907612800598,
+          0.2688256502151489,
+          0.7102071046829224,
+          0.33837398886680603,
+          0.9999953508377075,
+          0.5854782164096832,
+          0.578327864408493,
+          0.571891188621521,
+          0.5702097415924072,
+          7.0,
+          58.0
+        ],
+        "capacity_bytes_equal": true,
+        "last_injection_bytes_equal": true,
+        "controller_parameters_equal": false,
+        "genomes_equal": false,
+        "genome_order_equal": false
+      },
+      "checkpoint_initial_equality": {
+        "starting_states_bitwise_equal": true,
+        "starting_reserves_bitwise_equal": true,
+        "initial_controller_parameters_equal": true,
+        "initial_genomes_equal": true,
+        "initial_registries_equal": true,
+        "initial_rng_states_equal": true,
+        "initial_registered_controllers": 50,
+        "initial_state_sha256": {
+          "novelty_selected_r1": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79",
+          "novelty_selected_r2": "bc8db63dac64972ec62729ce10818df44b4680b981ce82e6fac5bcc311388a79"
+        }
+      },
+      "execution_ids": [
+        "novelty_selected_r1",
+        "novelty_selected_r2"
+      ],
+      "objectives": [
+        {
+          "temporal_loss": 0.8878447413444519,
+          "supervised_loss": -0.2416491061449051
+        },
+        {
+          "temporal_loss": 0.8886484503746033,
+          "supervised_loss": -0.24465124309062958
+        }
+      ],
+      "objective_difference_second_minus_first": {
+        "temporal_loss": 0.0008037090301513672,
+        "supervised_loss": -0.0030021369457244873
+      },
+      "common_measurements": [
+        {
+          "late_occupied_fraction": 0.7060763888888889,
+          "final_occupied_fraction": 0.7417534722222222,
+          "late_occupancy_turnover": 0.28125,
+          "final_genome_shannon_bits": 0.5228373002674667,
+          "final_occupied_genome_ids": 15
+        },
+        {
+          "late_occupied_fraction": 0.6837673611111111,
+          "final_occupied_fraction": 0.7183159722222222,
+          "late_occupancy_turnover": 0.26666666666666666,
+          "final_genome_shannon_bits": 0.8116965518152378,
+          "final_occupied_genome_ids": 19
+        }
+      ],
+      "embedding_difference": {
+        "equal_values": false,
+        "equal_bytes": false,
+        "different_values": 5120,
+        "maximum_absolute_difference": 0.0759357234928757,
+        "mean_absolute_difference": 0.005526268492864156
+      },
+      "final_scoring_image_difference": {
+        "equal_values": false,
+        "equal_bytes": false,
+        "different_values": 49044,
+        "maximum_absolute_difference": 255.0,
+        "mean_absolute_difference": 83.08235012755102,
+        "different_rgb_pixels": 16348
+      }
+    }
+  },
+  "identical_saved_image_embedding_checks": {
+    "handmade_r1": {
+      "saved_vs_recomputed": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      },
+      "recomputed_twice": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      }
+    },
+    "novelty_selected_r1": {
+      "saved_vs_recomputed": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      },
+      "recomputed_twice": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      }
+    },
+    "handmade_r2": {
+      "saved_vs_recomputed": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      },
+      "recomputed_twice": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      }
+    },
+    "novelty_selected_r2": {
+      "saved_vs_recomputed": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      },
+      "recomputed_twice": {
+        "equal_values": true,
+        "equal_bytes": true,
+        "different_values": 0,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0
+      }
+    }
+  },
+  "smoke_margin_comparison": {
+    "same_seed": 303,
+    "same_scored_updates": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "smoke_handmade_minus_selected_per_seed_temporal_loss": 0.0013987421989440918,
+    "diagnostic_matched_repetitions": [
+      {
+        "repetition": 1,
+        "handmade_minus_selected_temporal_loss": 0.00261765718460083
+      },
+      {
+        "repetition": 2,
+        "handmade_minus_selected_temporal_loss": -0.00020039081573486328
+      }
+    ],
+    "limit": "Per-seed/window losses only. One seed and two repeats per configuration cannot establish selection stability or compare variability with the smoke's two-seed mean-plus-SD aggregate."
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "analysis_id": "shared_three_mode_secondary_v1",
+  "status": "post-study secondary analysis, specified before calculating these treatment comparisons; not a preregistered primary endpoint",
+  "study": "results/week14/shared_three_mode_study_20261205",
+  "study_source_revision": "ac288822b1484fa5064328ca4fd0f283c43ef7c5",
+  "study_manifest_sha256": "1ae8ee730ac2cae0569a8dffc7a7605d827d823c66bc53c828263fb64eef08a4",
+  "cohort": {
+    "phase": "confirmation",
+    "simulation_seeds": [
+      610001,
+      610002,
+      610003
+    ],
+    "execution_replicates": [
+      0,
+      1
+    ],
+    "deduplication": "Actual execution ID; supervised handmade winner shares the reference executions; retain logical roles without counting them as independent data",
+    "archive": "All five frozen retained entries, equal entry weight; no new selection"
+  },
+  "windows": {
+    "captures": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "late_resource_and_diversity_frames": [
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "persistence_full": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "persistence_late": [
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "endpoint": 200
+  },
+  "resources": {
+    "variables": {
+      "energy": {
+        "channel": 0,
+        "units": "native simulator energy units per cell"
+      },
+      "infrastructure": {
+        "channel": 1,
+        "units": "native simulator infrastructure units per cell"
+      }
+    },
+    "scopes": [
+      "all_grid",
+      "occupied_cells"
+    ],
+    "occupancy": "genome channel 13 >= 0; no continuous metric on genome IDs",
+    "validation": "Reuse scripts.score_entropy.score_checkpoint loading/finite/shape/integer-ID validation; nonnegative resources required; no clipping"
+  },
+  "entropy": {
+    "estimator": "zero-hurdle fixed-bin uniform reconstruction of the positive empirical distribution",
+    "primary_bin_width": 0.1,
+    "sensitivity_bin_widths": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "bin_anchor": 0.0,
+    "bin_rule": "B=floor(X/width) for X>0; half-open [b*width,(b+1)*width); no clipping",
+    "density_definition": "Conditional on X>0, choose bin b with empirical frequency q_b, then analytically distribute its mass uniformly within that bin: f_h(x)=q_b/h",
+    "positive_smoothed_entropy_bits": "h_plus=-sum_b q_b*log2(q_b/h)=H(q)+log2(h), relative to one native resource unit",
+    "zero_atom": "Preserve exact X==0 as an atom of mass p0; report p0 and binary H2(p0)",
+    "positive_ties": "All positive values, including observed positive atoms/ties, are explicitly smoothed by the declared reconstruction. Record every repeated positive value/count, positive distinct count, maximum point mass, and tied-value fraction. Ties do not establish a structural cause. No hidden jitter or random draws.",
+    "mixed_reference_entropy_bits": "H2(p0)+(1-p0)*h_plus relative to delta_0 plus Lebesgue measure in one native resource unit. This mixed-reference entropy is not ordinary differential entropy.",
+    "empty_scope": "All entropies and fractions undefined (null), with explicit empty_scope status",
+    "no_positive_values": "p0=1, zero entropy=0, mixed-reference entropy=0; conditional positive entropy null with no_positive_values status",
+    "degenerate_positive": "Declared smoothed entropy log2(h) is defined even for a single repeated positive value; report degenerate flag. Unsmoothed empirical differential entropy is not estimated.",
+    "assumptions": "Descriptive per-cell marginal distribution, with equal cell weights; cells and frames are not independent simulation replicates. Values depend on resource units, bin anchor and width. No consistency/uncertainty claim for the underlying unsmoothed distribution.",
+    "references": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.Uniform.entropy.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.rv_histogram.html"
+    ]
+  },
+  "controller": {
+    "signature": "SHA256 of canonical architecture JSON, effective W(10,24), b(10), including shapes; little-endian float32 C order; normalize signed zero; reject nonfinite or values not exactly representable in deployed float32; no genome IDs, genotype or ancestry",
+    "architecture": {
+      "type": "affine raw outputs W*x+b, no deployed hidden layer",
+      "n_inputs": 24,
+      "n_outputs": 10,
+      "sense_channels": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sensing_order_per_channel": [
+        "self",
+        "forward",
+        "left",
+        "right"
+      ],
+      "relative_headings": [
+        0,
+        -1,
+        1
+      ],
+      "perimeter_offsets": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "output_channels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "shared_activation": "physics.activate_outputs under coral_dev_perimeter8_v1"
+    },
+    "diversity": "Occupied distinct signatures; cell-count-weighted Shannon bits; effective number 2**H; occupied local-ID count and duplicate-ID excess reported separately; empty world richness=0, Shannon=0, effective number=0",
+    "mapping": "Use each native checkpoint registry. Intermediate captures may use the final immutable prefix only after exact frozen-source append-only proof, matching initial signature prefix, time_last_cull=0, complete monotone population logs, registered-ID bounds, and no possible cleanup/cap event. Otherwise mark those captures unavailable. Never assume IDs survive compaction.",
+    "append_only_source_sha256": {
+      "external/coralai/coralai/evolver.py": "d1a6fcb7fd42b778dd8a049ac6995dc93dee35ba37c69db177f28f90936b410d",
+      "external/coralai/experiments/coral_dev/headless_coral.py": "9dc8e4aac07321f01f139fb1cf4e1b2b544c5bd5598645a33819dc72c900d48c",
+      "external/coralai/experiments/coral_dev/evolution.py": "b66bfd58b49ad32857fc2f8699d6fd83412773d241cd9fd7ed84584117f3cff2",
+      "external/coralai/experiments/coral_dev/experiment.py": "8071f3c97842e86f61b0d06b7159d8b446c8bddfab334480126e57bab86eea45"
+    },
+    "append_only_proof": "For this source and 200-update configuration: only add_organism_get_key appends immutable deployed weights/biases; mutation deep-copies parents. Radiation at steps 50/100/150 adds at most five controllers each. Starting at 50, registry <=65, below cap 1000; cleanup interval 1000 is not reached. Validate complete logs and prefix instead of extrapolating across unknown changes."
+  },
+  "persistence": {
+    "per_signature": [
+      "occupied-cell count at every capture",
+      "present capture updates",
+      "consecutive observed-presence spans with first/last update and capture count",
+      "disappearance followed by observed recurrence (number of spans minus one)"
+    ],
+    "per_run": [
+      "ever observed distinct signatures",
+      "initial content retention at final capture",
+      "fraction of first-capture signatures present at every capture in each declared window",
+      "mean consecutive-capture signature-set Jaccard within each window",
+      "fraction of ever-observed signatures with recurrence"
+    ],
+    "empty": "No observed signatures: counts=0; fractions with zero denominators null; Jaccard of two empty sets null",
+    "missing": "Record coverage/reasons; persistence metrics requiring a missing capture null, never fill missing observations or assume absence",
+    "interpretation": "Matching controller contents at observed times only; neither ancestry nor uninterrupted survival nor spatial/cell persistence"
+  },
+  "aggregation": {
+    "resources": "For each width/resource/scope, arithmetic mean over five declared late frames within run, plus final frame. Conditional-positive entropy is null if any required frame lacks positive values; do not silently omit frames.",
+    "diversity": "Arithmetic mean over five late frame summaries within run, plus final frame.",
+    "replicates": "Average the two independent executions within each configuration/seed, retaining both values and signed differences; null if either unavailable.",
+    "seeds": "Present the three paired seed differences against both references, their equal-weight mean and sample SD (descriptive, not a confidence interval).",
+    "archive": "Report every entry and the equal-weight archive mean within seed, then paired comparisons; no ranking or winner selection",
+    "sensitivity": "Calculate all three frozen widths for every execution and report differences and sign changes; never tune width to favor a treatment."
+  },
+  "limits": [
+    "Resource-value entropy is not spatial organization, behavioral complexity or ecosystem quality",
+    "Sampled controller-content persistence is not ancestry or continuous survival",
+    "No simulations, model inference or use of the 66 unspent executions"
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.venv/bin/python",
+  "-B",
+  "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/external/coralai/experiments/coral_dev/headless_coral.py",
+  "--config",
+  "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/results/week14/food_geometry_pilot_20261202/configs/ring_seed42.json",
+  "--visual-recording-spec",
+  "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/results/week14/food_geometry_pilot_20261202/visual_spec.json"
+]

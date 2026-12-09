@@ -1,0 +1,304 @@
+{
+  "schema_version": 2,
+  "protocol_id": "original_coralai_three_mode_replicated_v2",
+  "simulator": "original_torch_taichi_coralai",
+  "physics_contract": "coral_dev_perimeter8_v1",
+  "renderer": "occupancy_binary_nearest_v1",
+  "model": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c"
+  },
+  "base_config": {
+    "steps": 200,
+    "shape": 48,
+    "backend": "cpu",
+    "device": "cpu",
+    "seed": 303,
+    "env": "trail",
+    "env_param": 4,
+    "env_options": {
+      "spawn": "spread",
+      "trail_width": 4.0,
+      "max_capacity": 20.0,
+      "inject_rate": 0.04,
+      "shift_interval": 25,
+      "shift_cells": 4
+    },
+    "save_frame_states": true,
+    "frame_state_format": "pt",
+    "log_resource_metrics": false,
+    "log_cell_events": false,
+    "save_initial_checkpoint": true,
+    "infra_decay": 0.01,
+    "defense_coeff": 0.0,
+    "radiate_interval": 50,
+    "mutation_enabled": true,
+    "cleanup_interval": 1000,
+    "emergency_pop_cap": 1000,
+    "checkpoint_interval": 200,
+    "log_interval": 1,
+    "screenshot_interval": 20,
+    "max_screenshots": 11,
+    "resume_from": null
+  },
+  "capture": {
+    "captured_updates": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "scored_updates": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "phase": "after all operations at completed update",
+    "initial_update_scored": false
+  },
+  "initial_state_policy": {
+    "kind": "fresh_seeded_original_NEAT_per_evaluation",
+    "same_seed_matches": [
+      "initial_cell_tensor",
+      "initial_resource_reserve",
+      "50_initial_controllers",
+      "controller_registry",
+      "Torch_NumPy_Python_RNG"
+    ],
+    "optimizer_rng_separate": true,
+    "checkpoint_zero_required": true,
+    "cpu_atomic_reexecution_may_diverge": true
+  },
+  "parameter_space": {
+    "identity": "temporal_movement_v1",
+    "bounds": {
+      "shift_interval": {
+        "min": 10,
+        "max": 60,
+        "integer": true
+      },
+      "shift_cells": {
+        "min": 1,
+        "max": 8,
+        "integer": true
+      }
+    },
+    "decoder": "clip normalized vector to [0,1]; affine map; Python round to integer; write env_options only"
+  },
+  "seeds": {
+    "optimizer": [
+      0
+    ],
+    "training": [
+      303,
+      7,
+      13
+    ],
+    "confirmation": [
+      610001,
+      610002,
+      610003
+    ],
+    "development_optimizer": [
+      0
+    ],
+    "development_evaluation": [
+      303,
+      7
+    ]
+  },
+  "confirmation_seed_audit": {
+    "path": "configs/shared_three_mode/confirmation_seed_audit.json",
+    "sha256": "e8e61449ad965862eb5cb41ed285dd6ed3264474f4d3f9f7c8a9aa4f15a68a57"
+  },
+  "supervised_target": {
+    "text": "branching colonies",
+    "construction": "one exact literal prompt; no template, prefix, suffix or ensemble",
+    "source": "configs/coralai_supervised.search.json",
+    "source_sha256": "31e09482836eac95615b47c4a67f6d230c01963551448edde5f1190bd8e962f7"
+  },
+  "modes": {
+    "supervised": {
+      "objective": "asal_metrics.calc_supervised_target_score on ten scored frame embeddings and the one literal target",
+      "seed_aggregation": "mean loss + 1.0 * sample standard deviation",
+      "spread_penalty": 1.0,
+      "optimizer": "evosax.Sep_CMA_ES",
+      "sigma": 0.1
+    },
+    "temporal_novelty": {
+      "objective": "asal_metrics.calc_open_endedness_score on ten scored frame embeddings; unchanged zero mask",
+      "seed_aggregation": "mean loss + 1.0 * sample standard deviation",
+      "spread_penalty": 1.0,
+      "optimizer": "evosax.Sep_CMA_ES",
+      "sigma": 0.1
+    },
+    "illumination": {
+      "objective": "embedding diversity via main_illuminate.select_archive; temporal and text scores diagnostic only",
+      "descriptor": "L2 normalize the equal seed mean of within-seed execution-replicate means of final-frame normalized CLIP embeddings; no temporal pooling",
+      "optimizer": "retained-parent Gaussian perturbation in normalized decoded coordinates",
+      "sigma": 0.1
+    }
+  },
+  "references": {
+    "baseline": {
+      "steps": 200,
+      "shape": 48,
+      "backend": "cpu",
+      "device": "cpu",
+      "seed": 303,
+      "env": "trail",
+      "env_param": 4,
+      "env_options": {
+        "spawn": "spread",
+        "trail_width": 4.0,
+        "max_capacity": 20.0,
+        "inject_rate": 0.04,
+        "shift_interval": 0,
+        "shift_cells": 4
+      },
+      "save_frame_states": true,
+      "frame_state_format": "pt",
+      "log_resource_metrics": false,
+      "log_cell_events": false,
+      "save_initial_checkpoint": true,
+      "infra_decay": 0.01,
+      "defense_coeff": 0.0,
+      "radiate_interval": 50,
+      "mutation_enabled": true,
+      "cleanup_interval": 1000,
+      "emergency_pop_cap": 1000,
+      "checkpoint_interval": 200,
+      "log_interval": 1,
+      "screenshot_interval": 20,
+      "max_screenshots": 11,
+      "resume_from": null
+    },
+    "handmade": {
+      "steps": 200,
+      "shape": 48,
+      "backend": "cpu",
+      "device": "cpu",
+      "seed": 303,
+      "env": "trail",
+      "env_param": 4,
+      "env_options": {
+        "spawn": "spread",
+        "trail_width": 4.0,
+        "max_capacity": 20.0,
+        "inject_rate": 0.04,
+        "shift_interval": 25,
+        "shift_cells": 4
+      },
+      "save_frame_states": true,
+      "frame_state_format": "pt",
+      "log_resource_metrics": false,
+      "log_cell_events": false,
+      "save_initial_checkpoint": true,
+      "infra_decay": 0.01,
+      "defense_coeff": 0.0,
+      "radiate_interval": 50,
+      "mutation_enabled": true,
+      "cleanup_interval": 1000,
+      "emergency_pop_cap": 1000,
+      "checkpoint_interval": 200,
+      "log_interval": 1,
+      "screenshot_interval": 20,
+      "max_screenshots": 11,
+      "resume_from": null
+    }
+  },
+  "budgets": {
+    "study": {
+      "scalar_population": 5,
+      "scalar_generations": 3,
+      "proposals_per_mode": 15,
+      "illumination_initial": 5,
+      "illumination_children": 5,
+      "illumination_updates": 2,
+      "archive_capacity": 5,
+      "k_nbrs": 2,
+      "identified_reexecutions": 0,
+      "maximum_simulator_executions": 336
+    }
+  },
+  "accounting": {
+    "scalar_duplicates": "Consume proposal slots; reuse only matching configuration/seed/replicate/contract recorded execution",
+    "illumination_duplicates": "Reject previously decoded worlds within the archive search and redraw; rejections recorded, maximum 10000 attempts",
+    "cache_scope": "Current identified study only, including explicit resume of completed executions; never import historical evaluations",
+    "references": "Two configurations, three seeds, two execution replicates in each phase; shared across modes",
+    "confirmation": "Freeze both scalar winners and every retained archive entry before any confirmation execution; no confirmation selection",
+    "failed_attempts": "Consume the same 336-attempt ceiling; stop without automatic retries",
+    "initial_integrity": "First two handmade training-reference executions, seed 303 replicates 0 and 1, count within training references; verify before continuing"
+  },
+  "selection": {
+    "scalar": "lowest training aggregate among handmade and proposals; improvement must exceed 1e-7; earlier entry wins ties; baseline excluded",
+    "illumination": "greedy minimum mean k-neighbor negative cosine removal; first pool row wins exact removal ties; survivors keep pool order",
+    "archive_reporting": "report every retained entry; unweighted entry mean within each optimizer seed; never select an archive champion by confirmation measurements"
+  },
+  "measurements": {
+    "primary": "late_occupied_fraction",
+    "primary_completed_updates": [
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "secondary": [
+      "final_occupied_fraction",
+      "late_occupancy_turnover",
+      "final_genome_shannon_bits",
+      "final_occupied_genome_ids"
+    ],
+    "late_turnover_intervals": [
+      [
+        100,
+        120
+      ],
+      [
+        120,
+        140
+      ],
+      [
+        140,
+        160
+      ],
+      [
+        160,
+        180
+      ],
+      [
+        180,
+        200
+      ]
+    ],
+    "sampling": "genome entropy only at saved states; not continuous entropy; no lineage persistence measurement",
+    "comparison": "Average execution replicates within each simulation seed; present three paired seed differences against both references. Archive entries have equal weight; no archive champion selected from confirmation."
+  },
+  "source_policy": "Freeze local source checkpoint before execution; record exact source/runtime/model/renderer/protocol identities, per-process runtime observations and separate execution identities. No implementation edits during collection.",
+  "execution_replicates": [
+    0,
+    1
+  ],
+  "replicate_policy": {
+    "identity": "Separate executions at the identical simulation seed and initial-condition policy; replicate ID is never an RNG input",
+    "scalar_aggregation": "Arithmetic mean of execution losses within seed, then mean plus sample standard deviation across three seed means; robustness heuristic, not a confidence interval",
+    "descriptor_aggregation": "Arithmetic mean of final-frame embeddings within seed, equal mean across seeds, then one L2 normalization; no temporal pooling",
+    "cache": "Invocation-local effective configuration, seed, execution replicate ID and complete evaluation contract; a hit identifies one recorded execution"
+  }
+}

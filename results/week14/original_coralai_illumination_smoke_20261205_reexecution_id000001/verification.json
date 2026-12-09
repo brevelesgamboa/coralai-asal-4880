@@ -1,0 +1,12 @@
+{
+  "operation": "fresh simulation re-execution from saved effective config and seed; not saved-frame export",
+  "candidate_id": 1,
+  "source": "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880/results/week14/original_coralai_illumination_smoke_20261205",
+  "physics_contract": "coral_dev_perimeter8_v1",
+  "initial_controller_parameters_equal": true,
+  "final_preview_bytes_equal": true,
+  "maximum_embedding_absolute_difference": 0.0,
+  "bitwise_embeddings_equal": true,
+  "simulation_executions": 1,
+  "interpretation": "CPU atomic scheduling can change trajectories despite identical config/seed; no equivalence assumed"
+}

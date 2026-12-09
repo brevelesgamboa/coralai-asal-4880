@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-06T02:05:53.528903+00:00",
+  "roots": [
+    "configs",
+    "results",
+    "illumination_results",
+    "data",
+    "external/coralai/runs",
+    ".cache"
+  ],
+  "suffixes": [
+    ".json",
+    ".jsonl",
+    ".csv",
+    ".txt",
+    ".md"
+  ],
+  "excluded_directory_names": [
+    "source",
+    "snapshot",
+    "matplotlib",
+    "pip",
+    "taichi"
+  ],
+  "maximum_text_file_bytes": 10000000,
+  "text_files_checked": 8418,
+  "ordered_path_and_content_inventory_sha256": "49aa8a02fc0e6fb2f18c983ab3085e201520994506b23961d1ab1b306a1a4fe6",
+  "individual_seed_values_found": [
+    0,
+    7,
+    13,
+    21,
+    31,
+    42,
+    43,
+    44,
+    45,
+    46,
+    99,
+    101,
+    202,
+    303,
+    404,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110
+  ],
+  "reserved_confirmation_seeds": [
+    610001,
+    610002,
+    610003
+  ],
+  "reserved_seed_token_matches": [],
+  "scope": "Recorded text/configuration/run metadata, including ignored raw storage. Binary-only artifacts are not interpreted. Source copies are excluded. Declarations added after this audit do not imply seed execution."
+}

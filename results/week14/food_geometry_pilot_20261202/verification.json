@@ -1,0 +1,102 @@
+{
+  "protocol_sha256": "775a78aec4f4c7a84f3954022b1c83df28c170b266ce2a95f8da069230e380a4",
+  "frozen_protocol_and_sources_unchanged": true,
+  "executions": [
+    {
+      "run_id": "ribbon_seed42",
+      "completed_steps": 1000,
+      "simulation_seconds": 130.56883845099946,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ribbon_seed42/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ribbon_seed42/run/checkpoint_0001000"
+      ]
+    },
+    {
+      "run_id": "ring_seed42",
+      "completed_steps": 1000,
+      "simulation_seconds": 124.79781376301253,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed42/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed42/run/checkpoint_0001000"
+      ]
+    },
+    {
+      "run_id": "two_patches_seed42",
+      "completed_steps": 1000,
+      "simulation_seconds": 118.97081194299972,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/two_patches_seed42/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/two_patches_seed42/run/checkpoint_0001000"
+      ]
+    },
+    {
+      "run_id": "ribbon_seed43",
+      "completed_steps": 1000,
+      "simulation_seconds": 159.68583995499648,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ribbon_seed43/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ribbon_seed43/run/checkpoint_0001000"
+      ]
+    },
+    {
+      "run_id": "ring_seed43",
+      "completed_steps": 1000,
+      "simulation_seconds": 157.3211750509945,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed43/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/ring_seed43/run/checkpoint_0001000"
+      ]
+    },
+    {
+      "run_id": "two_patches_seed43",
+      "completed_steps": 1000,
+      "simulation_seconds": 149.1381412030023,
+      "raw_checkpoint_paths": [
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/two_patches_seed43/run/checkpoint_0000000",
+        "/home/sparky/Documents/School/CSC 4880/coralai-asal-4880-development-prep/.cache/food_geometry_pilot_20261202/two_patches_seed43/run/checkpoint_0001000"
+      ]
+    }
+  ],
+  "simulation_attempts": 6,
+  "retries": 0,
+  "optimization_runs": 0,
+  "translation": false,
+  "reversal": false,
+  "all_effective_configs_and_runtime_fingerprints_match": true,
+  "completed_updates_total": 6000,
+  "captures": 606,
+  "event_records": 6000,
+  "resource_records": 6006,
+  "aligned_event_intervals": 600,
+  "seed_gate_files": [
+    "seed42_validation.json",
+    "seed43_validation.json"
+  ],
+  "first_seed_gate_before_second_seed": "Enforced by frozen run_all source, exercised by mocked failure-isolation regression, and observed in serial execution output.",
+  "regression_tests_passed": 65,
+  "independent_checks_file": "independent_checks.json",
+  "videos": [
+    {
+      "width": 1920,
+      "height": 900,
+      "r_frame_rate": "5/1",
+      "duration": "20.200000",
+      "nb_read_frames": "101"
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "r_frame_rate": "5/1",
+      "duration": "20.200000",
+      "nb_read_frames": "101"
+    }
+  ],
+  "trusted_renderer_max_error": 0.0,
+  "raw_bytes": 974556800,
+  "compact_bytes_before_final_inventory": 65205356,
+  "disk_budget_bytes": 6442450944,
+  "historical_dense_evidence_hashes_unchanged": true,
+  "limitations": "Two exploratory seeds; repeated observations within runs; geometry-dependent initial E/I; spatial reserve gradients transported with exactly matched value distribution. Seven cells deplete at1000. No claim of generalization/adaptation/complexity/behavioral diversity.",
+  "warnings": "Existing Taichi i64-to-i32 precision warnings in compiler logs; no execution, capture, budget, source-identity or decoding errors.",
+  "assessment": "Resource-aligned bands and patch cores are clearer in seed42. Seed43 has much more persistent diffuse/background occupancy. Own-food/churn rankings vary by seed. Macro-footprints primarily follow imposed food layouts. Ring is a legible later motion-control candidate, with no consistent performance winner."
+}

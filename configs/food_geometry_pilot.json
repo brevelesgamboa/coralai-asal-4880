@@ -1,0 +1,11 @@
+{
+  "seeds": [42, 43],
+  "steps": 1000,
+  "shape": 400,
+  "capture_interval": 10,
+  "layouts": {
+    "ribbon": null,
+    "ring": {"kind": "ring", "center": [199.5, 199.5], "radius": 112.0},
+    "two_patches": {"kind": "two_patches", "centers": [[119.5, 199.5], [279.5, 199.5]]}
+  }
+}

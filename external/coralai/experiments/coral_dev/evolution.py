@@ -21,8 +21,17 @@ def kill_random_chunk(evolver, radius=5):
     evolver.set_chunk(-1, x, y, radius)
 
 
-def apply_radiation_mutation(evolver, n_spots=5, spot_live_radius=2, spot_dead_radius=4, seed_empty=True):
-    """Spatial NEAT radiation: kill a circle, then mutate or crossover at that spot."""
+def apply_radiation_mutation(
+    evolver,
+    n_spots=5,
+    spot_live_radius=2,
+    spot_dead_radius=4,
+    seed_empty=True,
+    mutation_enabled: bool = True,
+):
+    """Spatial NEAT radiation: kill a circle, then mutate/reseed or crossover at that spot."""
+    if not isinstance(mutation_enabled, bool):
+        raise ValueError("mutation_enabled must be a boolean")
     inds = evolver.substrate.ti_indices[None]
     xs = torch.randint(0, evolver.substrate.w, (n_spots,))
     ys = torch.randint(0, evolver.substrate.h, (n_spots,))
@@ -39,11 +48,15 @@ def apply_radiation_mutation(evolver, n_spots=5, spot_live_radius=2, spot_dead_r
             evolver.set_chunk(rand_genome_key, xs[i], ys[i], spot_live_radius)
         else:
             if random.random() < 0.5:
-                # Mutate
-                new_genome = copy.deepcopy(evolver.genomes[genome_key])
-                new_genome.mutate(evolver.neat_config.genome_config)
-                new_key = evolver.add_organism_get_key(new_genome)
-                evolver.set_chunk(new_key, xs[i], ys[i], spot_live_radius)
+                if mutation_enabled:
+                    # Mutate
+                    new_genome = copy.deepcopy(evolver.genomes[genome_key])
+                    new_genome.mutate(evolver.neat_config.genome_config)
+                    new_key = evolver.add_organism_get_key(new_genome)
+                    evolver.set_chunk(new_key, xs[i], ys[i], spot_live_radius)
+                else:
+                    # Mutation disabled: reseed cleared patch with unmutated surviving genome
+                    evolver.set_chunk(genome_key, xs[i], ys[i], spot_live_radius)
             else:
                 # Crossover
                 new_genome = neat.DefaultGenome(str(len(evolver.genomes)))

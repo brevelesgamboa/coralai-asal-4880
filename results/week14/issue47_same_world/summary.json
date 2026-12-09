@@ -1,0 +1,84 @@
+{
+  "expected_executions": 202,
+  "eligible_executions": 202,
+  "coverage_by_group": {
+    "exploratory_context": 1,
+    "search_selection": 195,
+    "heldout": 6
+  },
+  "with_event_records": 0,
+  "validation": {
+    "max_abs_loss_reproduction_error": 2.663738312147501e-07,
+    "capture_timestamps_checked": 2282,
+    "scored_frame_pairs": 2020,
+    "excluded_executions": 0
+  },
+  "scored_updates": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200
+  ],
+  "analysis_window": [
+    20,
+    200
+  ],
+  "selected_id": "g02_c02",
+  "controls_scored": true,
+  "direction": "Lower ASAL loss = greater image novelty; novelty_display=(T-1)/T-loss. Direct change has no usefulness direction.",
+  "definitions": "Snapshot ongoing/first-to-final change reuse change_summary on scored frames only. No late-only summary is compared with a full-window image loss. Endpoint genome switches require occupancy at both ends and differ from phase replacement events. Closest-prior intervals follow the actual ASAL match; masked negative cosines are floored at zero. Events average per-update rates over (start,end].",
+  "statistics": "Descriptive Spearman ranks within each search seed over ALL proposals; repeated configurations are retained as separate executions. Frames and overlapping intervals are not replicates. Rankings aggregate balanced candidates equally over search seeds; selection_loss retains mean+penalty*sampleSD. No pooled-frame p-values or independence claims.",
+  "mean_seed_rho": {
+    "snapshot_ongoing_change": 0.08208882016081473,
+    "snapshot_changed_from_first": 0.0009084846936596539,
+    "closest_prior_occupancy_change": 0.2552041783139702,
+    "endpoint_genome_switch_fraction": 0.15329067693807674,
+    "event_churn_rate": null,
+    "event_replacement_rate": null
+  },
+  "balanced_selection_statistic_rho": {
+    "snapshot_ongoing_change": 0.17106189918389578,
+    "snapshot_changed_from_first": 0.5602335560899113,
+    "closest_prior_occupancy_change": 0.20085509378447958,
+    "endpoint_genome_switch_fraction": 0.3170742920191247,
+    "event_churn_rate": null,
+    "event_replacement_rate": null
+  },
+  "baseline_selected_mean_differences": {
+    "search_selection": {
+      "loss_improvement_hand_minus_selected": 0.00039802551225213517,
+      "snapshot_ongoing_change_selected_minus_hand": -0.004870756172839499,
+      "snapshot_changed_from_first_selected_minus_hand": 0.012586805555555544,
+      "closest_prior_occupancy_change_selected_minus_hand": -0.019306198559670754,
+      "endpoint_genome_switch_fraction_selected_minus_hand": -0.002202289094650207,
+      "event_churn_rate_selected_minus_hand": null,
+      "event_replacement_rate_selected_minus_hand": null
+    },
+    "heldout": {
+      "loss_improvement_hand_minus_selected": -0.00024861768685076796,
+      "snapshot_ongoing_change_selected_minus_hand": -0.009934413580246904,
+      "snapshot_changed_from_first_selected_minus_hand": -0.017071759259259245,
+      "closest_prior_occupancy_change_selected_minus_hand": -0.020029578189300404,
+      "endpoint_genome_switch_fraction_selected_minus_hand": -0.0030542695473251024,
+      "event_churn_rate_selected_minus_hand": null,
+      "event_replacement_rate_selected_minus_hand": null
+    }
+  },
+  "limitations": [
+    "No transient event rates can be recovered from sparse captures. Missing event files are not zero rates.",
+    "First-to-final XOR measures endpoint displacement, not continuous persistence or behavioral usefulness.",
+    "Three shared search seeds and adaptive/repeated candidates limit generalization. Held-out results are kept separate.",
+    "Food display invariance excludes direct rendering leakage only; real environmental effects remain possible."
+  ],
+  "additional_recording": {
+    "necessary_for": "Transient churn and phase genome replacements aligned to image intervals",
+    "minimum": "Fresh hand and selected executions on the same three held-out seeds, 200 updates each, with log_cell_events=true. Recompute embeddings on those executions; never attach them to old embeddings. Retain config/meta, completed_update, per-update occupied_before/after, net_gains/losses, every phase *_replacements, timestamped frame/resource captures, and state/image/embedding/source/model hashes.",
+    "note": "Existing trail checkpoint restore cannot provide the missing historical events. No replay or simulation was run here."
+  }
+}

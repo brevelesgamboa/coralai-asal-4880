@@ -1,0 +1,12 @@
+{
+  "initial_controller_parameters_equal": true,
+  "initial_genomes_equal": true,
+  "initial_registries_equal": true,
+  "initial_rng_states_equal": true,
+  "initial_registered_controllers": 50,
+  "initial_states_identical": true,
+  "nominal_budgets_identical_at_all_samples": true,
+  "maximum_actual_supply_difference": 3.970700163336005e-05,
+  "absolute_supply_tolerance": 0.005,
+  "clipping": 0
+}

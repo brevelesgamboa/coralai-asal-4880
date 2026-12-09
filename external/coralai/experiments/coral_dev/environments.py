@@ -227,7 +227,10 @@ class PatchesEnvironment(StartEnvironment):
                  inject_rate: float = 0.06,
                  spawn_interval: int = 250,
                  n_spawn: int = None,
-                 seed_infra: float = 0.4):
+                 seed_infra: float = 0.4,
+                 weather_seed: int = None):
+        if weather_seed is not None and (isinstance(weather_seed, bool) or not isinstance(weather_seed, int) or weather_seed < 0):
+            raise ValueError("weather_seed must be a non-negative integer or None")
         self.n_patches         = max(1, int(n_patches))
         self.patch_radius_frac = float(patch_radius_frac)
         self.max_capacity      = float(max_capacity)
@@ -235,8 +238,17 @@ class PatchesEnvironment(StartEnvironment):
         self.spawn_interval    = max(1, int(spawn_interval))
         self.n_spawn           = int(n_spawn) if n_spawn is not None else self.n_patches
         self.seed_infra        = float(seed_infra)
+        self.weather_seed      = weather_seed
+        self._weather_rng      = random.Random(weather_seed) if weather_seed is not None else random
         self._capacity  = None   # (W, H) tensor; 0 = dead, >0 = energy reserve
         self._step_count = 0
+        self._initial_capacity = 0.0
+        self._added_capacity = 0.0
+        self._requested = 0.0
+        self._delivered = 0.0
+        self._clipped = 0.0
+        self._spawn_events = 0
+        self._last_injection = None
         self._xs = None          # cached arange tensors for patch drawing
         self._ys = None
 
@@ -252,29 +264,49 @@ class PatchesEnvironment(StartEnvironment):
         self._ensure_coords(w, h, device)
         radius = self.patch_radius_frac * min(w, h)
         inds = substrate.ti_indices[None]
+        added = 0.0
         for _ in range(n):
-            cx = random.uniform(0, w)
-            cy = random.uniform(0, h)
+            cx = self._weather_rng.uniform(0, w)
+            cy = self._weather_rng.uniform(0, h)
             dist_sq = (self._xs - cx) ** 2 + (self._ys - cy) ** 2
             circle = (dist_sq <= radius ** 2).float()
             # Only activate cells that are currently dead (capacity == 0)
             new_cells = circle * (self._capacity == 0).float()
-            self._capacity += new_cells * self.max_capacity
+            cap_add = new_cells * self.max_capacity
+            self._capacity += cap_add
+            added += float(cap_add.double().sum())
             substrate.mem[0, inds.infra].add_(new_cells * self.seed_infra).clamp_(0, 100)
+        self._added_capacity += added
+        self._spawn_events += 1
 
     def seed(self, substrate):
         mem = substrate.mem
         w, h = mem.shape[2], mem.shape[3]
         device = substrate.torch_device
+        self._weather_rng = random.Random(self.weather_seed) if self.weather_seed is not None else random
         self._capacity = torch.zeros(w, h, device=device)
         self._step_count = 0
+        self._initial_capacity = 0.0
+        self._added_capacity = 0.0
+        self._requested = 0.0
+        self._delivered = 0.0
+        self._clipped = 0.0
+        self._spawn_events = 0
+        self._last_injection = torch.zeros_like(self._capacity)
         self._add_patches(self.n_patches, w, h, substrate)
+        self._initial_capacity = float(self._capacity.double().sum())
+        self._added_capacity = 0.0
 
     def step(self, substrate):
         inds = substrate.ti_indices[None]
         # Release energy proportional to remaining reserve; deplete reserve
         injection = self._capacity.clamp(max=self.inject_rate)
+        before = substrate.mem[0, inds.energy].double()
         substrate.mem[0, inds.energy].add_(injection).clamp_(0, 100)
+        self._requested += float(injection.double().sum())
+        self._delivered += float((substrate.mem[0, inds.energy].double() - before).sum())
+        self._clipped += float((before + injection.double() - 100).clamp(min=0).sum())
+        self._last_injection = injection
         self._capacity.sub_(injection).clamp_(min=0)
 
         self._step_count += 1
@@ -283,12 +315,26 @@ class PatchesEnvironment(StartEnvironment):
             w, h = mem.shape[2], mem.shape[3]
             self._add_patches(self.n_spawn, w, h, substrate)
 
+    def resource_state(self):
+        return {
+            "completed_update": self._step_count,
+            "capacity": self._capacity.detach().cpu(),
+            "last_injection": self._last_injection.detach().cpu(),
+            "initial_capacity": self._initial_capacity,
+            "cumulative_added_capacity": self._added_capacity,
+            "remaining_capacity": float(self._capacity.double().sum()),
+            "cumulative_requested": self._requested,
+            "cumulative_delivered": self._delivered,
+            "cumulative_clipped": self._clipped,
+            "spawn_events": self._spawn_events,
+        }
+
     @property
     def persist(self) -> bool:
         return True
 
     def to_dict(self) -> dict:
-        return {
+        d = {
             "name":              self.name,
             "n_patches":         self.n_patches,
             "patch_radius_frac": self.patch_radius_frac,
@@ -297,6 +343,9 @@ class PatchesEnvironment(StartEnvironment):
             "spawn_interval":    self.spawn_interval,
             "n_spawn":           self.n_spawn,
         }
+        if self.weather_seed is not None:
+            d["weather_seed"] = self.weather_seed
+        return d
 
 
 # ---------------------------------------------------------------------------
@@ -517,6 +566,10 @@ class TrailEnvironment(StartEnvironment):
       n_founders     : int   — founder blobs at the start (3)
       founder_radius : float — founder blob radius in cells (3.0)
       spawn_frac     : float — side of the founder spawn box, fraction of min(W,H) (0.12)
+      shift_interval : int   — completed updates between reserve translations; 0 disables
+      shift_cells    : int   — cells to translate remaining reserve along y, with wrapping
+      reverse_after_update : int — 0 disables; reverse later scheduled shifts strictly after this completed update
+      resource_layout : dict — optional matched-area ring/two_patches; None preserves ribbon
     """
     name = "trail"
 
@@ -532,7 +585,49 @@ class TrailEnvironment(StartEnvironment):
                  seed_infra: float = 0.4,
                  n_founders: int = 1,
                  founder_radius: float = 3.0,
-                 spawn_frac: float = 0.01):
+                 spawn_frac: float = 0.01,
+                 shift_interval: int = 0,
+                 shift_cells: int = 1,
+                 reverse_after_update: int = 0,
+                 release_schedule: dict = None,
+                 resource_layout: dict = None,
+                 food_design=None):
+        if resource_layout is not None:
+            from resource_geometry import validate_layout
+            validate_layout(resource_layout)
+        if food_design is not None:
+            from food_design import compile_design
+            if resource_layout is not None:
+                raise ValueError("A food design cannot also use resource_layout")
+            compile_design(food_design)
+        self.food_design = food_design
+        self.food_design_reference = None
+        self.resource_layout = resource_layout
+        self.layout_metadata = None
+        if spawn not in {"spread", "corner"}:
+            raise ValueError("trail spawn must be spread or corner")
+        for key, value in (("trail_width", trail_width), ("max_capacity", max_capacity),
+                           ("inject_rate", inject_rate)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                raise ValueError(f"trail {key} must be finite and positive")
+        for key, value in (("shift_interval", shift_interval), ("shift_cells", shift_cells),
+                           ("reverse_after_update", reverse_after_update)):
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ValueError(f"trail {key} must be a nonnegative integer")
+        if release_schedule is not None:
+            if (not isinstance(release_schedule, dict) or set(release_schedule) !=
+                    {"cycle_updates", "feeding_updates", "rate_multiplier"}):
+                raise ValueError("release_schedule requires cycle_updates, feeding_updates, rate_multiplier")
+            cycle, feeding, multiplier = (release_schedule[k] for k in
+                                         ("cycle_updates", "feeding_updates", "rate_multiplier"))
+            if (any(isinstance(v, bool) or not isinstance(v, int) for v in (cycle, feeding))
+                    or not 0 < feeding <= cycle):
+                raise ValueError("release_schedule requires 0 < feeding_updates <= cycle_updates (integers)")
+            if (isinstance(multiplier, bool) or not isinstance(multiplier, (int, float))
+                    or not math.isfinite(multiplier) or multiplier <= 0
+                    or not math.isfinite(inject_rate * multiplier)):
+                raise ValueError("release_schedule rate_multiplier must give a finite positive rate")
+        self.release_schedule = dict(release_schedule) if release_schedule is not None else None
         self.n_lanes        = max(1, int(n_lanes))
         self.spawn          = spawn
         self.trail_width    = float(trail_width)
@@ -546,6 +641,11 @@ class TrailEnvironment(StartEnvironment):
         self.n_founders     = max(1, int(n_founders))
         self.founder_radius = float(founder_radius)
         self.spawn_frac     = float(spawn_frac)
+        # Periodically translate only the remaining food reserve along y,
+        # wrapping at the boundary. Never move cells or replenish the reserve.
+        self.shift_interval = shift_interval
+        self.shift_cells = shift_cells
+        self.reverse_after_update = reverse_after_update
         self._capacity = None   # (w, h) energy reserve left on the trail
 
     # ------------------------------------------------------------------
@@ -612,8 +712,24 @@ class TrailEnvironment(StartEnvironment):
         device = substrate.torch_device
         inds = substrate.ti_indices[None]
 
-        trail, prog = self._build_trail(w, h, device)
-        self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
+        if self.food_design is not None:
+            from food_design import compile_design
+            compiled = compile_design(self.food_design)
+            if compiled["capacity"].shape != (w, h):
+                raise ValueError("Food design grid does not match the substrate")
+            trail = torch.from_numpy(compiled["mask"].astype("float32")).to(device)
+            self._capacity = torch.from_numpy(compiled["capacity"]).to(device)
+        else:
+            trail, prog = self._build_trail(w, h, device)
+        if self.resource_layout is not None:
+            from resource_geometry import rearrange_ribbon
+            trail, prog, self.layout_metadata = rearrange_ribbon(trail, prog, self.resource_layout)
+        if self.food_design is None:
+            self._capacity = trail * self.max_capacity * (1.0 + self.goal_boost * prog)
+        self._step_count = 0
+        self._initial_capacity = float(self._capacity.double().sum())
+        self._requested = self._delivered = self._clipped = 0.0
+        self._last_injection = torch.zeros_like(self._capacity)
 
         if self.spawn == "corner":
             gmap = self._founder_map(w, h, device)
@@ -629,25 +745,83 @@ class TrailEnvironment(StartEnvironment):
         mem[0, inds.energy].add_(lit * self.init_energy).clamp_(0, 100)
         mem[0, inds.infra].add_(lit * self.seed_infra).clamp_(0, 100)
 
+    def freeze_design(self, directory):
+        """Snapshot loaded values and effective release/movement settings before running."""
+        if self.food_design is None:
+            return None
+        from food_design import save_design, SETTINGS
+        effective = self.food_design.copy()
+        effective.settings = {k: getattr(self, k) for k in SETTINGS}
+        self.food_design_reference = save_design(effective, directory)
+        return self.food_design_reference
+
     def step(self, substrate):
         inds = substrate.ti_indices[None]
-        injection = self._capacity.clamp(max=self.inject_rate)
+        self._step_count += 1
+        if self.shift_interval and self._step_count % self.shift_interval == 0:
+            # The movement at the enabling update retains its original direction.
+            shift = (-self.shift_cells if self.reverse_after_update
+                     and self._step_count > self.reverse_after_update else self.shift_cells)
+            self._capacity = torch.roll(self._capacity, shift, dims=1)
+        # Update 1 is the first feeding update; update `feeding_updates` is
+        # included, and the next update starts the pause. Only reserves move.
+        rate = self.inject_rate
+        if self.release_schedule is not None:
+            schedule = self.release_schedule
+            feeding = (self._step_count - 1) % schedule["cycle_updates"] < schedule["feeding_updates"]
+            rate *= schedule["rate_multiplier"] if feeding else 0.0
+        injection = self._capacity.clamp(max=rate)
+        before = substrate.mem[0, inds.energy].double()
         substrate.mem[0, inds.energy].add_(injection).clamp_(0, 100)
+        self._requested += float(injection.double().sum())
+        self._delivered += float((substrate.mem[0, inds.energy].double() - before).sum())
+        self._clipped += float((before + injection.double() - 100).clamp(min=0).sum())
+        self._last_injection = injection
         self._capacity.sub_(injection).clamp_(min=0)
+
+    def resource_state(self):
+        """Food state and measured external supply after completed updates."""
+        return {
+            "completed_update": self._step_count,
+            "capacity": self._capacity.detach().cpu(),
+            "last_injection": self._last_injection.detach().cpu(),
+            "initial_capacity": self._initial_capacity,
+            "remaining_capacity": float(self._capacity.double().sum()),
+            "cumulative_requested": self._requested,
+            "cumulative_delivered": self._delivered,
+            "cumulative_clipped": self._clipped,
+        }
 
     @property
     def persist(self) -> bool:
         return True
 
     def to_dict(self) -> dict:
+        if self.food_design is not None:
+            from food_design import compile_design, SETTINGS
+            compiled = compile_design(self.food_design)
+            return {"name": self.name, **{k: getattr(self, k) for k in SETTINGS},
+                    "init_energy": self.init_energy, "seed_infra": self.seed_infra,
+                    "n_founders": self.n_founders, "founder_radius": self.founder_radius,
+                    "margin_frac": self.margin_frac, "spawn_frac": self.spawn_frac,
+                    "food_design": self.food_design_reference,
+                    "food_design_contract": compiled["contract"],
+                    **{k: compiled[k] for k in ("mask_sha256", "capacity_sha256",
+                        "covered_cells", "initial_reserve_total")}}
         return {
             "name": self.name, "n_lanes": self.n_lanes,
+            "spawn": self.spawn,
             "trail_width": self.trail_width, "wiggle_frac": self.wiggle_frac,
             "margin_frac": self.margin_frac, "max_capacity": self.max_capacity,
             "goal_boost": self.goal_boost, "inject_rate": self.inject_rate,
             "init_energy": self.init_energy, "seed_infra": self.seed_infra,
             "n_founders": self.n_founders, "founder_radius": self.founder_radius,
             "spawn_frac": self.spawn_frac,
+            "shift_interval": self.shift_interval, "shift_cells": self.shift_cells,
+            **({"reverse_after_update": self.reverse_after_update} if self.reverse_after_update else {}),
+            **({"release_schedule": dict(self.release_schedule)} if self.release_schedule is not None else {}),
+            **({"resource_layout": self.resource_layout, "layout_metadata": self.layout_metadata}
+               if self.resource_layout is not None else {}),
         }
 
 # ---------------------------------------------------------------------------
@@ -666,10 +840,33 @@ ENVIRONMENTS = {
 }
 
 
-def make_env(env_name: str, param=None) -> StartEnvironment:
-    """Instantiate a StartEnvironment by name with an optional numeric param."""
+def make_env(env_name: str, param=None, options=None) -> StartEnvironment:
+    """Instantiate by name/numeric param; optional supported trail settings."""
     if env_name not in ENVIRONMENTS:
         raise ValueError(
             f"Unknown env {env_name!r}. Choose from: {list(ENVIRONMENTS)}")
     cls = ENVIRONMENTS[env_name]
-    return cls(param) if param is not None else cls()
+    options = {} if options is None else options
+    if not isinstance(options, dict):
+        raise ValueError("env_options must be a JSON object")
+    trail_supported = {"spawn", "trail_width", "max_capacity", "inject_rate", "shift_interval", "shift_cells", "reverse_after_update", "release_schedule", "resource_layout", "food_design"}
+    patch_supported = {"weather_seed"}
+    if options:
+        if env_name == "trail":
+            if set(options) - trail_supported:
+                raise ValueError("env_options supports only trail spawn, trail_width, max_capacity, inject_rate, shift_interval, shift_cells, reverse_after_update, release_schedule, resource_layout, food_design")
+        elif env_name == "patches":
+            if set(options) - patch_supported:
+                raise ValueError("patches env_options supports only weather_seed")
+        else:
+            raise ValueError("env_options supports only trail or patches options")
+    if "food_design" in options:
+        from food_design import load_design, SETTINGS, trail_settings
+        if env_name != "trail" or param is not None or set(options) - (set(SETTINGS) | {"food_design"}):
+            raise ValueError("Food designs require trail without other geometry/capacity options or env_param")
+        design = load_design(options["food_design"])
+        settings = trail_settings(design.settings | {k: v for k, v in options.items() if k != "food_design"})
+        result = cls(food_design=design, **settings)
+        result.food_design_reference = options["food_design"]
+        return result
+    return cls(param, **options) if param is not None else cls(**options)

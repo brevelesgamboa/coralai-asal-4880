@@ -1,0 +1,15 @@
+{
+  "historical_128_adaptation": {
+    "label": "Historical 128-world style, current JAX adaptation",
+    "spec": {"backend": "jax", "pop_size": 128, "n_child": 32, "n_iters": 50, "rollout_steps": 500, "optimizer_seed": 0, "simulation_seed": 303},
+    "evidence": {
+      "population": "illumination_results/test4/pop.pkl: 128 rows, 4200 controller offsets, saved RGB 224x224",
+      "history": "illumination_results/test4/data.pkl: 50 loss records; planned iteration count is unrecorded",
+      "source": "8c2ae6e:main_illuminate.py and substrates/__init__.py",
+      "historical_factory": "JAX Coralai, grid 128, four genomes, hidden 16, base seed 0, init scale 0.1, default rollout 500",
+      "historical_algorithm": "Zero initial offsets, repeated first rollout; Gaussian additive mutation sigma default 0.1; nearest-neighbor embedding removal k default 2; CLIP default",
+      "missing": "Actual command, children, sigma, k, rollout override, optimizer/simulation keys, model weights, renderer/source identity and base tensors were not recorded",
+      "adaptation": "Current versioned eight-heading JAX backend, distinct initial offsets, fixed evaluation seed, pinned CLIP, recorded base tensors and IDs. Children 32 and k 2 are source defaults, 50 iterations follows the saved history length, seeds 0/303 are explicit development choices. This is a new search, not historical replay."
+    }
+  }
+}

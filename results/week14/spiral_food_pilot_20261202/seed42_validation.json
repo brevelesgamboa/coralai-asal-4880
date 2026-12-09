@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "runs": [
+    {
+      "key": "ring_seed42",
+      "reused": true,
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "budget_and_static_food_valid": true
+    },
+    {
+      "key": "spiral_seed42",
+      "reused": false,
+      "completed_steps": 1000,
+      "captures": 101,
+      "resource_checks": 1001,
+      "event_rows": 1000,
+      "source_identity_valid": true,
+      "budget_and_static_food_valid": true
+    }
+  ],
+  "initial_controller_equality": {
+    "initial_controller_parameters_equal": true,
+    "initial_genomes_equal": true,
+    "initial_registries_equal": true,
+    "initial_rng_states_equal": true,
+    "initial_registered_controllers": 50
+  },
+  "initial_channel_equality": {
+    "non_food_channels_equal": true,
+    "food_dependent_energy_and_infrastructure_expected": true
+  }
+}

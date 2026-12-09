@@ -1,0 +1,6 @@
+{
+  "simulator_attempts": 4,
+  "maximum_diagnostic_attempts": 4,
+  "simulation_cache_enabled": false,
+  "confirmation_executions": 0
+}

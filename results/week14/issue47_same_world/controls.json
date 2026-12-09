@@ -1,0 +1,98 @@
+{
+  "description": "Synthetic controls anchored to first scored hand/search-primary frame. Food/energy channel varies with frozen occupancy; companion reserve fields are fingerprinted separately because the binary renderer has no reserve input. Translation pads the whole saved pattern, then uses slice placement; no roll, clipping or wraparound.",
+  "canvas": 112,
+  "translation_offsets_xy": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ]
+  ],
+  "food_capacity_sha256": [
+    "d0e23c0c587f3dbd77d405e0de161e2e2f5c5cf840fc11b3a41fe5074e08ba30",
+    "8c42b6b38fc34906555ed60938a89684ab017f93d46f1dad79ac1a5eeb98836c",
+    "0d0d2c6d183d79d39fa8bcaeede25a3614653612565ff10921869c8e677696b5",
+    "a7e277f135037586b15d54ab7b1f09236688065134ce4b37ac213bd709b30681",
+    "1dfee7cf07cd39748c239f69a71eb17793effdc772257c882652eac8a4341ae4",
+    "f90aa571a109d7faf70fb8030a1a923ad7c81feb6593d940f19f9cc25efe78e6",
+    "381dffb0c6c94d018829a07117ab2e7cfb26c32c0695cd2571917258721c278a",
+    "0381b09d6273c863c2e6e28dcf523cc0e971eb4b97c007a6164a3b9e53f61a59",
+    "263c43928a35343371ffadcb09fef046292b09816c7a295f04470b3bcd293590",
+    "342c708a4bb6812b30096acdac5842aeb6210946e81cbaaee07df6e78701ac7e"
+  ],
+  "food_energy_sha256": [
+    "f5c7ee3ff69b6a519a1a00f5e12ee78efd6ce125f7b2e0b8e757871d1568d5fe",
+    "78965033c07d4cc56d8b4ec02a8038b7b2da375c609c074f4d02177692c09178",
+    "79c28790f2bb7842b574918403cc039add590512e3f14fe37a21eb865c4fb81f",
+    "619acbce03436d839868c67d43d618c518b57661f4a7434cb7fa4216f1a484ad",
+    "25f11ca5bbc057ffda243122558196c27eef0473c017769810c5b84975c59b40",
+    "78f787d1a8aa5d7ba283866fcaf04628f4cb4e110a42663f7dccea2d5881bb46",
+    "25c231439f0ba35883fec57ffd7b75dda8bf80929e8fb311142938becaa060cb",
+    "c57776e6170a4358bc1c958d89d8a31f07836ebb736bd25f8b6c0e6f6152c07f",
+    "a2d72aff01933379ad29dd0dfe6f14dc0c09435d856701bf42ace6863b2994b3",
+    "8343494329e6f1863f49cebb8fb5427d5d9e83b72b6a8617f411598276317b8f"
+  ],
+  "limitation": "Food display tests direct leakage only; it does not rule out food movement causing real occupancy changes. Translation sensitivity is descriptive, not automatically an objective defect.",
+  "anchor_max_abs_embedding_error": 0.0,
+  "model": {
+    "model": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "weights_sha256": "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c",
+    "device": "TFRT_CPU_0",
+    "load_seconds": 9.805418649993953,
+    "scoring_view": "Adaptation: binary genome >= 0, white occupied/black empty, x/y transpose, nearest 224x224, float32 /255; existing CLIP normalization. No energy, infrastructure, reserve, genome identity, labels, or text prompt.",
+    "objective": "Unmodified asal_metrics.calc_open_endedness_score: mean row maximum of tril(z @ z.T, -1); minimize. First row is zero; masked zero entries floor negative similarities at zero.",
+    "novelty_display": "(T-1)/T - loss_oe; constant normalized sequence has novelty approximately zero. This is a display transform, not another objective.",
+    "sampled_updates": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200
+    ],
+    "step_zero_scored": false
+  },
+  "model_inference": true,
+  "preprocessing": "Unchanged substrates.coralai.render_state(view=occupancy): genome>=0, transpose, RGB nearest224, float32/255, then unchanged ClipScorer CLIP normalization.",
+  "unique_images_embedded": 11
+}

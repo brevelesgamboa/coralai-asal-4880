@@ -1,0 +1,18 @@
+{
+  "seeds": [42, 43],
+  "steps": 1000,
+  "shape": 400,
+  "common_capture_interval": 10,
+  "dense_window": [450, 800],
+  "dense_capture_interval": 5,
+  "shift_interval": 125,
+  "shift_cells": 2,
+  "reverse_after_update": 500,
+  "resource_layout": {
+    "kind": "ring",
+    "center": [199.5, 199.5],
+    "radius": 112.0
+  },
+  "closeup_roi_xyxy": [150, 55, 250, 155],
+  "static_geometry_results_dir": "results/week14/food_geometry_pilot_20261202"
+}

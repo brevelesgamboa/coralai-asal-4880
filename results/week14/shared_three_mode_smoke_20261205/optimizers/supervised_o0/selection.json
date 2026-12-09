@@ -1,0 +1,21 @@
+{
+  "selected_id": "reference_handmade",
+  "selected_logical_id": "reference_handmade",
+  "generations": [
+    {
+      "generation": 0,
+      "candidate_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "losses": [
+        -0.24305316586598819,
+        -0.24355246286600557,
+        -0.24355246286600557,
+        -0.24302700930619411
+      ]
+    }
+  ]
+}

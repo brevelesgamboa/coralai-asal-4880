@@ -1,0 +1,19 @@
+{
+  "seeds": [42, 43],
+  "steps": 1000,
+  "shape": 400,
+  "capture_interval": 10,
+  "resource_layout": {
+    "kind": "spiral",
+    "center": [199.5, 199.5],
+    "inner_radius": 24.0,
+    "outer_radius": 144.0,
+    "turns": 2.5
+  },
+  "ring_reference_layout": {
+    "kind": "ring",
+    "center": [199.5, 199.5],
+    "radius": 112.0
+  },
+  "ring_geometry_results_dir": "results/week14/food_geometry_pilot_20261202"
+}

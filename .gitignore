@@ -173,3 +173,35 @@ cython_debug/
 data/
 *.egg-info/
 imgui.ini
+
+# Raw per-run simulation output for issue #26 (screenshots/checkpoints): summaries are tracked, raw runs stay local
+results/week11/issue26_smoke_test/
+results/week11/issue26_real_run/**/run/
+
+# Isolated CPU runtime for the temporal-novelty pilot
+.runtime-novelty/
+.venv-novelty
+
+# Raw week-12 simulation data and duplicate source/render captures stay local.
+results/week12/**/run/
+results/week12/**/frame_states/
+results/week12/**/screenshots/
+results/week12/**/checkpoint_*/
+results/week12/**/initial_state.pt
+results/week12/**/source/
+results/week12/**/before/
+results/week12/**/paired_frames/
+results/week12/**/gui_views/
+results/week12/**/small_pilot_gui_views/
+
+# Raw week-14 batch simulation directories (checkpoints, frame_states, screenshots, logs) stay local.
+results/week14/**/runs/
+results/week14/**/failed_attempts/
+results/week14_smoke/
+results/week14_benchmark/
+
+# Persistent, locally authored original-Coralai food bundles (not study evidence).
+/data/user_designs/original_coralai/
+
+# Persistent user-facing workbench visual exports.
+/data/exports/coralai/

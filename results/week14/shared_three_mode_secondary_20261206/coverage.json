@@ -1,0 +1,1792 @@
+{
+  "resource_frames": 528,
+  "controller_mapped_captures": 528,
+  "resource_status_counts": {
+    "smoothed_positive_distribution": 6336
+  },
+  "unavailable_run_metrics": 0,
+  "executions": [
+    {
+      "execution_id": 222,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.34,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8836733159304513,
+          "recurring_content_fraction": 0.057692307692307696,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.25
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.46153846153846156,
+          "first_all_samples_retention_fraction": 0.4358974358974359,
+          "mean_adjacent_content_jaccard": 0.8243939393939395,
+          "recurring_content_fraction": 0.04878048780487805,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 3.731707317073171
+        }
+      }
+    },
+    {
+      "execution_id": 223,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.36,
+          "first_all_samples_retention_fraction": 0.34,
+          "mean_adjacent_content_jaccard": 0.8943091118783089,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 7.403846153846154
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.48717948717948717,
+          "first_all_samples_retention_fraction": 0.46153846153846156,
+          "mean_adjacent_content_jaccard": 0.8456655312896547,
+          "recurring_content_fraction": 0.024390243902439025,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 18,
+          "mean_longest_observed_span_captures": 3.926829268292683
+        }
+      }
+    },
+    {
+      "execution_id": 224,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9568343779237292,
+          "recurring_content_fraction": 0.0392156862745098,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.588235294117647
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 39,
+          "first_to_final_content_retention_fraction": 0.9473684210526315,
+          "first_all_samples_retention_fraction": 0.9473684210526315,
+          "mean_adjacent_content_jaccard": 0.9840682788051209,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 5.666666666666667
+        }
+      }
+    },
+    {
+      "execution_id": 225,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9568343779237292,
+          "recurring_content_fraction": 0.0392156862745098,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.588235294117647
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 39,
+          "first_to_final_content_retention_fraction": 0.9473684210526315,
+          "first_all_samples_retention_fraction": 0.9473684210526315,
+          "mean_adjacent_content_jaccard": 0.9840682788051209,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 5.666666666666667
+        }
+      }
+    },
+    {
+      "execution_id": 226,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.24,
+          "first_all_samples_retention_fraction": 0.22,
+          "mean_adjacent_content_jaccard": 0.8147058549439251,
+          "recurring_content_fraction": 0.1568627450980392,
+          "recurring_content_count": 8,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 6.254901960784314
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 32,
+          "first_to_final_content_retention_fraction": 0.46153846153846156,
+          "first_all_samples_retention_fraction": 0.46153846153846156,
+          "mean_adjacent_content_jaccard": 0.7744762845849802,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 12,
+          "mean_longest_observed_span_captures": 3.625
+        }
+      }
+    },
+    {
+      "execution_id": 227,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.28,
+          "first_all_samples_retention_fraction": 0.22,
+          "mean_adjacent_content_jaccard": 0.8469176683034364,
+          "recurring_content_fraction": 0.09615384615384616,
+          "recurring_content_count": 5,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 6.096153846153846
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 29,
+          "first_to_final_content_retention_fraction": 0.5,
+          "first_all_samples_retention_fraction": 0.5,
+          "mean_adjacent_content_jaccard": 0.8429051813962299,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 12,
+          "mean_longest_observed_span_captures": 3.9655172413793105
+        }
+      }
+    },
+    {
+      "execution_id": 228,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.38,
+          "first_all_samples_retention_fraction": 0.36,
+          "mean_adjacent_content_jaccard": 0.8928835864959904,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 18,
+          "mean_longest_observed_span_captures": 7.673076923076923
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 43,
+          "first_to_final_content_retention_fraction": 0.475,
+          "first_all_samples_retention_fraction": 0.475,
+          "mean_adjacent_content_jaccard": 0.8380414360866298,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 19,
+          "mean_longest_observed_span_captures": 4.093023255813954
+        }
+      }
+    },
+    {
+      "execution_id": 229,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.38,
+          "first_all_samples_retention_fraction": 0.36,
+          "mean_adjacent_content_jaccard": 0.8928835864959904,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 18,
+          "mean_longest_observed_span_captures": 7.673076923076923
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 43,
+          "first_to_final_content_retention_fraction": 0.475,
+          "first_all_samples_retention_fraction": 0.475,
+          "mean_adjacent_content_jaccard": 0.8380414360866298,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 19,
+          "mean_longest_observed_span_captures": 4.093023255813954
+        }
+      }
+    },
+    {
+      "execution_id": 230,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.8,
+          "first_all_samples_retention_fraction": 0.8,
+          "mean_adjacent_content_jaccard": 0.9651378803198825,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 40,
+          "mean_longest_observed_span_captures": 9.173076923076923
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 45,
+          "first_to_final_content_retention_fraction": 0.9523809523809523,
+          "first_all_samples_retention_fraction": 0.9523809523809523,
+          "mean_adjacent_content_jaccard": 0.9724101479915432,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 40,
+          "mean_longest_observed_span_captures": 5.622222222222222
+        }
+      }
+    },
+    {
+      "execution_id": 231,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.8,
+          "first_all_samples_retention_fraction": 0.8,
+          "mean_adjacent_content_jaccard": 0.9651378803198825,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 40,
+          "mean_longest_observed_span_captures": 9.173076923076923
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 45,
+          "first_to_final_content_retention_fraction": 0.9523809523809523,
+          "first_all_samples_retention_fraction": 0.9523809523809523,
+          "mean_adjacent_content_jaccard": 0.9724101479915432,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 40,
+          "mean_longest_observed_span_captures": 5.622222222222222
+        }
+      }
+    },
+    {
+      "execution_id": 232,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.34,
+          "first_all_samples_retention_fraction": 0.3,
+          "mean_adjacent_content_jaccard": 0.8762222647120008,
+          "recurring_content_fraction": 0.057692307692307696,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 15,
+          "mean_longest_observed_span_captures": 6.730769230769231
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 34,
+          "first_to_final_content_retention_fraction": 0.5161290322580645,
+          "first_all_samples_retention_fraction": 0.5161290322580645,
+          "mean_adjacent_content_jaccard": 0.8501028402207564,
+          "recurring_content_fraction": 0.029411764705882353,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 3.9411764705882355
+        }
+      }
+    },
+    {
+      "execution_id": 233,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.32,
+          "first_all_samples_retention_fraction": 0.3,
+          "mean_adjacent_content_jaccard": 0.8709298670511822,
+          "recurring_content_fraction": 0.057692307692307696,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 15,
+          "mean_longest_observed_span_captures": 6.6923076923076925
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 34,
+          "first_to_final_content_retention_fraction": 0.5161290322580645,
+          "first_all_samples_retention_fraction": 0.5161290322580645,
+          "mean_adjacent_content_jaccard": 0.8395180448991191,
+          "recurring_content_fraction": 0.029411764705882353,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 3.8823529411764706
+        }
+      }
+    },
+    {
+      "execution_id": 234,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.38,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8912626162223598,
+          "recurring_content_fraction": 0.058823529411764705,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.470588235294118
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 38,
+          "first_to_final_content_retention_fraction": 0.5135135135135135,
+          "first_all_samples_retention_fraction": 0.4594594594594595,
+          "mean_adjacent_content_jaccard": 0.849439043928208,
+          "recurring_content_fraction": 0.05263157894736842,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.315789473684211
+        }
+      }
+    },
+    {
+      "execution_id": 235,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.38,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8912626162223598,
+          "recurring_content_fraction": 0.058823529411764705,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.470588235294118
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 38,
+          "first_to_final_content_retention_fraction": 0.5135135135135135,
+          "first_all_samples_retention_fraction": 0.4594594594594595,
+          "mean_adjacent_content_jaccard": 0.849439043928208,
+          "recurring_content_fraction": 0.05263157894736842,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.315789473684211
+        }
+      }
+    },
+    {
+      "execution_id": 236,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.72,
+          "mean_adjacent_content_jaccard": 0.9612156848998954,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 8.72549019607843
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 39,
+          "first_to_final_content_retention_fraction": 0.9473684210526315,
+          "first_all_samples_retention_fraction": 0.9473684210526315,
+          "mean_adjacent_content_jaccard": 0.9844804318488529,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 5.794871794871795
+        }
+      }
+    },
+    {
+      "execution_id": 237,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.72,
+          "mean_adjacent_content_jaccard": 0.9612156848998954,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 8.72549019607843
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 39,
+          "first_to_final_content_retention_fraction": 0.9473684210526315,
+          "first_all_samples_retention_fraction": 0.9473684210526315,
+          "mean_adjacent_content_jaccard": 0.9844804318488529,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 36,
+          "mean_longest_observed_span_captures": 5.794871794871795
+        }
+      }
+    },
+    {
+      "execution_id": 238,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.3,
+          "first_all_samples_retention_fraction": 0.24,
+          "mean_adjacent_content_jaccard": 0.8527924109920189,
+          "recurring_content_fraction": 0.07547169811320754,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 12,
+          "mean_longest_observed_span_captures": 6.188679245283019
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 27,
+          "first_to_final_content_retention_fraction": 0.6086956521739131,
+          "first_all_samples_retention_fraction": 0.5652173913043478,
+          "mean_adjacent_content_jaccard": 0.8553283208020052,
+          "recurring_content_fraction": 0.037037037037037035,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 13,
+          "mean_longest_observed_span_captures": 4.185185185185185
+        }
+      }
+    },
+    {
+      "execution_id": 239,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.24,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8375613788662502,
+          "recurring_content_fraction": 0.07547169811320754,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.264150943396227
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 28,
+          "first_to_final_content_retention_fraction": 0.4782608695652174,
+          "first_all_samples_retention_fraction": 0.4782608695652174,
+          "mean_adjacent_content_jaccard": 0.824866256550467,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 4.142857142857143
+        }
+      }
+    },
+    {
+      "execution_id": 240,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.28,
+          "first_all_samples_retention_fraction": 0.26,
+          "mean_adjacent_content_jaccard": 0.87092821444073,
+          "recurring_content_fraction": 0.038461538461538464,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 13,
+          "mean_longest_observed_span_captures": 7.076923076923077
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 35,
+          "first_to_final_content_retention_fraction": 0.45454545454545453,
+          "first_all_samples_retention_fraction": 0.42424242424242425,
+          "mean_adjacent_content_jaccard": 0.8286930933989758,
+          "recurring_content_fraction": 0.02857142857142857,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 14,
+          "mean_longest_observed_span_captures": 4.142857142857143
+        }
+      }
+    },
+    {
+      "execution_id": 241,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.3,
+          "first_all_samples_retention_fraction": 0.3,
+          "mean_adjacent_content_jaccard": 0.8724841625184172,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 15,
+          "mean_longest_observed_span_captures": 6.981132075471698
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 36,
+          "first_to_final_content_retention_fraction": 0.48484848484848486,
+          "first_all_samples_retention_fraction": 0.48484848484848486,
+          "mean_adjacent_content_jaccard": 0.8318049895543501,
+          "recurring_content_fraction": 0.027777777777777776,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 4.083333333333333
+        }
+      }
+    },
+    {
+      "execution_id": 242,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9584252487159464,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.568627450980392
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 38,
+          "first_to_final_content_retention_fraction": 0.9459459459459459,
+          "first_all_samples_retention_fraction": 0.9459459459459459,
+          "mean_adjacent_content_jaccard": 0.9837837837837838,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.7105263157894735
+        }
+      }
+    },
+    {
+      "execution_id": 243,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9584252487159464,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.568627450980392
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 38,
+          "first_to_final_content_retention_fraction": 0.9459459459459459,
+          "first_all_samples_retention_fraction": 0.9459459459459459,
+          "mean_adjacent_content_jaccard": 0.9837837837837838,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.7105263157894735
+        }
+      }
+    },
+    {
+      "execution_id": 244,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.26,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8490178879007575,
+          "recurring_content_fraction": 0.05660377358490566,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.3584905660377355
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 32,
+          "first_to_final_content_retention_fraction": 0.4482758620689655,
+          "first_all_samples_retention_fraction": 0.3793103448275862,
+          "mean_adjacent_content_jaccard": 0.806843856609596,
+          "recurring_content_fraction": 0.0625,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 3.8125
+        }
+      }
+    },
+    {
+      "execution_id": 245,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.26,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8490178879007575,
+          "recurring_content_fraction": 0.05660377358490566,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.3584905660377355
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 32,
+          "first_to_final_content_retention_fraction": 0.4482758620689655,
+          "first_all_samples_retention_fraction": 0.3793103448275862,
+          "mean_adjacent_content_jaccard": 0.806843856609596,
+          "recurring_content_fraction": 0.0625,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 3.8125
+        }
+      }
+    },
+    {
+      "execution_id": 246,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.34,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8939137442668672,
+          "recurring_content_fraction": 0.019230769230769232,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.480769230769231
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.45,
+          "first_all_samples_retention_fraction": 0.425,
+          "mean_adjacent_content_jaccard": 0.83989503328213,
+          "recurring_content_fraction": 0.024390243902439025,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.048780487804878
+        }
+      }
+    },
+    {
+      "execution_id": 247,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.34,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8939137442668672,
+          "recurring_content_fraction": 0.019230769230769232,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.480769230769231
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.45,
+          "first_all_samples_retention_fraction": 0.425,
+          "mean_adjacent_content_jaccard": 0.83989503328213,
+          "recurring_content_fraction": 0.024390243902439025,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.048780487804878
+        }
+      }
+    },
+    {
+      "execution_id": 248,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9567179277067931,
+          "recurring_content_fraction": 0.0392156862745098,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.784313725490197
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 40,
+          "first_to_final_content_retention_fraction": 0.9230769230769231,
+          "first_all_samples_retention_fraction": 0.8974358974358975,
+          "mean_adjacent_content_jaccard": 0.9698717948717949,
+          "recurring_content_fraction": 0.025,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.625
+        }
+      }
+    },
+    {
+      "execution_id": 249,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.72,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9567179277067931,
+          "recurring_content_fraction": 0.0392156862745098,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.784313725490197
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 40,
+          "first_to_final_content_retention_fraction": 0.9230769230769231,
+          "first_all_samples_retention_fraction": 0.8974358974358975,
+          "mean_adjacent_content_jaccard": 0.9698717948717949,
+          "recurring_content_fraction": 0.025,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.625
+        }
+      }
+    },
+    {
+      "execution_id": 250,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.22,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8363942713928457,
+          "recurring_content_fraction": 0.0784313725490196,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.568627450980392
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 31,
+          "first_to_final_content_retention_fraction": 0.39285714285714285,
+          "first_all_samples_retention_fraction": 0.39285714285714285,
+          "mean_adjacent_content_jaccard": 0.7833830188292662,
+          "recurring_content_fraction": 0.03225806451612903,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 3.774193548387097
+        }
+      }
+    },
+    {
+      "execution_id": 251,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 52,
+          "first_to_final_content_retention_fraction": 0.24,
+          "first_all_samples_retention_fraction": 0.22,
+          "mean_adjacent_content_jaccard": 0.8553165256092177,
+          "recurring_content_fraction": 0.057692307692307696,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 6.596153846153846
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 32,
+          "first_to_final_content_retention_fraction": 0.42857142857142855,
+          "first_all_samples_retention_fraction": 0.42857142857142855,
+          "mean_adjacent_content_jaccard": 0.8212275272620101,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 12,
+          "mean_longest_observed_span_captures": 3.78125
+        }
+      }
+    },
+    {
+      "execution_id": 252,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.32,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8979544945822043,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.980392156862745
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 40,
+          "first_to_final_content_retention_fraction": 0.425,
+          "first_all_samples_retention_fraction": 0.425,
+          "mean_adjacent_content_jaccard": 0.8480926779313875,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.575
+        }
+      }
+    },
+    {
+      "execution_id": 253,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.32,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8979544945822043,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.980392156862745
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 40,
+          "first_to_final_content_retention_fraction": 0.425,
+          "first_all_samples_retention_fraction": 0.425,
+          "mean_adjacent_content_jaccard": 0.8480926779313875,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.575
+        }
+      }
+    },
+    {
+      "execution_id": 254,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9501655167031624,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.60377358490566
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 44,
+          "first_to_final_content_retention_fraction": 0.875,
+          "first_all_samples_retention_fraction": 0.875,
+          "mean_adjacent_content_jaccard": 0.9515563298490127,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.318181818181818
+        }
+      }
+    },
+    {
+      "execution_id": 255,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9501655167031624,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.60377358490566
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 44,
+          "first_to_final_content_retention_fraction": 0.875,
+          "first_all_samples_retention_fraction": 0.875,
+          "mean_adjacent_content_jaccard": 0.9515563298490127,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.318181818181818
+        }
+      }
+    },
+    {
+      "execution_id": 256,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 54,
+          "first_to_final_content_retention_fraction": 0.2,
+          "first_all_samples_retention_fraction": 0.18,
+          "mean_adjacent_content_jaccard": 0.8358966219202794,
+          "recurring_content_fraction": 0.05555555555555555,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 9,
+          "mean_longest_observed_span_captures": 6.37037037037037
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 36,
+          "first_to_final_content_retention_fraction": 0.3548387096774194,
+          "first_all_samples_retention_fraction": 0.3225806451612903,
+          "mean_adjacent_content_jaccard": 0.7690896358543418,
+          "recurring_content_fraction": 0.027777777777777776,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 3.4444444444444446
+        }
+      }
+    },
+    {
+      "execution_id": 257,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.26,
+          "first_all_samples_retention_fraction": 0.24,
+          "mean_adjacent_content_jaccard": 0.8551341135476449,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 12,
+          "mean_longest_observed_span_captures": 6.452830188679245
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 34,
+          "first_to_final_content_retention_fraction": 0.43333333333333335,
+          "first_all_samples_retention_fraction": 0.43333333333333335,
+          "mean_adjacent_content_jaccard": 0.8131896957867817,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 13,
+          "mean_longest_observed_span_captures": 3.588235294117647
+        }
+      }
+    },
+    {
+      "execution_id": 258,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.32,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8953233652275596,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.433962264150943
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.4358974358974359,
+          "first_all_samples_retention_fraction": 0.4358974358974359,
+          "mean_adjacent_content_jaccard": 0.8477084680025857,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.146341463414634
+        }
+      }
+    },
+    {
+      "execution_id": 259,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.32,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8953233652275596,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 7.433962264150943
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.4358974358974359,
+          "first_all_samples_retention_fraction": 0.4358974358974359,
+          "mean_adjacent_content_jaccard": 0.8477084680025857,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.146341463414634
+        }
+      }
+    },
+    {
+      "execution_id": 260,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9497500784828462,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.584905660377359
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 44,
+          "first_to_final_content_retention_fraction": 0.875,
+          "first_all_samples_retention_fraction": 0.875,
+          "mean_adjacent_content_jaccard": 0.9507254534083802,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.295454545454546
+        }
+      }
+    },
+    {
+      "execution_id": 261,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.7,
+          "first_all_samples_retention_fraction": 0.7,
+          "mean_adjacent_content_jaccard": 0.9497500784828462,
+          "recurring_content_fraction": 0.03773584905660377,
+          "recurring_content_count": 2,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 8.584905660377359
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 44,
+          "first_to_final_content_retention_fraction": 0.875,
+          "first_all_samples_retention_fraction": 0.875,
+          "mean_adjacent_content_jaccard": 0.9507254534083802,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 35,
+          "mean_longest_observed_span_captures": 5.295454545454546
+        }
+      }
+    },
+    {
+      "execution_id": 262,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 55,
+          "first_to_final_content_retention_fraction": 0.34,
+          "first_all_samples_retention_fraction": 0.32,
+          "mean_adjacent_content_jaccard": 0.8659691625117827,
+          "recurring_content_fraction": 0.05454545454545454,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 16,
+          "mean_longest_observed_span_captures": 6.4363636363636365
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 33,
+          "first_to_final_content_retention_fraction": 0.6666666666666666,
+          "first_all_samples_retention_fraction": 0.6296296296296297,
+          "mean_adjacent_content_jaccard": 0.8506492673992675,
+          "recurring_content_fraction": 0.030303030303030304,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 4.121212121212121
+        }
+      }
+    },
+    {
+      "execution_id": 263,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 54,
+          "first_to_final_content_retention_fraction": 0.3,
+          "first_all_samples_retention_fraction": 0.28,
+          "mean_adjacent_content_jaccard": 0.8509691625117826,
+          "recurring_content_fraction": 0.07407407407407407,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 14,
+          "mean_longest_observed_span_captures": 6.425925925925926
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 34,
+          "first_to_final_content_retention_fraction": 0.5555555555555556,
+          "first_all_samples_retention_fraction": 0.5555555555555556,
+          "mean_adjacent_content_jaccard": 0.8206492673992674,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 15,
+          "mean_longest_observed_span_captures": 3.9411764705882355
+        }
+      }
+    },
+    {
+      "execution_id": 264,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.36,
+          "first_all_samples_retention_fraction": 0.34,
+          "mean_adjacent_content_jaccard": 0.8860182440276094,
+          "recurring_content_fraction": 0.05660377358490566,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 7.283018867924528
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.5,
+          "first_all_samples_retention_fraction": 0.5,
+          "mean_adjacent_content_jaccard": 0.8438283483191948,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 18,
+          "mean_longest_observed_span_captures": 4.121951219512195
+        }
+      }
+    },
+    {
+      "execution_id": 265,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 53,
+          "first_to_final_content_retention_fraction": 0.36,
+          "first_all_samples_retention_fraction": 0.34,
+          "mean_adjacent_content_jaccard": 0.8860182440276094,
+          "recurring_content_fraction": 0.05660377358490566,
+          "recurring_content_count": 3,
+          "present_all_samples_count": 17,
+          "mean_longest_observed_span_captures": 7.283018867924528
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 41,
+          "first_to_final_content_retention_fraction": 0.5,
+          "first_all_samples_retention_fraction": 0.5,
+          "mean_adjacent_content_jaccard": 0.8438283483191948,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 18,
+          "mean_longest_observed_span_captures": 4.121951219512195
+        }
+      }
+    },
+    {
+      "execution_id": 266,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.76,
+          "first_all_samples_retention_fraction": 0.76,
+          "mean_adjacent_content_jaccard": 0.9666128295529145,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 38,
+          "mean_longest_observed_span_captures": 9.058823529411764
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 42,
+          "first_to_final_content_retention_fraction": 0.926829268292683,
+          "first_all_samples_retention_fraction": 0.926829268292683,
+          "mean_adjacent_content_jaccard": 0.9801219512195122,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 38,
+          "mean_longest_observed_span_captures": 5.642857142857143
+        }
+      }
+    },
+    {
+      "execution_id": 267,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.76,
+          "first_all_samples_retention_fraction": 0.76,
+          "mean_adjacent_content_jaccard": 0.9666128295529145,
+          "recurring_content_fraction": 0.0196078431372549,
+          "recurring_content_count": 1,
+          "present_all_samples_count": 38,
+          "mean_longest_observed_span_captures": 9.058823529411764
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 42,
+          "first_to_final_content_retention_fraction": 0.926829268292683,
+          "first_all_samples_retention_fraction": 0.926829268292683,
+          "mean_adjacent_content_jaccard": 0.9801219512195122,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 38,
+          "mean_longest_observed_span_captures": 5.642857142857143
+        }
+      }
+    },
+    {
+      "execution_id": 268,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.22,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8342941763782052,
+          "recurring_content_fraction": 0.0784313725490196,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.568627450980392
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 33,
+          "first_to_final_content_retention_fraction": 0.3793103448275862,
+          "first_all_samples_retention_fraction": 0.3793103448275862,
+          "mean_adjacent_content_jaccard": 0.776141155026604,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 3.5454545454545454
+        }
+      }
+    },
+    {
+      "execution_id": 269,
+      "captures": 11,
+      "mapped_captures": 11,
+      "mapping_proof": "frozen_source_append_only_prefix_verified",
+      "unavailable_reasons": [],
+      "native_checkpoint_updates": [
+        0,
+        200
+      ],
+      "persistence": {
+        "full": {
+          "status": "complete",
+          "observed_capture_count": 11,
+          "ever_distinct_controllers": 51,
+          "first_to_final_content_retention_fraction": 0.22,
+          "first_all_samples_retention_fraction": 0.2,
+          "mean_adjacent_content_jaccard": 0.8342941763782052,
+          "recurring_content_fraction": 0.0784313725490196,
+          "recurring_content_count": 4,
+          "present_all_samples_count": 10,
+          "mean_longest_observed_span_captures": 6.568627450980392
+        },
+        "late": {
+          "status": "complete",
+          "observed_capture_count": 6,
+          "ever_distinct_controllers": 33,
+          "first_to_final_content_retention_fraction": 0.3793103448275862,
+          "first_all_samples_retention_fraction": 0.3793103448275862,
+          "mean_adjacent_content_jaccard": 0.776141155026604,
+          "recurring_content_fraction": 0.0,
+          "recurring_content_count": 0,
+          "present_all_samples_count": 11,
+          "mean_longest_observed_span_captures": 3.5454545454545454
+        }
+      }
+    }
+  ],
+  "unavailable_claims": [
+    "ancestry",
+    "uninterrupted survival between captures",
+    "spatial organization from marginal resource entropy",
+    "increasing complexity"
+  ]
+}

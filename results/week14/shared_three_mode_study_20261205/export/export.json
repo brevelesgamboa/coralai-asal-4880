@@ -1,0 +1,977 @@
+{
+  "operation": "Identified saved-frame export; no inference or simulation",
+  "entries": [
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 0,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s303_r0.png",
+      "source": "evaluations/candidates/000000/preview.png",
+      "sha256": "11b3fb6660b16f875092aac7206b361d83c6e6df9717c5eede03d1e8cf3f9c53"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 1,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s303_r1.png",
+      "source": "evaluations/candidates/000001/preview.png",
+      "sha256": "75e188a892637f7ce1d007e53a94055cce59110404e83ca53eaa3260d5f0cabf"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 2,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s7_r0.png",
+      "source": "evaluations/candidates/000002/preview.png",
+      "sha256": "ac932da7cdef5e601eb9ba875891a56ef5b709e40c672bde6c6013446b28f60f"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 3,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s7_r1.png",
+      "source": "evaluations/candidates/000003/preview.png",
+      "sha256": "ac932da7cdef5e601eb9ba875891a56ef5b709e40c672bde6c6013446b28f60f"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 4,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s13_r0.png",
+      "source": "evaluations/candidates/000004/preview.png",
+      "sha256": "b162ea8ae2fee99e5c46246fdddebea4c854860ddfcea21d2e9ddd7d10896377"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 5,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s13_r1.png",
+      "source": "evaluations/candidates/000005/preview.png",
+      "sha256": "cc61230a1f1b0df23529a956c4c1493c2bd6f6b3c2690a5ac401bfa7c9a6fb00"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 6,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/reference_baseline_s303_r0.png",
+      "source": "evaluations/candidates/000006/preview.png",
+      "sha256": "e2472766e973aa45d6d7000ae4dbee4e2a7d142c5874e1a38029a71181a8c70e"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 7,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/reference_baseline_s303_r1.png",
+      "source": "evaluations/candidates/000007/preview.png",
+      "sha256": "4e79bb8ffd20f89bd488af087310dcb9b5c96ed8c11eb9ab4a02b28a34eefbeb"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 8,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/reference_baseline_s7_r0.png",
+      "source": "evaluations/candidates/000008/preview.png",
+      "sha256": "4bfa02a1e0391362ead600a999883c8c83f65e1f2fba1c1c0a84e1a688dff6f3"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 9,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/reference_baseline_s7_r1.png",
+      "source": "evaluations/candidates/000009/preview.png",
+      "sha256": "4bfa02a1e0391362ead600a999883c8c83f65e1f2fba1c1c0a84e1a688dff6f3"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 10,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/reference_baseline_s13_r0.png",
+      "source": "evaluations/candidates/000010/preview.png",
+      "sha256": "1dda52464756ed2528015a68f171db589edbe86eb91a0d2a2bdfbc3e0b5b40c8"
+    },
+    {
+      "logical_id": "reference_baseline",
+      "execution_id": 11,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/reference_baseline_s13_r1.png",
+      "source": "evaluations/candidates/000011/preview.png",
+      "sha256": "1dda52464756ed2528015a68f171db589edbe86eb91a0d2a2bdfbc3e0b5b40c8"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 0,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s303_r0.png",
+      "source": "evaluations/candidates/000000/preview.png",
+      "sha256": "11b3fb6660b16f875092aac7206b361d83c6e6df9717c5eede03d1e8cf3f9c53"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 1,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s303_r1.png",
+      "source": "evaluations/candidates/000001/preview.png",
+      "sha256": "75e188a892637f7ce1d007e53a94055cce59110404e83ca53eaa3260d5f0cabf"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 2,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s7_r0.png",
+      "source": "evaluations/candidates/000002/preview.png",
+      "sha256": "ac932da7cdef5e601eb9ba875891a56ef5b709e40c672bde6c6013446b28f60f"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 3,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s7_r1.png",
+      "source": "evaluations/candidates/000003/preview.png",
+      "sha256": "ac932da7cdef5e601eb9ba875891a56ef5b709e40c672bde6c6013446b28f60f"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 4,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/reference_handmade_s13_r0.png",
+      "source": "evaluations/candidates/000004/preview.png",
+      "sha256": "b162ea8ae2fee99e5c46246fdddebea4c854860ddfcea21d2e9ddd7d10896377"
+    },
+    {
+      "logical_id": "reference_handmade",
+      "execution_id": 5,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/reference_handmade_s13_r1.png",
+      "source": "evaluations/candidates/000005/preview.png",
+      "sha256": "cc61230a1f1b0df23529a956c4c1493c2bd6f6b3c2690a5ac401bfa7c9a6fb00"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 90,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/temporal_novelty_o0_c0005_s303_r0.png",
+      "source": "evaluations/candidates/000090/preview.png",
+      "sha256": "c9eaa79bbe3e18d77fedbf11a74e926ce4a5145e03fd83f3df39b57a721c330a"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 91,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/temporal_novelty_o0_c0005_s303_r1.png",
+      "source": "evaluations/candidates/000091/preview.png",
+      "sha256": "4747a5ad4d7636b9f891fed443d8d5ef256f3f7e29f1fd0f6eaed575282033e2"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 92,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/temporal_novelty_o0_c0005_s7_r0.png",
+      "source": "evaluations/candidates/000092/preview.png",
+      "sha256": "311ccd25301983a0a2d781a5948c427b7fb50f8f9a2aa419d2237b026be6dc29"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 93,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/temporal_novelty_o0_c0005_s7_r1.png",
+      "source": "evaluations/candidates/000093/preview.png",
+      "sha256": "311ccd25301983a0a2d781a5948c427b7fb50f8f9a2aa419d2237b026be6dc29"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 94,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/temporal_novelty_o0_c0005_s13_r0.png",
+      "source": "evaluations/candidates/000094/preview.png",
+      "sha256": "1df1fe592901dd5b9518c5c6a97140e69898e8b9f35b1118f800215cda6b2cd0"
+    },
+    {
+      "logical_id": "temporal_novelty_o0_c0005",
+      "execution_id": 95,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/temporal_novelty_o0_c0005_s13_r1.png",
+      "source": "evaluations/candidates/000095/preview.png",
+      "sha256": "1df1fe592901dd5b9518c5c6a97140e69898e8b9f35b1118f800215cda6b2cd0"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 168,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0006_s303_r0.png",
+      "source": "evaluations/candidates/000168/preview.png",
+      "sha256": "ff173416eb658cf85040cd861b71f72abf0783c338d5899d2b9e48943a86cf1d"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 169,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0006_s303_r1.png",
+      "source": "evaluations/candidates/000169/preview.png",
+      "sha256": "fe5a7929ac16e1fd1850899c3958e986f99d3587e1c4dfe5eaa3ed6347965846"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 170,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0006_s7_r0.png",
+      "source": "evaluations/candidates/000170/preview.png",
+      "sha256": "fbbdf6072bf05bd50534e2ca51ff9613a2b7d907cf86196327a8bc927b2abe96"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 171,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0006_s7_r1.png",
+      "source": "evaluations/candidates/000171/preview.png",
+      "sha256": "fbbdf6072bf05bd50534e2ca51ff9613a2b7d907cf86196327a8bc927b2abe96"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 172,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0006_s13_r0.png",
+      "source": "evaluations/candidates/000172/preview.png",
+      "sha256": "9926013373206205ab7db854e507163201c4b9f326e15a866147139502da0e48"
+    },
+    {
+      "logical_id": "illumination_o0_c0006",
+      "execution_id": 173,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0006_s13_r1.png",
+      "source": "evaluations/candidates/000173/preview.png",
+      "sha256": "9926013373206205ab7db854e507163201c4b9f326e15a866147139502da0e48"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 174,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0007_s303_r0.png",
+      "source": "evaluations/candidates/000174/preview.png",
+      "sha256": "5d377e35a14386f557bd7c9f70bb30d32eb1a96cd9f24249d10c24ed2267982a"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 175,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0007_s303_r1.png",
+      "source": "evaluations/candidates/000175/preview.png",
+      "sha256": "b7379bcfc9860ab128b86cfab103230dbebf31a75d2f63e8937eace1eb9fd65c"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 176,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0007_s7_r0.png",
+      "source": "evaluations/candidates/000176/preview.png",
+      "sha256": "ef0bf6ee1faf6fa4deb82aee35d5348f6b68126b06c6669ddf28e4971868bfae"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 177,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0007_s7_r1.png",
+      "source": "evaluations/candidates/000177/preview.png",
+      "sha256": "ef0bf6ee1faf6fa4deb82aee35d5348f6b68126b06c6669ddf28e4971868bfae"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 178,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0007_s13_r0.png",
+      "source": "evaluations/candidates/000178/preview.png",
+      "sha256": "a7186803fe1b5e5619080304d9a90bf843fb23f3c39001170f071130c2198e62"
+    },
+    {
+      "logical_id": "illumination_o0_c0007",
+      "execution_id": 179,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0007_s13_r1.png",
+      "source": "evaluations/candidates/000179/preview.png",
+      "sha256": "a7186803fe1b5e5619080304d9a90bf843fb23f3c39001170f071130c2198e62"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 180,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0008_s303_r0.png",
+      "source": "evaluations/candidates/000180/preview.png",
+      "sha256": "74b09cf41e35f7e09b56900d94a7098f63f423282726efd5f94194f660c8f2c1"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 181,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0008_s303_r1.png",
+      "source": "evaluations/candidates/000181/preview.png",
+      "sha256": "e90c1380e81fc407ae12964819b78d4b0f6bd12168bc6ac95213db92f23fffac"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 182,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0008_s7_r0.png",
+      "source": "evaluations/candidates/000182/preview.png",
+      "sha256": "5d5d0c2b6c5f34bcd3eb8a5f7d2fddf35a2d815e141a3ba56b6efc66d90e8d91"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 183,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0008_s7_r1.png",
+      "source": "evaluations/candidates/000183/preview.png",
+      "sha256": "5d5d0c2b6c5f34bcd3eb8a5f7d2fddf35a2d815e141a3ba56b6efc66d90e8d91"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 184,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0008_s13_r0.png",
+      "source": "evaluations/candidates/000184/preview.png",
+      "sha256": "2bbf1f6ee416ea77dca29159a2b78873ecae528794a18cebc748515b3c392ccd"
+    },
+    {
+      "logical_id": "illumination_o0_c0008",
+      "execution_id": 185,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0008_s13_r1.png",
+      "source": "evaluations/candidates/000185/preview.png",
+      "sha256": "2bbf1f6ee416ea77dca29159a2b78873ecae528794a18cebc748515b3c392ccd"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 204,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0012_s303_r0.png",
+      "source": "evaluations/candidates/000204/preview.png",
+      "sha256": "158c1e342c857d4f5b8c3fec8785823d5563858f4a909d2ffa8331e31ba3a6e1"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 205,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0012_s303_r1.png",
+      "source": "evaluations/candidates/000205/preview.png",
+      "sha256": "158c1e342c857d4f5b8c3fec8785823d5563858f4a909d2ffa8331e31ba3a6e1"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 206,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0012_s7_r0.png",
+      "source": "evaluations/candidates/000206/preview.png",
+      "sha256": "730a5aacb34bd67b5b38425cda1d724b3f849bcc0c2402a13c7715fc7c84a116"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 207,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0012_s7_r1.png",
+      "source": "evaluations/candidates/000207/preview.png",
+      "sha256": "730a5aacb34bd67b5b38425cda1d724b3f849bcc0c2402a13c7715fc7c84a116"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 208,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0012_s13_r0.png",
+      "source": "evaluations/candidates/000208/preview.png",
+      "sha256": "c39876a3fcecb6b79172fd274c9fede6d92baf8bf8f088a7f060cf8da56d4408"
+    },
+    {
+      "logical_id": "illumination_o0_c0012",
+      "execution_id": 209,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0012_s13_r1.png",
+      "source": "evaluations/candidates/000209/preview.png",
+      "sha256": "cccfd924375b95d0b852532f62ca947a4316ec62737221886a3a74b57cd5c1b1"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 210,
+      "simulation_seed": 303,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0013_s303_r0.png",
+      "source": "evaluations/candidates/000210/preview.png",
+      "sha256": "99e89d854e09f31c76d1478ac7daa6ce047c85959fa4e0ba0e2f5d84d2ce908f"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 211,
+      "simulation_seed": 303,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0013_s303_r1.png",
+      "source": "evaluations/candidates/000211/preview.png",
+      "sha256": "6dbb5b25a9a53d94f1f567cbe7338b6570d99c36edc0066dba7a6aa322e83c6c"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 212,
+      "simulation_seed": 7,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0013_s7_r0.png",
+      "source": "evaluations/candidates/000212/preview.png",
+      "sha256": "e62751930192a4b3de8368f97fd3ac6c7026c81f9c1cf10e4e1c90da84618fb2"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 213,
+      "simulation_seed": 7,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0013_s7_r1.png",
+      "source": "evaluations/candidates/000213/preview.png",
+      "sha256": "e62751930192a4b3de8368f97fd3ac6c7026c81f9c1cf10e4e1c90da84618fb2"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 214,
+      "simulation_seed": 13,
+      "execution_replicate_id": 0,
+      "path": "export/illumination_o0_c0013_s13_r0.png",
+      "source": "evaluations/candidates/000214/preview.png",
+      "sha256": "528a22198c9b4040335f5cbf959402e3565bc48ad715ba6569d37ebc68bb1a0b"
+    },
+    {
+      "logical_id": "illumination_o0_c0013",
+      "execution_id": 215,
+      "simulation_seed": 13,
+      "execution_replicate_id": 1,
+      "path": "export/illumination_o0_c0013_s13_r1.png",
+      "source": "evaluations/candidates/000215/preview.png",
+      "sha256": "6ae61b28f86fc32edce2529231bf64911e8e504bfb7f85209f65f3ed3d927af4"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 222,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610001_r0.png",
+      "source": "evaluations/candidates/000222/preview.png",
+      "sha256": "e2764ac74ec88e9cf1de15a2d9689ad1f84096bc190dd60b19618846153daeb6"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 223,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610001_r1.png",
+      "source": "evaluations/candidates/000223/preview.png",
+      "sha256": "85b08a45b12d7d9851b94dcbbe081edff18d2f6ae527226a452a5508f2b365ce"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 224,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610002_r0.png",
+      "source": "evaluations/candidates/000224/preview.png",
+      "sha256": "1df9af711b9de35a68544509b2b84bdd529d8cc286fe7ef2d9d54f2c961193b5"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 225,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610002_r1.png",
+      "source": "evaluations/candidates/000225/preview.png",
+      "sha256": "1df9af711b9de35a68544509b2b84bdd529d8cc286fe7ef2d9d54f2c961193b5"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 226,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610003_r0.png",
+      "source": "evaluations/candidates/000226/preview.png",
+      "sha256": "2a5eac5985d9ea9a499b80b48158e56fd6374c6da933404bdc69ce8e756bd597"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 227,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610003_r1.png",
+      "source": "evaluations/candidates/000227/preview.png",
+      "sha256": "202caeda8a043b0be74f06befde9cd24a25efb2f384382166ca159d18fd09b09"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 228,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_baseline_s610001_r0.png",
+      "source": "evaluations/candidates/000228/preview.png",
+      "sha256": "cdb29f6a8e412ce7635daf748f780a8c25f2cab1b0827a6a4814030bbbe4c2e0"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 229,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_baseline_s610001_r1.png",
+      "source": "evaluations/candidates/000229/preview.png",
+      "sha256": "cdb29f6a8e412ce7635daf748f780a8c25f2cab1b0827a6a4814030bbbe4c2e0"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 230,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_baseline_s610002_r0.png",
+      "source": "evaluations/candidates/000230/preview.png",
+      "sha256": "d1a74b1f2b3485e31244e6cda08f7310dbc5e736d363c4b7a1295405ba0031af"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 231,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_baseline_s610002_r1.png",
+      "source": "evaluations/candidates/000231/preview.png",
+      "sha256": "d1a74b1f2b3485e31244e6cda08f7310dbc5e736d363c4b7a1295405ba0031af"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 232,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_baseline_s610003_r0.png",
+      "source": "evaluations/candidates/000232/preview.png",
+      "sha256": "c39dc7faf43adb755ee67d9a2320af8b5f6fc6415ae2319026ef3b4df653c389"
+    },
+    {
+      "logical_id": "confirm_reference_baseline",
+      "execution_id": 233,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_baseline_s610003_r1.png",
+      "source": "evaluations/candidates/000233/preview.png",
+      "sha256": "401ccb6bb455b5eb2ab3417b0c1f29fdf1e49fcc7193cecd4d3cb71352a6095b"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 222,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610001_r0.png",
+      "source": "evaluations/candidates/000222/preview.png",
+      "sha256": "e2764ac74ec88e9cf1de15a2d9689ad1f84096bc190dd60b19618846153daeb6"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 223,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610001_r1.png",
+      "source": "evaluations/candidates/000223/preview.png",
+      "sha256": "85b08a45b12d7d9851b94dcbbe081edff18d2f6ae527226a452a5508f2b365ce"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 224,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610002_r0.png",
+      "source": "evaluations/candidates/000224/preview.png",
+      "sha256": "1df9af711b9de35a68544509b2b84bdd529d8cc286fe7ef2d9d54f2c961193b5"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 225,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610002_r1.png",
+      "source": "evaluations/candidates/000225/preview.png",
+      "sha256": "1df9af711b9de35a68544509b2b84bdd529d8cc286fe7ef2d9d54f2c961193b5"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 226,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_reference_handmade_s610003_r0.png",
+      "source": "evaluations/candidates/000226/preview.png",
+      "sha256": "2a5eac5985d9ea9a499b80b48158e56fd6374c6da933404bdc69ce8e756bd597"
+    },
+    {
+      "logical_id": "confirm_reference_handmade",
+      "execution_id": 227,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_reference_handmade_s610003_r1.png",
+      "source": "evaluations/candidates/000227/preview.png",
+      "sha256": "202caeda8a043b0be74f06befde9cd24a25efb2f384382166ca159d18fd09b09"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 234,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610001_r0.png",
+      "source": "evaluations/candidates/000234/preview.png",
+      "sha256": "c944676a1a9b140a877cee96aaf57b3b472b225c3517cc0f2ae96f777b0c2a7d"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 235,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610001_r1.png",
+      "source": "evaluations/candidates/000235/preview.png",
+      "sha256": "c944676a1a9b140a877cee96aaf57b3b472b225c3517cc0f2ae96f777b0c2a7d"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 236,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610002_r0.png",
+      "source": "evaluations/candidates/000236/preview.png",
+      "sha256": "029161a4df22572479540fe6c69826d91cfb60bbf98fcf3c2cfb91d7260cd833"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 237,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610002_r1.png",
+      "source": "evaluations/candidates/000237/preview.png",
+      "sha256": "029161a4df22572479540fe6c69826d91cfb60bbf98fcf3c2cfb91d7260cd833"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 238,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610003_r0.png",
+      "source": "evaluations/candidates/000238/preview.png",
+      "sha256": "b7c308a4522169f0c1f6c45d59f425281d79b1bc9d8859c38b662ac1396011d3"
+    },
+    {
+      "logical_id": "confirm_temporal_novelty_o0_c0005",
+      "execution_id": 239,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_temporal_novelty_o0_c0005_s610003_r1.png",
+      "source": "evaluations/candidates/000239/preview.png",
+      "sha256": "cd5bcd5f3511c16c9ee8a43b119e4aea482d1c19e94f497f0d6dc6368ed9f107"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 240,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0006_s610001_r0.png",
+      "source": "evaluations/candidates/000240/preview.png",
+      "sha256": "33096754c84fe0e5246ebda6612f08379e831f4159f173a53f40d3338a747de9"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 241,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0006_s610001_r1.png",
+      "source": "evaluations/candidates/000241/preview.png",
+      "sha256": "ee3bd12676d8f0ac331dc9d4229e3cdef890b875607eee52316e33ccdc86576a"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 242,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0006_s610002_r0.png",
+      "source": "evaluations/candidates/000242/preview.png",
+      "sha256": "0caddb9e89854fcdd7a747100c1b28c99609460d0508bc4e915786c9de7bb17b"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 243,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0006_s610002_r1.png",
+      "source": "evaluations/candidates/000243/preview.png",
+      "sha256": "0caddb9e89854fcdd7a747100c1b28c99609460d0508bc4e915786c9de7bb17b"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 244,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0006_s610003_r0.png",
+      "source": "evaluations/candidates/000244/preview.png",
+      "sha256": "e2daf80b628f39a9b79200fa5be3b0a212d8113d806a9420aa7a9f44ae49949c"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0006",
+      "execution_id": 245,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0006_s610003_r1.png",
+      "source": "evaluations/candidates/000245/preview.png",
+      "sha256": "e2daf80b628f39a9b79200fa5be3b0a212d8113d806a9420aa7a9f44ae49949c"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 246,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0007_s610001_r0.png",
+      "source": "evaluations/candidates/000246/preview.png",
+      "sha256": "231938d4cf5629da7ab3f0be6651c624a27ca7a00ce94c3b123529dd000bb809"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 247,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0007_s610001_r1.png",
+      "source": "evaluations/candidates/000247/preview.png",
+      "sha256": "3b8d6a87f725e6f3054fe8ce45e5f93cb33dd72ea65a54ef781dfb5048964f83"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 248,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0007_s610002_r0.png",
+      "source": "evaluations/candidates/000248/preview.png",
+      "sha256": "d765f29a539d5e81a551e6d0ff73313a7e740f0b1b5f2c5b3ec4d281ba0a0314"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 249,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0007_s610002_r1.png",
+      "source": "evaluations/candidates/000249/preview.png",
+      "sha256": "d765f29a539d5e81a551e6d0ff73313a7e740f0b1b5f2c5b3ec4d281ba0a0314"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 250,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0007_s610003_r0.png",
+      "source": "evaluations/candidates/000250/preview.png",
+      "sha256": "1bc11c2da13b0c1226e55c817aa6ee1f4b8d5bc1ce3ff1a703e8fb4d0b90bf4d"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0007",
+      "execution_id": 251,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0007_s610003_r1.png",
+      "source": "evaluations/candidates/000251/preview.png",
+      "sha256": "26bd24adbedcfa01ec48fb99e56a03963c4b74a8f6389ba3eba125db917f28b5"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 252,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0008_s610001_r0.png",
+      "source": "evaluations/candidates/000252/preview.png",
+      "sha256": "3bac82c06332dfe5a7d1674e52b0bbe2be626ecb9718a741432e78b9ea7d0b42"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 253,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0008_s610001_r1.png",
+      "source": "evaluations/candidates/000253/preview.png",
+      "sha256": "3bac82c06332dfe5a7d1674e52b0bbe2be626ecb9718a741432e78b9ea7d0b42"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 254,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0008_s610002_r0.png",
+      "source": "evaluations/candidates/000254/preview.png",
+      "sha256": "3ebe1d18ae9540f730b6371c945fb13778a4586dd42c5fdcbdca787bdce6558c"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 255,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0008_s610002_r1.png",
+      "source": "evaluations/candidates/000255/preview.png",
+      "sha256": "3ebe1d18ae9540f730b6371c945fb13778a4586dd42c5fdcbdca787bdce6558c"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 256,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0008_s610003_r0.png",
+      "source": "evaluations/candidates/000256/preview.png",
+      "sha256": "fb9ef33433d5aa13daf594c212598ae31c427fbf87afff59609fc44c516e8c3b"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0008",
+      "execution_id": 257,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0008_s610003_r1.png",
+      "source": "evaluations/candidates/000257/preview.png",
+      "sha256": "98fe8d75bc979d6e6d6b01da2116aad18d2f816bfeadbd13e1cbf810d8f0dbf9"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 258,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0012_s610001_r0.png",
+      "source": "evaluations/candidates/000258/preview.png",
+      "sha256": "f0814350e3651390dbb9dce39be2a39ef96e8229fac2078e87d1527dd6d17d88"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 259,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0012_s610001_r1.png",
+      "source": "evaluations/candidates/000259/preview.png",
+      "sha256": "267764b76c5331d9e844f4b6c176f989cfe66b489777785c657c9694692ae52a"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 260,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0012_s610002_r0.png",
+      "source": "evaluations/candidates/000260/preview.png",
+      "sha256": "66b24d491f0a2abea17ae0f00136db2f529f22a921adbb3274f5283f37458876"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 261,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0012_s610002_r1.png",
+      "source": "evaluations/candidates/000261/preview.png",
+      "sha256": "66b24d491f0a2abea17ae0f00136db2f529f22a921adbb3274f5283f37458876"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 262,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0012_s610003_r0.png",
+      "source": "evaluations/candidates/000262/preview.png",
+      "sha256": "621eafe327ac3d054dce39f0ea6f01eb3043c6e122d5641b74077617535c137f"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0012",
+      "execution_id": 263,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0012_s610003_r1.png",
+      "source": "evaluations/candidates/000263/preview.png",
+      "sha256": "187cd5e847279ff6ddb6bbc80dea01c07fd67f9addb3063c558d695a54c40a1b"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 264,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0013_s610001_r0.png",
+      "source": "evaluations/candidates/000264/preview.png",
+      "sha256": "5cc19c0170fb2b24b3ee50d18b686246b2077a8a398dbea44c2d06be47c70e7d"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 265,
+      "simulation_seed": 610001,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0013_s610001_r1.png",
+      "source": "evaluations/candidates/000265/preview.png",
+      "sha256": "5cc19c0170fb2b24b3ee50d18b686246b2077a8a398dbea44c2d06be47c70e7d"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 266,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0013_s610002_r0.png",
+      "source": "evaluations/candidates/000266/preview.png",
+      "sha256": "71561119e5a3ab7bedf88c8603e9f985294f5aab23c5e3354e50ec44500d1d81"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 267,
+      "simulation_seed": 610002,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0013_s610002_r1.png",
+      "source": "evaluations/candidates/000267/preview.png",
+      "sha256": "71561119e5a3ab7bedf88c8603e9f985294f5aab23c5e3354e50ec44500d1d81"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 268,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 0,
+      "path": "export/confirm_illumination_o0_c0013_s610003_r0.png",
+      "source": "evaluations/candidates/000268/preview.png",
+      "sha256": "8310ded6b6185d7e21150ae7d62745990c51a597914d844e095e078afe577a4a"
+    },
+    {
+      "logical_id": "confirm_illumination_o0_c0013",
+      "execution_id": 269,
+      "simulation_seed": 610003,
+      "execution_replicate_id": 1,
+      "path": "export/confirm_illumination_o0_c0013_s610003_r1.png",
+      "source": "evaluations/candidates/000269/preview.png",
+      "sha256": "8310ded6b6185d7e21150ae7d62745990c51a597914d844e095e078afe577a4a"
+    }
+  ]
+}

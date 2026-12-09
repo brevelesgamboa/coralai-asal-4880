@@ -1,0 +1,22 @@
+{
+  "base_commit": "70d65936084c472e83a0d8efe41473f2b55e0192",
+  "protocol_sha256_before_first_result": "73b27ae9992e4928daf9a73cadc23ba2b12f65d9ff6a91ca91d4722be5c652bf",
+  "cpu_regression_checks": 130,
+  "novelty_media_and_temporal_checks": 35,
+  "passed": true,
+  "reused_ring_verified": true,
+  "versions": {
+    "torch": "2.7.1+cu126",
+    "taichi": [
+      1,
+      7,
+      4
+    ],
+    "numpy": "2.2.1",
+    "Pillow": "11.0.0",
+    "neat-python": "0.92",
+    "matplotlib": "3.10.0"
+  },
+  "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]",
+  "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers"
+}

@@ -1,0 +1,14 @@
+{
+  "candidate_proposals": 12,
+  "candidate_execution_upper_bound": 24,
+  "reference_execution_upper_bound": 4,
+  "identified_reexecutions": 1,
+  "maximum_simulator_executions": 29,
+  "optimizer_seeds": [
+    0
+  ],
+  "simulation_seeds": [
+    303,
+    7
+  ]
+}

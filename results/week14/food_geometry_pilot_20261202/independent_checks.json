@@ -1,0 +1,27 @@
+{
+  "independently_checked_endpoint_panels_and_overlays": 6,
+  "native_genome_capture_rows_checked": 606,
+  "aligned_ten_update_event_intervals_checked": 600,
+  "samplewise_persistence_runs_checked": 6,
+  "initial_final_state_exports_match_genomes": true,
+  "current_food_area_all_runs": {
+    "updates0_through999": 7374,
+    "update1000": 7367,
+    "explanation": "Seven minimum-capacity cells deplete in the final update; diagnostics use recorded current masks, orange overlays show imposed initial masks."
+  },
+  "independent_check_correction": "An initial check assumed current masks remained equal to initial masks for1000updates. It failed on the legitimate final depletion; corrected checks use actual recorded capacity planes. No simulation/data/protocol changed.",
+  "protocol_unchanged": true,
+  "decoded_visual_inspection": {
+    "seeds": [
+      42,
+      43
+    ],
+    "completed_updates": [
+      250,
+      500,
+      750,
+      1000
+    ],
+    "observations": "Seed42: resource-aligned filaments/ring/compact patch cores emerge as early off-food occupancy recedes. Seed43: much more persistent diffuse/background occupancy, weaker long filaments, partial resource-aligned arcs/cores. Labels, imposed-food outlines, fixed camera and matched scales are readable. No invented states or camera tracking."
+  }
+}
