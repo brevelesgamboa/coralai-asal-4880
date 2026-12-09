@@ -7,7 +7,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
-from scripts.coralai_atlas import demo_spec
+from scripts.coralai_atlas import demo_spec, LEGACY_GALLERIES
 from scripts.coralai_workbench import read_json, STUDY, ORIGINAL_ARCHIVE
 
 
@@ -62,6 +62,7 @@ def protect_draft(parent, name, save, ask=None):
     """One explicit Save / Discard / Cancel policy for all draft replacements."""
     if ask is None:
         result = ['cancel']
+        previous_grab = parent.grab_current()
         window = tk.Toplevel(parent)
         window.title('Unsaved changes')
         window.transient(parent.winfo_toplevel())
@@ -71,7 +72,16 @@ def protect_draft(parent, name, save, ask=None):
         for label, value in [('Save','save'), ('Discard','discard'), ('Cancel','cancel')]:
             ttk.Button(row, text=label, command=lambda v=value: choose(v)).pack(side='left', padx=4)
         window.protocol('WM_DELETE_WINDOW', lambda: choose('cancel'))
-        window.grab_set(); window.wait_window()
+        try:
+            window.wait_visibility()
+            window.grab_set()
+            window.focus_set()
+            window.wait_window()
+        except tk.TclError:
+            if window.winfo_exists():raise
+        finally:
+            if window.winfo_exists():window.destroy()
+            if previous_grab is not None and previous_grab.winfo_exists():previous_grab.grab_set()
         decision = result[0]
     else:
         decision = ask()
@@ -119,7 +129,8 @@ def gallery_presentation(atlas):
     if atlas.directory == ORIGINAL_ARCHIVE:
         return ('Developer / integration checks', 'Original Coralai illumination | Week 14 | 2026-12-05', None)
     if atlas.kind == 'legacy':
-        return ('Early JAX world galleries | Undated', f'Gallery {atlas.directory.name.removeprefix("test")} | JAX | '+('64 worlds' if atlas.directory.name=='test1' else '128 worlds'), None)
+        return ('Saved JAX world galleries | Undated',
+                f'Gallery {atlas.directory.name.removeprefix("test")} | JAX | {LEGACY_GALLERIES[atlas.directory.name]} worlds', None)
     plan_path = atlas.directory.parent / 'plan.json'
     if plan_path.is_file():
         plan = read_json(plan_path); spec = plan.get('spec', {})

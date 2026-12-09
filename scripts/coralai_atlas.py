@@ -17,12 +17,13 @@ JOBS = RAW / "atlas_jobs"
 CLIP_REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
 CLIP_WEIGHT_SHA = "2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c"
 CONFIRMATION = {610001,610002,610003}
+LEGACY_GALLERIES = {'test1':64, 'test2':128, 'test3':128, 'test4':128, 'test5':128}
 JAX_LEGEND = "Genome hue; infrastructure brightness; energy glow; green reserve background. Separate JAX simulator."
 ORIGINAL_LEGEND = "Recorded binary occupancy: white occupied, black empty. 224x224 nearest-neighbor scoring pixels; no resource or genome colors."
 
 
 class NumericUnpickler(pickle.Unpickler):
-    """The four local historical files contain only dictionaries/NumPy arrays."""
+    """Recorded numerical populations contain only dictionaries/NumPy arrays."""
     def find_class(self, module, name):
         allowed = {("numpy._core.multiarray","_reconstruct"):np._core.multiarray._reconstruct,
                    ("numpy.core.multiarray","_reconstruct"):np._core.multiarray._reconstruct,
@@ -118,8 +119,8 @@ class Atlas:
                             "substrate":self.metadata['substrate']}))
         elif self.kind=="legacy":
             # Never accept arbitrary user pickle paths through atlas discovery.
-            if self.directory.resolve() not in {(ROOT/f'illumination_results/test{i}').resolve() for i in range(1,5)}:
-                raise ValueError("Only the four recorded numerical legacy populations are supported")
+            if self.directory.resolve() not in {(ROOT/'illumination_results'/name).resolve() for name in LEGACY_GALLERIES}:
+                raise ValueError("Only the recorded numerical JAX populations are supported")
             path=self.directory/'pop.pkl'
             with path.open('rb') as file:
                 values=NumericUnpickler(file).load()
@@ -199,10 +200,10 @@ class AtlasLibrary:
         add(STUDY,'original','Completed study archive (5 retained)','study','Original Coralai shared three-mode study')
         for path in sorted((ROOT/'results/optional/atlas_validation').glob('*/archive.npz')):
             add(path.parent,'jax','JAX controller atlas: '+path.parent.name,'jax','JAX controller-atlas backend; versioned validation')
-        for i in range(1,5):
-            directory=ROOT/f'illumination_results/test{i}'
+        for name,count in LEGACY_GALLERIES.items():
+            directory=ROOT/'illumination_results'/name
             if (directory/'pop.pkl').exists():
-                add(directory,'jax',f'Historical JAX test{i} ({64 if i==1 else 128} worlds)','legacy','Historical JAX controller-search atlas; replay identity unrecorded')
+                add(directory,'jax',f'Saved JAX {name} ({count} worlds)','legacy','Saved JAX controller-search atlas; replay identity unrecorded')
         for path in sorted(JOBS.glob('*/archive/meta.json')):
             plan=path.parent.parent/'plan.json'
             if not plan.exists() or read_json(plan).get('operation')!='generate':
