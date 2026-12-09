@@ -27,13 +27,46 @@ class AtlasTests(unittest.TestCase):
     def setUpClass(cls):
         cls.library=AtlasLibrary()
 
-    def test_discovery_includes_three_larger_128_world_atlases(self):
+    def test_discovery_includes_teammate_128_world_gallery(self):
         originals=[a for a in self.library.archives if a.backend=='original']
         legacy=[a for a in self.library.archives if a.kind=='legacy']
         self.assertEqual(len(originals),2)
-        self.assertEqual(len(legacy),4)
-        self.assertEqual([len(a.load().entries) for a in legacy],[64,128,128,128])
+        self.assertEqual(len(legacy),5)
+        self.assertEqual([len(a.load().entries) for a in legacy],[64,128,128,128,128])
         self.assertEqual([len(a.load().entries) for a in originals],[4,5])
+
+    def test_teammate_saved_pixels_and_exports_keep_recorded_identity(self):
+        from scripts.coralai_gui_policy import gallery_presentation
+        from scripts.coralai_gui_display import export_contact_sheet
+        from scripts.coralai_exports import verify_result
+        atlas=next(a for a in self.library.archives if a.directory.name=='test5')
+        expected_hash='5bd0d11aa9d9c97003982e00871d27a85a865c0a95246562a38049dcddf10b1a'
+        self.assertEqual(digest(atlas.directory/'pop.pkl'),expected_hash)
+        self.assertEqual(digest(atlas.directory/'data.pkl'),'4f1efd84aace12affb031f4a028fddada0e7aed5d96902a0ac6b31798cd8c23a')
+        with patch('subprocess.Popen',side_effect=AssertionError('Saved images need no worker')):
+            atlas.load()
+            group,label,_=gallery_presentation(atlas)
+            self.assertIn('Undated',group)
+            self.assertEqual(label,'Gallery 5 | JAX | 128 worlds')
+            caps=atlas.capabilities()
+            self.assertTrue(caps['png_export'])
+            self.assertFalse(caps['load_settings']);self.assertFalse(caps['reexecute'])
+            with (atlas.directory/'pop.pkl').open('rb') as stream:
+                recorded=NumericUnpickler(stream).load()
+            for row in (0,63,127):
+                expected=np.rint(np.clip(recorded['rgb'][row],0,1)*255).astype(np.uint8)
+                np.testing.assert_array_equal(np.asarray(atlas.entries[row].image()),expected)
+                self.assertEqual(atlas.entries[row].provenance['legacy_container_sha256'],expected_hash)
+                self.assertIsNone(atlas.entries[row].config)
+            with tempfile.TemporaryDirectory() as tmp:
+                path=atlas.export_png(127,tmp)
+                np.testing.assert_array_equal(np.asarray(Image.open(path)),np.asarray(atlas.entries[127].image()))
+                sheet=export_contact_sheet(atlas,storage=tmp,tile=56,columns=8)
+                result=verify_result('Teammate gallery',sheet)
+                manifest=read_json(sheet/'export.json')
+                self.assertEqual(len(manifest['entries']),128)
+                self.assertEqual(manifest['entries'][-1]['entry_id'],'row:127')
+                self.assertEqual(Path(result.main_image),sheet/'contact_sheet.png')
 
     def test_legacy_pixels_export_without_fabricating_replay_identity(self):
         atlas=next(a for a in self.library.archives if a.kind=='legacy' and a.directory.name=='test4').load()

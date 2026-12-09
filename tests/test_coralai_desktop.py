@@ -338,6 +338,46 @@ class CacheAndDataTests(unittest.TestCase):
 
 
 class NativeDesktopTests(unittest.TestCase):
+    def test_teammate_gallery_is_selectable_and_displays_last_saved_world(self):
+        try:root=tk.Tk()
+        except tk.TclError as error:self.skipTest(f'Desktop unavailable: {error}')
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                args=SimpleNamespace(config=None,window_size=(1280,800),ui_scale=1.0,
+                    dpi_scale=None,tab='atlases',preferences=Path(tmp)/'preferences.json')
+                app=Desktop(root,args)
+                root.update()
+                index=next(i for i,a in enumerate(app.library.archives) if a.directory.name=='test5')
+                item=f'a{index}'
+                self.assertEqual(app.archives.item(item,'text'),'Gallery 5 | JAX | 128 worlds')
+                parent=app.archives.parent(item)
+                self.assertEqual(app.archives.item(parent,'text'),'Saved JAX world galleries | Undated')
+                with patch.object(app.model,'start',side_effect=AssertionError('Browsing must not run simulation')), \
+                     patch.object(app.jobs,'start',side_effect=AssertionError('Browsing must not start jobs')):
+                    app.archives.selection_set(item);app.choose_archive()
+                    deadline=time.monotonic()+10
+                    while (app.atlas is None or len(app.entries.get_children())!=128) and time.monotonic()<deadline:
+                        root.update();time.sleep(.01)
+                    self.assertIsNotNone(app.atlas)
+                    self.assertEqual(app.atlas.directory.name,'test5')
+                    self.assertEqual(len(app.entries.get_children()),128)
+                    app.entries.selection_set('e127');app.entries.see('e127');app.choose_entry()
+                    deadline=time.monotonic()+10
+                    while (app.atlas_viewer.frame is None or app.atlas_viewer.frame.provenance.get('entry_id')!='row:127') and time.monotonic()<deadline:
+                        root.update();time.sleep(.01)
+                    frame=app.atlas_viewer.frame
+                    self.assertIsNotNone(frame)
+                    self.assertEqual(frame.provenance['entry_id'],'row:127')
+                    np.testing.assert_array_equal(np.asarray(frame.image),np.asarray(app.atlas.entries[127].image()))
+                    self.assertIsNone(frame.data.grid);self.assertIsNone(frame.update)
+                    self.assertEqual(frame.renderer,'unrecorded')
+                    self.assertTrue(app.load_entry_button.instate(['disabled']))
+                    self.assertFalse(app.model.active);self.assertFalse(app.jobs.active)
+        finally:
+            if 'app' in locals():app.pool.shutdown(wait=True)
+            try:root.destroy()
+            except tk.TclError:pass
+
     def test_actual_native_widget_entry_focus_deletion_tab_resize_and_wheel(self):
         try:root=tk.Tk()
         except tk.TclError as error:self.skipTest(f'Desktop unavailable: {error}')

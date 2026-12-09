@@ -7,7 +7,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
-from scripts.coralai_atlas import demo_spec
+from scripts.coralai_atlas import demo_spec, LEGACY_GALLERIES
 from scripts.coralai_workbench import read_json, STUDY, ORIGINAL_ARCHIVE
 
 
@@ -119,7 +119,8 @@ def gallery_presentation(atlas):
     if atlas.directory == ORIGINAL_ARCHIVE:
         return ('Developer / integration checks', 'Original Coralai illumination | Week 14 | 2026-12-05', None)
     if atlas.kind == 'legacy':
-        return ('Early JAX world galleries | Undated', f'Gallery {atlas.directory.name.removeprefix("test")} | JAX | '+('64 worlds' if atlas.directory.name=='test1' else '128 worlds'), None)
+        return ('Saved JAX world galleries | Undated',
+                f'Gallery {atlas.directory.name.removeprefix("test")} | JAX | {LEGACY_GALLERIES[atlas.directory.name]} worlds', None)
     plan_path = atlas.directory.parent / 'plan.json'
     if plan_path.is_file():
         plan = read_json(plan_path); spec = plan.get('spec', {})
