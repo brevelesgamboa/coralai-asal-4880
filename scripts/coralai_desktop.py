@@ -143,6 +143,9 @@ class Desktop:
         from scripts.coralai_comparison_ui import ComparisonWorkspace
         self.comparison=ComparisonWorkspace(self.book,self)
         self.book.add(self.comparison,text='Compare')
+        from scripts.coralai_results_ui import ResultsBrowser
+        self.results_browser=ResultsBrowser(self.book,self)
+        self.book.add(self.results_browser,text='All results')
         self.apply_ui_scale(self.current_ui_scale)
         self.message_label = ttk.Label(root, textvariable=self.message, wraplength=1200)
         self.message_label.pack(fill='x', padx=6, pady=3)
@@ -150,7 +153,7 @@ class Desktop:
         # No application key shortcuts. Native Entry/Treeview bindings own input.
         root.protocol('WM_DELETE_WINDOW', self.close)
         self.book.select({'run':self.run_tab, 'atlases':self.atlas_tab, 'launch':self.launch_tab,
-                          'study':self.study_tab, 'measurements':self.study_tab, 'food':self.food_editor, 'compare':self.comparison}.get(args.tab,self.run_tab))
+                          'study':self.study_tab, 'measurements':self.study_tab, 'food':self.food_editor, 'compare':self.comparison, 'results':self.results_browser}.get(args.tab,self.run_tab))
         self.root.after(16, self.poll)
 
     def _set_wrap(self, labels, width):
@@ -1520,7 +1523,7 @@ def main():
     parser.add_argument('--window-size',type=int,nargs=2,default=(1440,900))
     parser.add_argument('--ui-scale',type=float,default=None,help='Optional UI font scale multiplier (0.75..2.0); auto-detected otherwise')
     parser.add_argument('--dpi-scale',type=float,help='Optional Tk pixel/point scaling override; platform default otherwise')
-    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food','compare'],default='run')
+    parser.add_argument('--tab',choices=['run','atlases','launch','study','measurements','food','compare','results'],default='run')
     args=parser.parse_args()
     if args.data_root:
         if not args.data_root.is_dir():parser.error('Data root must be an existing directory')
