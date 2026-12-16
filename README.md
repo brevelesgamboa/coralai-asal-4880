@@ -1,5 +1,9 @@
 # Coralai + ASAL
 
+> **BEFORE FINAL SUBMISSION: ADD THE OFFICIAL COURSE DESIGNATION, CAL POLY, FULL TEAM ROSTER, AND INSTRUCTOR.**
+
+> **BEFORE FINAL SUBMISSION: ADD THE FINAL REPORT LINK AND VERIFY THAT ITS CLAIMS, FIGURES, AND REPRODUCTION INSTRUCTIONS MATCH THIS REPOSITORY.**
+
 CSC 4880 work on Coralai ecosystems and ASAL image scoring. Completed supporting studies cover food-movement exploration/confirmation, saved-state rendering sensitivity, #47 same-execution temporal and cell-event diagnostics, visual review clips, dense seed-42 reversal, static geometry / ring-motion / static spiral pilots, and a 2×2 mutation-control study. Development is paused here for presentation preparation; open proposal gaps (held-out/confirmation seeds on exploratory spatial pilots, ASAL temporal generalization/renderer sensitivity, equal-budget causal controls, and NEAT CPU vs. JAX simulator equivalence) are documented in the guide.
 
 - Start with the [combined analysis, essential figures, videos, and reproduction guide](docs/food_movement_batch.md).
