@@ -1,3 +1,4 @@
+This page preserves the ASAL authors' overview, tutorial, attribution, and upstream setup instructions. For this project's Coralai workflows and dependency pins, use the [project guide](food_movement_batch.md#development-entry-points-and-environments). Paper results and dataset references below refer to upstream ASAL.
 
 <h1 align="center">
   <a href="https://sakana.ai/asal">
@@ -36,10 +37,10 @@ If you are looking for a PyTorch implementation, check [this](https://github.com
 
 
 The important code is here:
-- [foundation_models/__init__.py](foundation_models/__init__.py) has the code to create a foundation model.
-- [substrates/__init__.py](substrates/__init__.py) has the code to create a substrate.
-- [rollout.py](rollout.py) has the code to rollout a simulation efficiently.
-- [asal_metrics.py](asal_metrics.py) has the code to compute the metrics from ASAL.
+- [foundation_models/__init__.py](../foundation_models/__init__.py) has the code to create a foundation model.
+- [substrates/__init__.py](../substrates/__init__.py) has the code to create a substrate.
+- [rollout.py](../rollout.py) has the code to rollout a simulation efficiently.
+- [asal_metrics.py](../asal_metrics.py) has the code to compute the metrics from ASAL.
 
 Here is some minimal code to sample some random simulation parameters and run the simulation and evaluate how open-ended it is:
 ```python
@@ -74,23 +75,22 @@ We have already implemented the following ALife substrates:
 - 'nca_d1': [Continuous Neural Cellular Automata](https://distill.pub/2020/growing-ca/)
 - 'gol': [Game of Life/Life-Like Cellular Automata](https://en.wikipedia.org/wiki/Life-like_cellular_automaton)
 
-You can find the code for these substrates at [substrates/](substrates/)
+You can find the code for these substrates at [substrates/](../substrates/)
 
 The main files to run the entire ASAL pipeline are the following:
-- [main_opt.py](main_opt.py)
+- [main_opt.py](../main_opt.py)
   - Run this for supervised target and open-endedness
   - Search algorithm: Sep-CMA-ES (from evosax)
-- [main_illuminate.py](main_illuminate.py)
+- [main_illuminate.py](../main_illuminate.py)
   - Run this for illumination
   - Search algorithm: custom genetic algorithm
-- [main_sweep_gol.py](main_sweep_gol.py)
+- [main_sweep_gol.py](../main_sweep_gol.py)
   - Run this for open-endedness in Game of Life substrate (b/c discrete search space)
   - Search algorithm: brute force search
 
-[asal.ipynb](asal.ipynb) goes through everything you need to know.
+[asal.ipynb](../asal.ipynb) goes through everything you need to know.
 
 ## Running on Google Colab
-<!-- Check out the [Google Colab](here). -->
 Check out the Google Colab [here](https://colab.research.google.com/github/SakanaAI/asal/blob/main/asal.ipynb)!
 
 <a href="https://colab.research.google.com/github/SakanaAI/asal/blob/main/asal.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
@@ -115,7 +115,7 @@ python -m pip install -r requirements.txt
 However, if you want GPU acceleration (trust me, you do), please [manually install jax](https://github.com/jax-ml/jax?tab=readme-ov-file#installation) according to your system's CUDA version.
 
 ### Running ASAL
-Check out [asal.ipynb](asal.ipynb) to learn how to run the files and visualize the results.
+Check out [asal.ipynb](../asal.ipynb) to learn how to run the files and visualize the results.
 
 ### Loading Our Dataset of Simulations
 You can view our dataset of simulations at:
@@ -128,7 +128,7 @@ You can download the datasets from:
 - https://pub.sakana.ai/asal/data/illumination_plife.npz
 - https://pub.sakana.ai/asal/data/sweep_gol.npz
 
-Directions on how to load these simulations are shown in [asal.ipynb](asal.ipynb).
+Directions on how to load these simulations are shown in [asal.ipynb](../asal.ipynb).
 
 ## Reproducing Results from the Paper
 Everything you need is already in this repo.
