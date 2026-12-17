@@ -9,7 +9,6 @@ from pathlib import Path, PurePosixPath
 import json
 import shutil
 import stat
-import subprocess
 import tempfile
 import uuid
 import zipfile
@@ -17,6 +16,7 @@ from PIL import Image, ImageChops
 
 from scripts.coralai_food_designs import USER_DESIGNS, pending_design
 from scripts.coralai_workbench import ROOT, atomic_json, configuration, digest, read_json
+from scripts.coralai_portability import git_provenance
 from external.coralai.experiments.coral_dev.food_design import (
     CONTRACT, environment_identity, load_design, preview)
 
@@ -67,6 +67,7 @@ def export_bundle(reference, config, destination):
         portable['env_options']['food_design']['spec_file'] = 'environment.json'
         atomic_json(folder / 'config.json', portable)
         preview(design).save(folder / 'preview.png')
+        git = git_provenance(ROOT)
         manifest = dict(format=FORMAT, version=VERSION,
             backend='original_coralai', environment_contract=CONTRACT, physics_contract=PHYSICS,
             environment_identity=environment_identity(config),
@@ -76,8 +77,9 @@ def export_bundle(reference, config, destination):
                 'movement': 'remaining reserves translate along y with wrapping and optional reversal',
                 'jax': 'unsupported', 'reexecution': 'new trajectory; shared settings do not imply exact replay'},
             provenance={'created_utc': datetime.now(timezone.utc).isoformat(),
-                'source_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                'source_revision': git['head'], 'git': git,
                 'exporter_sha256': digest(Path(__file__)),
+                'source_sha256': {'scripts/coralai_portability.py': digest(ROOT/'scripts/coralai_portability.py')},
                 'source_specification_sha256': reference['sha256'],
                 'operation': 'saved environment inputs only; no simulation or inference'})
         atomic_json(folder / 'bundle.json', manifest)

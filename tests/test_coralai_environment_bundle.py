@@ -45,6 +45,22 @@ class BundleTests(unittest.TestCase):
         output = export_bundle(self.reference,self.config,self.root/'export folder')
         return output/'environment.coralai-env.zip'
 
+    def test_unversioned_export_keeps_identity_without_asserting_a_commit(self):
+        from scripts.coralai_portability import git_provenance
+        identity = git_provenance(self.root)
+        with patch('scripts.coralai_environment_bundle.git_provenance',return_value=identity):
+            archive = self.bundle()
+        with zipfile.ZipFile(archive) as source:
+            manifest = json.loads(source.read('bundle.json'))
+        provenance = manifest['provenance']
+        self.assertIsNone(provenance['source_revision'])
+        self.assertEqual(provenance['git']['kind'],'unversioned')
+        from scripts.coralai_workbench import ROOT
+        self.assertEqual(provenance['source_sha256']['scripts/coralai_portability.py'],
+                         digest(ROOT/'scripts/coralai_portability.py'))
+        _,config = import_bundle(archive,self.root/'unversioned import')
+        self.assertEqual(environment_identity(config),self.identity)
+
     def rewritten(self, archive, change):
         with zipfile.ZipFile(archive) as source:
             files = {i.filename:source.read(i) for i in source.infolist()}
