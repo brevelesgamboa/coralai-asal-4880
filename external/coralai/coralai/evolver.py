@@ -393,6 +393,7 @@ class SpaceEvolver():
         import json
         import pickle
         import subprocess
+        from pathlib import Path
 
         ckpt_dir = os.path.join(run_dir, f"checkpoint_{step:07d}")
         os.makedirs(ckpt_dir, exist_ok=True)
@@ -427,17 +428,29 @@ class SpaceEvolver():
         with open(os.path.join(ckpt_dir, "population.pkl"), "wb") as f:
             pickle.dump(pop_data, f, protocol=pickle.HIGHEST_PROTOCOL)
 
-        try:
-            git_hash = subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL
-            ).decode().strip()
-        except Exception:
-            git_hash = "unknown"
+        # Discover only metadata belonging to these sources, never an ancestor
+        # of a Git-free archive or the caller's working directory.
+        source_root = Path(__file__).resolve().parents[1]
+        project_root = source_root.parent.parent
+        if source_root.parent.name == "external" and (project_root / "scripts/coralai_portability.py").is_file():
+            source_root = project_root
+        git_hash = None
+        if (source_root / ".git").exists():
+            environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            try:
+                top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
+                    cwd=source_root, env=environment, stderr=subprocess.DEVNULL, text=True, timeout=10).strip()
+                if Path(top).resolve() == source_root:
+                    git_hash = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"],
+                        cwd=source_root, env=environment, stderr=subprocess.DEVNULL, text=True, timeout=10).strip()
+            except (OSError, subprocess.SubprocessError):
+                pass
 
         meta = {
             "step":      step,
             "timestamp": datetime.now().isoformat(),
             "git_hash":  git_hash,
+            "git_source_state": "git" if git_hash else "unversioned",
             "shape":     [self.substrate.w, self.substrate.h],
             "n_genomes": len(self.genomes),
         }

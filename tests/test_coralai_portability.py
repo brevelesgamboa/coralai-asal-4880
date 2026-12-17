@@ -235,6 +235,28 @@ class PortabilityTests(unittest.TestCase):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_checkpoint_archive_metadata_never_discovers_ancestor_git(self):
+        import torch
+        from scripts.coralai_food_designs import experiment_imports
+        experiment_imports()
+        from coralai import evolver
+        state = torch.zeros(1,14,48,48)
+        fixture = SimpleNamespace(substrate=SimpleNamespace(mem=state,w=48,h=48),
+            genomes={},genome_keys=[],ages={},combined_weights=[],combined_biases=[],
+            timestep=40,energy_offset=0,time_last_cull=0)
+        with tempfile.TemporaryDirectory(dir=host.ROOT/'.cache') as tmp:
+            root=Path(tmp);source=root/'external/coralai/coralai/evolver.py'
+            (root/'scripts').mkdir();(root/'scripts/coralai_portability.py').touch()
+            with patch.object(evolver,'__file__',str(source)), \
+                    patch('subprocess.check_output',side_effect=AssertionError('No ancestor Git lookup')):
+                evolver.SpaceEvolver.save_checkpoint(fixture,root/'output',40)
+            checkpoint=root/'output/checkpoint_0000040'
+            metadata=json.loads((checkpoint/'meta.json').read_text())
+            self.assertIsNone(metadata['git_hash'])
+            self.assertEqual(metadata['git_source_state'],'unversioned')
+            self.assertEqual(metadata['step'],40)
+            self.assertTrue(torch.equal(torch.load(checkpoint/'substrate.pt',weights_only=True),state))
+
     def test_unversioned_interactive_launch_keeps_fingerprints(self):
         from scripts.coralai_workbench import Workbench
         missing = dict(kind='unversioned',head=None,reason='Archive fixture')
