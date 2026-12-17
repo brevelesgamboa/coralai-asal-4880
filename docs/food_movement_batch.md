@@ -8,20 +8,20 @@ The primary simulator is the NEAT Coralai headless runner at [headless_coral.py]
 
 | Work | Active entry point | Environment and requirements |
 | --- | --- | --- |
-| Interactive original Coralai and recorded results | [coralai_gui.py](../scripts/coralai_gui.py) launches the existing [run.py](../external/coralai/experiments/coral_dev/run.py) native workbench | Existing `.venv-novelty` with standard-library Tk and X11/XWayland on Linux; no model loading for browsing |
-| CPU simulations and batch resume | [run_food_movement_batch.py](../scripts/run_food_movement_batch.py); older controlled speed/reversal wrappers remain supported | Python 3.11, `.venv`, [CPU pins](../configs/food_movement_requirements.txt): Torch 2.7.1 CPU, Taichi 1.7.4, NumPy 2.2.1, Pillow 11.0.0, neat-python 0.92, Matplotlib 3.10.0 |
+| Interactive original Coralai and recorded results | [coralai_gui.py](../scripts/coralai_gui.py) launches the existing [run.py](../external/coralai/experiments/coral_dev/run.py) native workbench | Python 3.11 with standard-library Tk and X11/XWayland on Linux; no model loading for browsing |
+| CPU simulations and batch resume | [run_food_movement_batch.py](../scripts/run_food_movement_batch.py); older controlled speed/reversal wrappers remain supported | Python 3.11, `.venv-novelty`, [CPU pins](../configs/food_movement_requirements.txt): Torch 2.7.1 CPU, Taichi 1.7.4, NumPy 2.2.1, Pillow 11.0.0, neat-python 0.92, Matplotlib 3.10.0 |
 | Supervised / temporal ASAL search | [main_opt.py](../main_opt.py) dispatches to [coralai_search.py](../scripts/coralai_search.py), [coralai_temporal.py](../scripts/coralai_temporal.py), or [coralai_temporal_multiseed.py](../scripts/coralai_temporal_multiseed.py) | `.venv-novelty`, [locked dependencies](../configs/asal_novelty_pilot/requirements.lock.txt), JAX/JAXlib 0.4.38, evosax 0.1.6, pinned cached CLIP. Select `--coralai_objective supervised`, `temporal_novelty`, or `temporal_novelty_multiseed`. |
 | Historical food-study image scoring | [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py); [score_rendering_sensitivity.py](../scripts/score_rendering_sensitivity.py) for renderer controls | Separate recorded CLIP/SigLIP interpreters and weight caches, described below; use their explicit overrides on another machine |
-| Saved ecosystem analysis | [analyze_food_movement_batch.py](../scripts/analyze_food_movement_batch.py), [analyze_food_movement_followup.py](../scripts/analyze_food_movement_followup.py), [analyze_rendering_sensitivity.py](../scripts/analyze_rendering_sensitivity.py) | `.venv`; NumPy, Torch where needed for PT captures, Pillow, Matplotlib. No model inference. |
-| #47 diagnostics | [analyze_novelty_sampling.py](../scripts/analyze_novelty_sampling.py), [measure_behavior_change.py](../scripts/measure_behavior_change.py) | `.venv`; NumPy for calculations, Matplotlib for figures, Torch only for legacy PT captures. These do not change the search objective. |
+| Saved ecosystem analysis | [analyze_food_movement_batch.py](../scripts/analyze_food_movement_batch.py), [analyze_food_movement_followup.py](../scripts/analyze_food_movement_followup.py), [analyze_rendering_sensitivity.py](../scripts/analyze_rendering_sensitivity.py) | `.venv-novelty`; NumPy, Torch where needed for PT captures, Pillow, Matplotlib. No model inference. |
+| #47 diagnostics | [analyze_novelty_sampling.py](../scripts/analyze_novelty_sampling.py), [measure_behavior_change.py](../scripts/measure_behavior_change.py) | `.venv-novelty`; NumPy for calculations, Matplotlib for figures, Torch only for legacy PT captures. These do not change the search objective. |
 | Same-execution temporal validation | [compare_temporal_direct.py](../scripts/compare_temporal_direct.py); [analyze_temporal_event_recording.py](../scripts/analyze_temporal_event_recording.py) for the bounded event follow-up | `.venv-novelty`; reuses the canonical renderer through the existing substrate package, which imports evosax. `--score-controls` uses pinned cached CLIP offline. Both analysis CLIs read saved data; neither launches simulation or search. |
 | Separate JAX atlas and replay/export | [main_illuminate.py](../main_illuminate.py), [illumination_results/res.py](../illumination_results/res.py) | `.venv-novelty`; saved model identity/cache for replay, no model inference for gallery export |
 | Original Coralai environment-configuration illumination | [coralai_illuminate.py](../scripts/coralai_illuminate.py) | `.venv-novelty`; serial original Torch/Taichi subprocesses and cached pinned CLIP; command below |
 
-Reuse existing environments; no dependency upgrade is required for these entry points. A base `.venv` can run #47 diagnostics while failing to import evosax for search. Check the intended interpreter first:
+Reuse existing environments; no dependency upgrade is required for these entry points. A simulation-only environment can run #47 diagnostics while lacking evosax for search. Check the intended interpreter first:
 
 ```bash
-.venv/bin/python -c 'import numpy, torch, taichi, matplotlib'
+.venv-novelty/bin/python -c 'import numpy, torch, taichi, matplotlib'
 .venv-novelty/bin/python main_opt.py --help
 ```
 
@@ -108,7 +108,7 @@ Recorded results retain their original physics, renderer and source identity. **
 
 In Create / search, choose a mode and edit its applicable fields, then Preview workload and explicitly Start search. Text-guided search alone shows the text target. Each mode preserves its draft, including incomplete edits; inactive fields do not block validation. Changes invalidate workload previews. The 128-world JAX gallery profile requires explicitly selecting JAX and retains the existing 1,728-evaluation, 864,000-update plan. Original text-guided search inherits simulation grid and duration; temporal novelty uses its 200-update sampling schedule, and original illumination requires 48x48 with 200 updates. Compatibility and movement bounds remain visible. Initialization is indeterminate until measured progress exists. Open world gallery or Run selected settings becomes available when compatible saved artifacts exist.
 
-Recorded Fedora GUI checks include 150 fixture/saved-data checks and 11 native Tk checks; world-viewer checks covered 120 headless and seven native cases. Programmatic events do not establish physical mouse/keyboard acceptance. Manual file-manager integration, compositor latency, and native Windows acceptance remain unverified. The [GUI verification record](<../external/coralai/logs/2026-12-06 Sun/2026-12-06 Sun 18.12 native text and isolated AMD probes.md>) retains earlier input and performance observations. The supported project execution path uses CPU Torch, Taichi and JAX; available Vulkan initialization does not establish GPU interoperability.
+Recorded Fedora GUI checks include 150 fixture/saved-data checks and 11 native Tk checks; world-viewer checks covered 120 headless and seven native cases. Programmatic events do not establish physical mouse/keyboard acceptance. Pass 4 additionally verified host file-manager dispatch and Copy path on the real Linux desktop; compositor latency, physical input and native Windows acceptance remain unverified. The [GUI verification record](<../external/coralai/logs/2026-12-06 Sun/2026-12-06 Sun 18.12 native text and isolated AMD probes.md>) retains earlier input and performance observations. The supported project execution path uses CPU Torch, Taichi and JAX; available Vulkan initialization does not establish GPU interoperability.
 
 Raw executions and worker logs use fresh ignored `.cache/coralai_gui/` directories with effective settings, seed, execution identity and source/physics provenance. Persistent visual exports use the destination described under [Comparison and discoverable exports](#comparison-and-discoverable-exports).
 
@@ -150,7 +150,20 @@ Workflow: create or edit food, inspect the initial reserve budget, then Save env
 
 Designer checks cover compiler/backend agreement, budgets, bundle validation, coordinate transforms, undo and dispatch. The [designer implementation record](<../external/coralai/logs/2026-12-06 Sun/2026-12-06 Sun 18.47 food designer implementation.md>) retains fixture/native-Tk checks and the single 48x48, seed-303, 40-update development execution, including reserve accounting. Portable-input fixtures and programmatic Tk controls do not consume study executions.
 
-#### Isolated AMD trial and generation identity
+#### Workbench demonstration
+
+The tracked [MP4 demonstration](../results/optional/workbench_demo/workbench_demo.mp4) and [representative PNG](../results/optional/workbench_demo/workbench_demo.png) are finished project presentation exports from saved original-Coralai worlds, not a live GUI recording. GUI controls are omitted. Both preserve the local presentation originals byte for byte; no ASAL footage is included.
+
+| File | Playback / size | SHA-256 |
+| --- | --- | --- |
+| `workbench_demo.mp4` | 30 seconds, 1600x900, H.264/yuv420p, 15 fps, 450 frames; 5,364,134 bytes | `53b8e0945a2f4a936b0eb9c9c6d4f84597758c91e6c90b7e1f5eaa2a03c2c61b` |
+| `workbench_demo.png` | 1600x900 final comparison; 911,337 bytes | `3878e44ea28b4557488a13b4dfd26e3fc4082e3551e122de96b06be8eff0d507` |
+
+Sources are workbench executions `20261207T220751_47b1991c1bd5467b8e085cce50257716` (stationary) and `20261207T221042_f20b8776433140d1aa0c428bacee8797` (moving +1 y cell/update, wrapping). Both used original Torch/Taichi Coralai on CPU, 512x512, seed 303, 2,000 updates and physics `coral_dev_perimeter8_v1`; their launch records identify source commit `1130c75f3f5d1ff67d98633b5a9549fcefa23b20`. Attribution is to this project's presentation work using Aidan Arnaud Barbieux's Coralai simulator. The ignored `.cache/coralai_gui/<execution_id>/run/` records remain external inputs for re-rendering. Their `meta.json` hashes are `aed2aac36fa21bf4c1f3816ae5b378c04f02af500ff348c92335c991ab3662d3` and `9086ba5c1b0e9961253f95fd5988691ecdcdafde4b5ef369ed400a8c539575e3`, respectively. Playback of the committed media needs none of those raw inputs.
+
+Playback shows initial food placement (0-5 s), stationary saved updates 200 through 2,000 at one second per capture (5-15 s), energy (15-17 s), infrastructure (17-19 s), a saved-cell zoom (19-22 s), then moving-left/stationary-right at update 2,000 (22-30 s). No states are interpolated; playback time is unrelated to simulation wall time. Controller colors use `colony_content_hsv_display_v2` with timestamp-matched mappings. Empty pixels are black for presentation. Green marks initial food reserves. Heatmaps are presentation views of saved channels 0/1 with fixed ranges 0-30 energy and 0-40 infrastructure, not additional GUI features or scoring inputs. The imposed spiral food geometry, visible thin structures and this one development pair establish neither organism locomotion nor improved complexity nor a controlled treatment effect. The pair is separate from the frozen 48x48 shared study.
+
+### Isolated AMD trial and generation identity
 
 Two binary stacks were investigated in `.cache/amd_gpu_probe/` and the existing rootless Podman runtime, preserving `.venv` and `.venv-novelty`. [Official Torch 2.7.1 ROCm 6.3 binaries](https://pytorch.org/get-started/previous-versions/) with process-local `HSA_OVERRIDE_GFX_VERSION=10.3.0` detect a 12 GB AMD device and complete synchronized float32 matmul and conv2d/backward. Maximum CPU differences were 9.24e-7 for matmul, 1.91e-6 for convolution, 5.72e-6 for input gradients and 1.37e-4 for weight gradients (relative L2 at most 5.47e-7). However, ordinary GPU addition fails with `HIP error: invalid device function`. This is partial arithmetic feasibility, not a working project stack or speedup result. The trial helpers and runtimes are local-only and are not a fresh-checkout workflow. Recorded details remain in the GUI verification record linked above and ignored `.cache/amd_gpu_probe/` evidence.
 
@@ -552,13 +565,13 @@ The ecosystem is primary: RGB energy/infrastructure/rotation, using the trusted 
 Re-rendering reads saved states only and requires `.venv`, Taichi/Torch/Pillow/NumPy, and existing ffmpeg/ffprobe; no model download or `.venv-novelty` is needed:
 
 ```bash
-.venv/bin/python scripts/dense_food_reversal.py render \
+.venv-novelty/bin/python scripts/dense_food_reversal.py render \
   --recording-dir .cache/dense_food_reversal_20261202 \
   --output-dir .cache/reproduction/dense_food_reversal_review
 
 # Separately authorized reproduction only: launches exactly TWO 1,000-update simulations.
 # Every destination must be fresh; pass the local ignored historical seed-42 raw directory.
-.venv/bin/python scripts/dense_food_reversal.py record \
+.venv-novelty/bin/python scripts/dense_food_reversal.py record \
   --historical-dir results/week13/food_direction_change/seed42_20261118 \
   --recording-dir .cache/reproduction/dense_food_reversal_recording
 ```
@@ -581,16 +594,16 @@ Reproduction uses the existing `.venv` and ffmpeg/ffprobe, without model downloa
 
 ```bash
 GEOM=.cache/reproduction/food_geometry_protocol
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/food_geometry_pilot.py prepare \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-novelty/bin/python scripts/food_geometry_pilot.py prepare \
   --output-dir "$GEOM" --raw-dir .cache/reproduction/food_geometry_raw
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/food_geometry_pilot.py run --output-dir "$GEOM"
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/food_geometry_pilot.py analyze --output-dir "$GEOM"
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-novelty/bin/python scripts/food_geometry_pilot.py run --output-dir "$GEOM"
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-novelty/bin/python scripts/food_geometry_pilot.py analyze --output-dir "$GEOM"
 ```
 
 For read-only re-rendering, copy the frozen inputs to a fresh destination; their recorded raw directory continues to point at the existing six executions:
 
 ```bash
-.venv/bin/python - <<'PY'
+.venv-novelty/bin/python - <<'PY'
 from pathlib import Path
 import shutil
 src = Path('results/week14/food_geometry_pilot_20261202')
@@ -600,7 +613,7 @@ for name in ('protocol.json', 'visual_spec.json', 'initial_reserves.npz'):
     shutil.copy2(src / name, dst / name)
 shutil.copytree(src / 'configs', dst / 'configs')
 PY
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/food_geometry_pilot.py analyze \
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-novelty/bin/python scripts/food_geometry_pilot.py analyze \
   --output-dir .cache/reproduction/food_geometry_saved
 ```
 
@@ -629,11 +642,11 @@ Both seed gates passed (`seed 42` validated before `seed 43` started): bitwise-e
 ```bash
 RING=.cache/reproduction/ring_motion_protocol
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/ring_motion_pilot.py prepare --output-dir "$RING" --raw-dir .cache/reproduction/ring_motion_raw
+  .venv-novelty/bin/python scripts/ring_motion_pilot.py prepare --output-dir "$RING" --raw-dir .cache/reproduction/ring_motion_raw
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/ring_motion_pilot.py run --output-dir "$RING"
+  .venv-novelty/bin/python scripts/ring_motion_pilot.py run --output-dir "$RING"
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/ring_motion_pilot.py analyze --output-dir "$RING"
+  .venv-novelty/bin/python scripts/ring_motion_pilot.py analyze --output-dir "$RING"
 ```
 
 Review the [seed-42 overview](../results/week14/ring_motion_pilot_20261202/analysis/overview_seed42.mp4), [seed-43 overview](../results/week14/ring_motion_pilot_20261202/analysis/overview_seed43.mp4), [seed-42 close-up](../results/week14/ring_motion_pilot_20261202/analysis/closeup_seed42.mp4), [seed-43 close-up](../results/week14/ring_motion_pilot_20261202/analysis/closeup_seed43.mp4), [endpoint gallery](../results/week14/ring_motion_pilot_20261202/analysis/endpoint_gallery.png), [trajectory summary](../results/week14/ring_motion_pilot_20261202/analysis/ring_motion_trajectories.png), and [concise paired metrics CSV](../results/week14/ring_motion_pilot_20261202/paired_metrics.csv). Solid orange outlines mark actual remaining reserve (`>0`); dashed neutral gray outlines mark the initial ring footprint.
@@ -656,11 +669,11 @@ The [frozen static-spiral protocol](../results/week14/spiral_food_pilot_20261202
 ```bash
 SPIRAL=.cache/reproduction/spiral_food_protocol
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/spiral_food_pilot.py prepare --output-dir "$SPIRAL" --raw-dir .cache/reproduction/spiral_food_raw
+  .venv-novelty/bin/python scripts/spiral_food_pilot.py prepare --output-dir "$SPIRAL" --raw-dir .cache/reproduction/spiral_food_raw
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/spiral_food_pilot.py run --output-dir "$SPIRAL"
+  .venv-novelty/bin/python scripts/spiral_food_pilot.py run --output-dir "$SPIRAL"
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/spiral_food_pilot.py analyze --output-dir "$SPIRAL"
+  .venv-novelty/bin/python scripts/spiral_food_pilot.py analyze --output-dir "$SPIRAL"
 ```
 
 Review the [seed-42 video](../results/week14/spiral_food_pilot_20261202/analysis/ring_vs_spiral_seed42.mp4), [seed-43 video](../results/week14/spiral_food_pilot_20261202/analysis/ring_vs_spiral_seed43.mp4), [endpoint gallery](../results/week14/spiral_food_pilot_20261202/analysis/endpoint_gallery.png), [seed-42 update 500 still](../results/week14/spiral_food_pilot_20261202/analysis/compare_seed42_0500.png), [seed-43 update 500 still](../results/week14/spiral_food_pilot_20261202/analysis/compare_seed43_0500.png), [trajectories](../results/week14/spiral_food_pilot_20261202/analysis/spiral_vs_ring_trajectories.png), and [concise metrics CSV](../results/week14/spiral_food_pilot_20261202/metrics_table.csv). Each `1280×1420` 5 fps MP4 places the solid orange 1-cell imposed food boundary on the top row and an identical-state **boundary-hidden view** on the bottom row at fixed shared RGB scales across all four runs (`trusted_kernel_max_error=0.0`). [Preflight checks](../results/week14/spiral_food_pilot_20261202/preflight_checks.json), [seed 42 validation](../results/week14/spiral_food_pilot_20261202/seed42_validation.json), [seed 43 validation](../results/week14/spiral_food_pilot_20261202/seed43_validation.json), and [independent checks](../results/week14/spiral_food_pilot_20261202/independent_checks.json) verified all 404 capture rows, 1,001 static-food reserve steps per run, full-frame MP4 decoding, and unchanged historical trees.
@@ -681,14 +694,39 @@ The [frozen mutation-control protocol](../results/week14/mutation_control_study_
 ```bash
 MUT=.cache/reproduction/mutation_control_protocol
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/mutation_control_study.py prepare --output-dir "$MUT" --raw-dir .cache/reproduction/mutation_control_raw
+  .venv-novelty/bin/python scripts/mutation_control_study.py prepare --output-dir "$MUT" --raw-dir .cache/reproduction/mutation_control_raw
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/mutation_control_study.py run --output-dir "$MUT"
+  .venv-novelty/bin/python scripts/mutation_control_study.py run --output-dir "$MUT"
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TI_CPU_MAX_NUM_THREADS=1 MPLBACKEND=Agg \
-  .venv/bin/python scripts/mutation_control_study.py analyze --output-dir "$MUT"
+  .venv-novelty/bin/python scripts/mutation_control_study.py analyze --output-dir "$MUT"
 ```
 
 Review the [per-seed summary CSV](../results/week14/mutation_control_study_20261202/per_seed_condition_metrics.csv), [summary figure](../results/week14/mutation_control_study_20261202/mutation_control_summary.png), and [paired contrasts JSON](../results/week14/mutation_control_study_20261202/analysis/condition_contrasts.json) (all reproducible offline from committed compact CSVs without local raw runs). Validation records ([preflight](../results/week14/mutation_control_study_20261202/preflight_checks.json), seeds [42](../results/week14/mutation_control_study_20261202/seed42_validation.json)–[46](../results/week14/mutation_control_study_20261202/seed46_validation.json), [independent checks](../results/week14/mutation_control_study_20261202/independent_checks.json), and [verification summary](../results/week14/mutation_control_study_20261202/verification.json)) confirmed bitwise identical initial 50 controllers, RNG states, and `initial_state.pt` across all four conditions per seed, bitwise identical patch `source_cells` / `cumulative_requested` schedules across all `5,005` `patches` rows (`mut_on` vs. `mut_off`), `0` novel node or connection alleles across all `210` `mut_off` checkpoints (vs. novel alleles in `10/10` `mut_on` runs), the diversity hierarchy (`controllers <= genotypes <= genome IDs <= alive cells`) on all `420` checkpoints, and unchanged historical trees. Raw checkpoints and 10-update state archives (`659 MiB` in `.cache/mutation_control_study_20261202`) stay local and ignored.
+
+For **B**, redraw the summary directly from the three committed compact CSVs, without invoking the raw-dependent `analyze` stage:
+
+```bash
+MPLBACKEND=Agg .venv-novelty/bin/python - <<'PY'
+import csv
+from pathlib import Path
+from scripts.mutation_control_study import plot_summary
+source = Path('results/week14/mutation_control_study_20261202')
+output = Path('.cache/reproduction/mutation_plot')
+output.mkdir(parents=True, exist_ok=False)
+def rows(name):
+    with (source / name).open(newline='') as stream:
+        data = list(csv.DictReader(stream))
+    for row in data:
+        for key, value in row.items():
+            try: row[key] = float(value)
+            except ValueError: pass
+    return data
+plot_summary(output, rows('per_seed_condition_metrics.csv'),
+             rows('analysis/frame_metrics.csv'), rows('analysis/checkpoint_metrics.csv'))
+PY
+```
+
+The `prepare/run/analyze` sequence above is **C** and requires full raw records or new simulations; this plot-only route does not revalidate their controller contents.
 
 | Condition (`501–1000` mean ± SD, n=5) | Occupied cells | Living genome IDs | Distinct genotypes | Distinct controllers | Genome Shannon (bits) | Controller Shannon (bits) | Energy entropy (bits) | Infra entropy (bits) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -710,7 +748,17 @@ In `patches`, enabling mutation increases late-window controller Shannon entropy
 
 ## Archived evidence and protocol
 
-The original reports are archived **in place**, preserving paths, data and fingerprints: [exploratory report](../results/week14/food_movement_batch/report/report.md), [follow-up report](../results/week14/food_movement_followup/report/followup_report.md), [confirmation report](../results/week14/food_movement_followup/confirmation/report/report.md), and [rendering report](../results/week14/rendering_sensitivity/report.md). Use this guide for the current interpretation; the follow-up's direct genome-color explanation is superseded above. CSV/JSON and figures remain reproducibility evidence. Raw runs/checkpoints stay local and must be restored alongside these records for full saved-state validation; they are not included in Git.
+The original reports are archived **in place**, preserving paths, data and fingerprints: [exploratory report](../results/week14/food_movement_batch/report/report.md), [follow-up report](../results/week14/food_movement_followup/report/followup_report.md), [confirmation report](../results/week14/food_movement_followup/confirmation/report/report.md), and [rendering report](../results/week14/rendering_sensitivity/report.md). Use this guide for the current interpretation; the follow-up's direct genome-color explanation is superseded above. CSV/JSON and figures remain reproducibility evidence. Raw runs/checkpoints for these recent batches stay local and must be restored for full saved-state validation. Older tracked runs under `external/coralai/runs/` remain preserved.
+
+### Reproduction inputs
+
+**A: Inspect committed evidence.** The linked CSV/JSON, figures and videos work without raw runs or model weights. Some legacy raw runs are committed under `external/coralai/runs/`; recent raw directories described below are ignored. Default `verify_food_results.py` and `verify_trail_results.py` check the earlier Week 13 movement/reversal and trail/pilot compact evidence without simulation or inference; they do not verify every indexed study. Their optional raw/decode modes have additional inputs.
+
+**B: Reanalyze compact committed inputs.** `analyze_novelty_sampling.py` uses the committed #37 embeddings, scores and search records. The mutation summary can be plotted from committed CSVs using the example in its section. The identified JAX gallery can be copied to a fresh directory and exported without inference, as shown below. These routes do not repeat the original state-level measurements. Paired-seed tables in other result families can be inspected directly; they do not supply missing states or controller registries.
+
+**C: Recompute from raw data, rescore or rerun.** The full food-batch analyzer needs per-run states, checkpoints and event/resource logs. The follow-up and rendering-sensitivity analyzers also enforce whole historical-tree fingerprints, including excluded raw files/logs, so their full commands do not work from compact Git files alone. Restore the identified original trees before using those commands; do not bypass the checks. Geometry, ring and spiral re-rendering needs the recorded `visual_states` and raw logs under their protocol's `.cache/` paths. Mutation validation needs raw states and complete controller checkpoints. Same-execution temporal/event validation needs the original #37 captures or separate event recordings, plus matching historical contract code. Shared-study secondary recomputation needs the identified raw states, timestamped controller mappings and registries. The workbench demo's raw source executions are identified above.
+
+New simulations/searches need the recorded configurations and runtime dependencies; exact historical reproduction also needs the source snapshots/patches named in each protocol. Shared-study collection requires its recorded committed source. CLIP-backed scoring/search needs pinned model assets; historical CLIP/SigLIP rescoring needs its separately recorded environments and weights. Video rendering needs FFmpeg/ffprobe. New current-code runs produce new evidence and may follow different trajectories. Existing committed summaries remain the inspection route when external inputs are unavailable.
 
 ### Experiment index
 
@@ -718,28 +766,28 @@ In reproduction commands, set `REPRO=.cache/reproduction` and use a new destinat
 
 | Experiment | Result location | Configuration / seeds | Renderer | Summary CSV | Key figures | Reproduction command |
 | --- | --- | --- | --- | --- | --- | --- |
-| Shared three-mode secondary measurements | [secondary analysis](../results/week14/shared_three_mode_secondary_20261206/) | [Frozen post-study specification](../configs/shared_three_mode/secondary_measurements.json); all 48 confirmation executions, seeds 610001–610003, two execution replicates | Saved resource tensors and controller contents; no image inference | [Paired seeds](../results/week14/shared_three_mode_secondary_20261206/paired_seeds.csv), [coverage](../results/week14/shared_three_mode_secondary_20261206/coverage.json) | [Controller/persistence](../results/week14/shared_three_mode_secondary_20261206/controller_persistence.png), [entropy sensitivity](../results/week14/shared_three_mode_secondary_20261206/resource_sensitivity.png) | Saved-data analysis: `.venv-novelty/bin/python -m scripts.coralai_secondary --output-dir "$REPRO/secondary"`; verification: `-m scripts.verify_coralai_secondary --analysis-dir "$REPRO/secondary"` |
+| Shared three-mode secondary measurements | [secondary analysis](../results/week14/shared_three_mode_secondary_20261206/) | [Frozen post-study specification](../configs/shared_three_mode/secondary_measurements.json); all 48 confirmation executions, seeds 610001–610003, two execution replicates | Saved resource tensors and controller contents; no image inference | [Paired seeds](../results/week14/shared_three_mode_secondary_20261206/paired_seeds.csv), [coverage](../results/week14/shared_three_mode_secondary_20261206/coverage.json) | [Controller/persistence](../results/week14/shared_three_mode_secondary_20261206/controller_persistence.png), [entropy sensitivity](../results/week14/shared_three_mode_secondary_20261206/resource_sensitivity.png) | Raw-state analysis (C): `.venv-novelty/bin/python -m scripts.coralai_secondary --output-dir "$REPRO/secondary"`; verification: `-m scripts.verify_coralai_secondary --analysis-dir "$REPRO/secondary"` |
 | Supervised search #31 | [issue31_patches](../results/week12/issue31_patches/) | [default](../configs/coralai_supervised.default.json), [search](../configs/coralai_supervised.search.json); search 42/7/13/21/99, held-out 101/202/303 | Genome screenshots, then CLIP/prompt | [candidates](../results/week12/issue31_patches/candidates.csv), [held-out](../results/week12/issue31_patches/heldout_check/comparison.csv) | CSV evidence; no committed summary figure | Search: `.venv-novelty/bin/python main_opt.py --substrate coralai --coralai_config configs/coralai_supervised.default.json --coralai_search_config configs/coralai_supervised.search.json --seed 0 --pop_size 6 --n_iters 5 --sigma 0.1 --save_dir "$REPRO/supervised"` |
 | Temporal search #37 | [issue37_novelty_multiseed](../results/week12/issue37_novelty_multiseed/) | [dynamic](../configs/dynamic_energy_demo/dynamic.json), [multi-seed plan](../configs/asal_novelty_pilot/search_multiseed.json); search 303/7/13, held-out 101/202/404 | Binary occupancy; ten completed updates 20–200 | [comparison](../results/week12/issue37_novelty_multiseed/comparison.csv), [held-out](../results/week12/issue37_novelty_multiseed/heldout/comparison.csv) | [trajectory](../results/week12/issue37_novelty_multiseed/trajectory.png), [animation](../results/week12/issue37_novelty_multiseed/comparison.gif) | Search: `.venv-novelty/bin/python main_opt.py --substrate coralai --coralai_objective temporal_novelty_multiseed --coralai_config configs/dynamic_energy_demo/dynamic.json --coralai_search_config configs/asal_novelty_pilot/search_multiseed.json --coralai_fresh_references --coef_prompt 0 --coef_oe 1 --time_sampling 10 --seed 17 --pop_size 8 --n_iters 8 --sigma 0.25 --save_dir "$REPRO/temporal"` |
-| Speed / reversal controls | [speed](../results/week13/food_movement_comparison/seed42_20261118/), [reversal](../results/week13/food_direction_change/seed42_20261118/) | [speed configs](../configs/food_movement_comparison/), [reversal configs](../configs/food_direction_change/); seed 42 | Saved genome RGB and occupancy/mask measurements | [speed](../results/week13/food_movement_comparison/seed42_20261118/comparison.csv), [reversal](../results/week13/food_direction_change/seed42_20261118/comparison.csv) | [speed trajectories](../results/week13/food_movement_comparison/seed42_20261118/trajectories.png), [reversal trajectories](../results/week13/food_direction_change/seed42_20261118/trajectories.png) | Simulations: `.venv/bin/python scripts/compare_food_movement.py --output-dir "$REPRO/speed"`; then `.venv/bin/python scripts/compare_food_direction.py --reference-dir "$REPRO/speed" --output-dir "$REPRO/reversal"` |
-| Dense reversal visualization | [dense_food_reversal_20261202](../results/week14/dense_food_reversal_20261202/) | Original continuing/reversing configs; seed 42; 1,000 updates; [protocol](../results/week14/dense_food_reversal_20261202/protocol.json) | Occupied E/I/rotation, fixed shared scales; reserve outline | [ROI endpoints](../results/week14/dense_food_reversal_20261202/closeup_endpoint_measurements.csv), [paired states](../results/week14/dense_food_reversal_20261202/paired_states.csv) | [Close-up MP4](../results/week14/dense_food_reversal_20261202/closeup_450_800.mp4), [overview MP4](../results/week14/dense_food_reversal_20261202/full_world_0_1000.mp4) | Saved-data rendering: `.venv/bin/python scripts/dense_food_reversal.py render --recording-dir .cache/dense_food_reversal_20261202 --output-dir "$REPRO/dense_reversal"`; bounded recording command above |
+| Speed / reversal controls | [speed](../results/week13/food_movement_comparison/seed42_20261118/), [reversal](../results/week13/food_direction_change/seed42_20261118/) | [speed configs](../configs/food_movement_comparison/), [reversal configs](../configs/food_direction_change/); seed 42 | Saved genome RGB and occupancy/mask measurements | [speed](../results/week13/food_movement_comparison/seed42_20261118/comparison.csv), [reversal](../results/week13/food_direction_change/seed42_20261118/comparison.csv) | [speed trajectories](../results/week13/food_movement_comparison/seed42_20261118/trajectories.png), [reversal trajectories](../results/week13/food_direction_change/seed42_20261118/trajectories.png) | Simulations: `.venv-novelty/bin/python scripts/compare_food_movement.py --output-dir "$REPRO/speed"`; then `.venv-novelty/bin/python scripts/compare_food_direction.py --reference-dir "$REPRO/speed" --output-dir "$REPRO/reversal"` |
+| Dense reversal visualization | [dense_food_reversal_20261202](../results/week14/dense_food_reversal_20261202/) | Original continuing/reversing configs; seed 42; 1,000 updates; [protocol](../results/week14/dense_food_reversal_20261202/protocol.json) | Occupied E/I/rotation, fixed shared scales; reserve outline | [ROI endpoints](../results/week14/dense_food_reversal_20261202/closeup_endpoint_measurements.csv), [paired states](../results/week14/dense_food_reversal_20261202/paired_states.csv) | [Close-up MP4](../results/week14/dense_food_reversal_20261202/closeup_450_800.mp4), [overview MP4](../results/week14/dense_food_reversal_20261202/full_world_0_1000.mp4) | Saved-data rendering: `.venv-novelty/bin/python scripts/dense_food_reversal.py render --recording-dir .cache/dense_food_reversal_20261202 --output-dir "$REPRO/dense_reversal"`; bounded recording command above |
 | Static geometry pilot | [food_geometry_pilot_20261202](../results/week14/food_geometry_pilot_20261202/) | [Frozen configurations/protocol](../results/week14/food_geometry_pilot_20261202/protocol.json); ribbon/ring/two patches × exploratory 42/43; 1,000 updates | Occupied E/I/rotation, fixed scales across six; imposed food boundary | [Six-row metrics](../results/week14/food_geometry_pilot_20261202/metrics_table.csv), [complete summaries](../results/week14/food_geometry_pilot_20261202/analysis/summary.csv) | [Seed42](../results/week14/food_geometry_pilot_20261202/analysis/geometry_seed42.mp4), [seed43](../results/week14/food_geometry_pilot_20261202/analysis/geometry_seed43.mp4), [endpoints](../results/week14/food_geometry_pilot_20261202/analysis/endpoint_gallery.png) | `scripts/food_geometry_pilot.py prepare/run/analyze`; exact bounded and read-only commands above; [six-run wrapper](../results/week14/food_geometry_pilot_20261202/reproduce.sh) |
 | Ring-motion pilot | [ring_motion_pilot_20261202](../results/week14/ring_motion_pilot_20261202/) | [Frozen protocol](../results/week14/ring_motion_pilot_20261202/protocol.json); static (reused)/continuing/reversing ring × seeds 42/43; 1,000 updates | Occupied E/I/rotation, shared scales across six; dashed gray initial / orange current ring | [Paired landmarks](../results/week14/ring_motion_pilot_20261202/paired_metrics.csv), [six-row summary](../results/week14/ring_motion_pilot_20261202/metrics_table.csv) | [Overview 42](../results/week14/ring_motion_pilot_20261202/analysis/overview_seed42.mp4), [overview 43](../results/week14/ring_motion_pilot_20261202/analysis/overview_seed43.mp4), [close-up 42](../results/week14/ring_motion_pilot_20261202/analysis/closeup_seed42.mp4), [close-up 43](../results/week14/ring_motion_pilot_20261202/analysis/closeup_seed43.mp4), [trajectories](../results/week14/ring_motion_pilot_20261202/analysis/ring_motion_trajectories.png) | `scripts/ring_motion_pilot.py prepare/run/analyze`; [four-run wrapper](../results/week14/ring_motion_pilot_20261202/reproduce.sh) |
 | Static spiral-food pilot | [spiral_food_pilot_20261202](../results/week14/spiral_food_pilot_20261202/) | [Frozen protocol](../results/week14/spiral_food_pilot_20261202/protocol.json); static 2.5-turn spiral vs reused ring × seeds 42/43; 1,000 updates | Occupied E/I/rotation, shared scales across four; dual boundary-shown / boundary-hidden panels | [Four-row metrics](../results/week14/spiral_food_pilot_20261202/metrics_table.csv), [common captures](../results/week14/spiral_food_pilot_20261202/analysis/common_capture_measurements.csv) | [Seed 42](../results/week14/spiral_food_pilot_20261202/analysis/ring_vs_spiral_seed42.mp4), [Seed 43](../results/week14/spiral_food_pilot_20261202/analysis/ring_vs_spiral_seed43.mp4), [endpoints](../results/week14/spiral_food_pilot_20261202/analysis/endpoint_gallery.png), [trajectories](../results/week14/spiral_food_pilot_20261202/analysis/spiral_vs_ring_trajectories.png) | `scripts/spiral_food_pilot.py prepare/run/analyze`; [two-run wrapper](../results/week14/spiral_food_pilot_20261202/reproduce.sh) |
 | Mutation-control study | [mutation_control_study_20261202](../results/week14/mutation_control_study_20261202/) | [Plan](../configs/mutation_control_study.json), [frozen protocol](../results/week14/mutation_control_study_20261202/protocol.json); flat/patches × mut on/off × seeds 42–46; 100×100, 1,000 updates | Saved state/checkpoint diversity + whole-grid resource entropy; `per_seed_condition_metrics.csv` | [Per-seed table](../results/week14/mutation_control_study_20261202/per_seed_condition_metrics.csv), [contrasts JSON](../results/week14/mutation_control_study_20261202/analysis/condition_contrasts.json) | [Summary figure](../results/week14/mutation_control_study_20261202/mutation_control_summary.png) | `scripts/mutation_control_study.py prepare/run/analyze`; [wrapper](../results/week14/mutation_control_study_20261202/reproduce.sh) |
-| Food exploration, 20 runs | [food_movement_batch](../results/week14/food_movement_batch/) | [protocol/configs](../configs/food_movement_batch/), [manifest](../results/week14/food_movement_batch/batch_manifest.json); four conditions × 1101–1105 | Historical rotation RGB; occupancy measurements | [paired summary](../results/week14/food_movement_batch/report/paired_summary.csv) | [trajectories](../results/week14/food_movement_batch/report/trajectories.png), [matched occupancy](../results/week14/food_movement_batch/report/matched_updates_occupancy.png) | Analysis: `.venv/bin/python scripts/analyze_food_movement_batch.py --batch-dir results/week14/food_movement_batch --output-dir "$REPRO/exploratory_report"` |
-| Food confirmation, 10 runs | [confirmation](../results/week14/food_movement_followup/confirmation/), [combined analysis](../results/week14/food_movement_followup/report/) | [frozen protocol](../results/week14/food_movement_followup/protocol.json), [manifest](../results/week14/food_movement_followup/confirmation/batch_manifest.json); fixed/faster × 1106–1110 | Same historical rotation RGB; cohorts remain separate | [per-seed pairs](../results/week14/food_movement_followup/report/followup_per_seed_pairs.csv) | [cohort comparison](../results/week14/food_movement_followup/report/exploratory_vs_confirmation.png), [image/ecosystem comparison](../results/week14/food_movement_followup/report/vision_vs_ecosystem.png) | Analysis: `.venv/bin/python scripts/analyze_food_movement_followup.py --output-dir "$REPRO/followup_report"` |
-| Rendering sensitivity | [rendering_sensitivity](../results/week14/rendering_sensitivity/) | [protocol](../results/week14/rendering_sensitivity/protocol.json), [mappings](../results/week14/rendering_sensitivity/mappings.json), [frame hashes](../results/week14/rendering_sensitivity/frames.json); the same 30 runs / 600 scored states | Rotation control versus genome screenshot relabeling | [paired effects](../results/week14/rendering_sensitivity/faster_fixed_pairs.csv), [rank changes](../results/week14/rendering_sensitivity/condition_rank_changes.csv) | [sensitivity](../results/week14/rendering_sensitivity/sensitivity.png), [gallery](../results/week14/rendering_sensitivity/representative_gallery.png) | Analysis: `.venv/bin/python scripts/analyze_rendering_sensitivity.py --input-dir results/week14/rendering_sensitivity --output-dir "$REPRO/rendering_analysis"` |
-| #47 sampling reliability | [issue47_sampling](../results/week14/issue47_sampling/) | Saved #37 candidates; 45 unique configurations from 64 proposals, seeds 303/7/13 | Saved occupancy-view CLIP embeddings | [score comparisons](../results/week14/issue47_sampling/scores_compared.csv) | [seed agreement](../results/week14/issue47_sampling/seed_agreement.png) | Analysis: `.venv/bin/python scripts/analyze_novelty_sampling.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/sampling"`; corrected null interpretation above |
-| #47 direct change | [exploratory](../results/week14/issue47_direct_change/exploratory/), [confirmation](../results/week14/issue47_direct_change/confirmation/) | Original batch manifests; 1101–1105 and 1106–1110, separately | Cell events and raw occupancy; no image model | [exploratory](../results/week14/issue47_direct_change/exploratory/paired_summary.csv), [confirmation](../results/week14/issue47_direct_change/confirmation/paired_summary.csv) | [exploratory churn](../results/week14/issue47_direct_change/exploratory/churn_over_time.png), [confirmation churn](../results/week14/issue47_direct_change/confirmation/churn_over_time.png) | Analysis: `.venv/bin/python scripts/measure_behavior_change.py --batch-dir results/week14/food_movement_batch --output-dir "$REPRO/direct_exploratory"`; separately repeat with batch `results/week14/food_movement_followup/confirmation` and output `"$REPRO/direct_confirmation"` |
-| #47 same-execution validation | [issue47_same_world](../results/week14/issue47_same_world/) | All 202 #37 executions; source `cfd00c2`; same seeds/configurations above; [fingerprints](../results/week14/issue47_same_world/fingerprints.json) | Unchanged occupancy → pinned CLIP; synthetic controls labeled separately | [paired executions](../results/week14/issue47_same_world/executions.csv), [rankings](../results/week14/issue47_same_world/rankings.csv), [coverage](../results/week14/issue47_same_world/coverage.csv) | [comparison](../results/week14/issue47_same_world/comparison.png), [controls](../results/week14/issue47_same_world/controls.png) | Analysis: `.venv-novelty/bin/python scripts/compare_temporal_direct.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/same_world" --score-controls` |
-| #47 bounded event recording | [issue47_event_recording](../results/week14/issue47_event_recording/) | [Protocol/configs](../results/week14/issue47_event_recording/protocol.json); fresh hand/selected × 101/202/404; 200 updates, same original horizon | Unchanged occupancy → pinned CLIP; full cell-event counters | [Paired seeds](../results/week14/issue47_event_recording/analysis/paired_by_seed.csv), [executions](../results/week14/issue47_event_recording/analysis/executions.csv) | [Paired metrics](../results/week14/issue47_event_recording/analysis/paired_metrics.png), [intervals](../results/week14/issue47_event_recording/analysis/interval_diagnostics.png) | Read-only analysis: `.venv-novelty/bin/python scripts/analyze_temporal_event_recording.py --recording-dir .cache/same_world_event_recording --protocol results/week14/issue47_event_recording/protocol.json --output-dir "$REPRO/event_analysis"`; serial recording command above launches exactly six simulations |
-| Separate JAX atlas validation | [atlas_validation](../results/optional/atlas_validation/seed0_eval42_20261127/) | [settings](../configs/atlas_validation.json); optimizer seed 0, evaluation seed 42; 16 entries, 50 updates | JAX genome palette / infrastructure / energy / reserve RGB | No CSV; [gallery mapping](../results/optional/atlas_validation/seed0_eval42_20261127/gallery.json), `archive.npz`, `history.npz` | [gallery](../results/optional/atlas_validation/seed0_eval42_20261127/gallery_001.png) | Export without inference: copy archive to a fresh directory as below, then `.venv-novelty/bin/python illumination_results/res.py --run_dir "$REPRO/atlas" --offline` |
+| Food exploration, 20 runs | [food_movement_batch](../results/week14/food_movement_batch/) | [protocol/configs](../configs/food_movement_batch/), [manifest](../results/week14/food_movement_batch/batch_manifest.json); four conditions × 1101–1105 | Historical rotation RGB; occupancy measurements | [paired summary](../results/week14/food_movement_batch/report/paired_summary.csv) | [trajectories](../results/week14/food_movement_batch/report/trajectories.png), [matched occupancy](../results/week14/food_movement_batch/report/matched_updates_occupancy.png) | Raw-run analysis (C): `.venv-novelty/bin/python scripts/analyze_food_movement_batch.py --batch-dir results/week14/food_movement_batch --output-dir "$REPRO/exploratory_report"` |
+| Food confirmation, 10 runs | [confirmation](../results/week14/food_movement_followup/confirmation/), [combined analysis](../results/week14/food_movement_followup/report/) | [frozen protocol](../results/week14/food_movement_followup/protocol.json), [manifest](../results/week14/food_movement_followup/confirmation/batch_manifest.json); fixed/faster × 1106–1110 | Same historical rotation RGB; cohorts remain separate | [per-seed pairs](../results/week14/food_movement_followup/report/followup_per_seed_pairs.csv) | [cohort comparison](../results/week14/food_movement_followup/report/exploratory_vs_confirmation.png), [image/ecosystem comparison](../results/week14/food_movement_followup/report/vision_vs_ecosystem.png) | Historical-tree analysis (C): `.venv-novelty/bin/python scripts/analyze_food_movement_followup.py --output-dir "$REPRO/followup_report"` |
+| Rendering sensitivity | [rendering_sensitivity](../results/week14/rendering_sensitivity/) | [protocol](../results/week14/rendering_sensitivity/protocol.json), [mappings](../results/week14/rendering_sensitivity/mappings.json), [frame hashes](../results/week14/rendering_sensitivity/frames.json); the same 30 runs / 600 scored states | Rotation control versus genome screenshot relabeling | [paired effects](../results/week14/rendering_sensitivity/faster_fixed_pairs.csv), [rank changes](../results/week14/rendering_sensitivity/condition_rank_changes.csv) | [sensitivity](../results/week14/rendering_sensitivity/sensitivity.png), [gallery](../results/week14/rendering_sensitivity/representative_gallery.png) | Historical-tree analysis (C): `.venv-novelty/bin/python scripts/analyze_rendering_sensitivity.py --input-dir results/week14/rendering_sensitivity --output-dir "$REPRO/rendering_analysis"` |
+| #47 sampling reliability | [issue47_sampling](../results/week14/issue47_sampling/) | Saved #37 candidates; 45 unique configurations from 64 proposals, seeds 303/7/13 | Saved occupancy-view CLIP embeddings | [score comparisons](../results/week14/issue47_sampling/scores_compared.csv) | [seed agreement](../results/week14/issue47_sampling/seed_agreement.png) | Compact analysis (B): `.venv-novelty/bin/python scripts/analyze_novelty_sampling.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/sampling"`; corrected null interpretation above |
+| #47 direct change | [exploratory](../results/week14/issue47_direct_change/exploratory/), [confirmation](../results/week14/issue47_direct_change/confirmation/) | Original batch manifests; 1101–1105 and 1106–1110, separately | Cell events and raw occupancy; no image model | [exploratory](../results/week14/issue47_direct_change/exploratory/paired_summary.csv), [confirmation](../results/week14/issue47_direct_change/confirmation/paired_summary.csv) | [exploratory churn](../results/week14/issue47_direct_change/exploratory/churn_over_time.png), [confirmation churn](../results/week14/issue47_direct_change/confirmation/churn_over_time.png) | Raw-event/state analysis (C): `.venv-novelty/bin/python scripts/measure_behavior_change.py --batch-dir results/week14/food_movement_batch --output-dir "$REPRO/direct_exploratory"`; separately repeat with batch `results/week14/food_movement_followup/confirmation` and output `"$REPRO/direct_confirmation"` |
+| #47 same-execution validation | [issue47_same_world](../results/week14/issue47_same_world/) | All 202 #37 executions; source `cfd00c2`; same seeds/configurations above; [fingerprints](../results/week14/issue47_same_world/fingerprints.json) | Unchanged occupancy → pinned CLIP; synthetic controls labeled separately | [paired executions](../results/week14/issue47_same_world/executions.csv), [rankings](../results/week14/issue47_same_world/rankings.csv), [coverage](../results/week14/issue47_same_world/coverage.csv) | [comparison](../results/week14/issue47_same_world/comparison.png), [controls](../results/week14/issue47_same_world/controls.png) | Raw-state validation plus model inference (C): `.venv-novelty/bin/python scripts/compare_temporal_direct.py --results-dir results/week12/issue37_novelty_multiseed --output-dir "$REPRO/same_world" --score-controls` |
+| #47 bounded event recording | [issue47_event_recording](../results/week14/issue47_event_recording/) | [Protocol/configs](../results/week14/issue47_event_recording/protocol.json); fresh hand/selected × 101/202/404; 200 updates, same original horizon | Unchanged occupancy → pinned CLIP; full cell-event counters | [Paired seeds](../results/week14/issue47_event_recording/analysis/paired_by_seed.csv), [executions](../results/week14/issue47_event_recording/analysis/executions.csv) | [Paired metrics](../results/week14/issue47_event_recording/analysis/paired_metrics.png), [intervals](../results/week14/issue47_event_recording/analysis/interval_diagnostics.png) | Raw-event analysis (C): `.venv-novelty/bin/python scripts/analyze_temporal_event_recording.py --recording-dir .cache/same_world_event_recording --protocol results/week14/issue47_event_recording/protocol.json --output-dir "$REPRO/event_analysis"`; serial recording command above launches exactly six simulations |
+| Separate JAX atlas validation | [atlas_validation](../results/optional/atlas_validation/seed0_eval42_20261127/) | [settings](../configs/atlas_validation.json); optimizer seed 0, evaluation seed 42; 16 entries, 50 updates | JAX genome palette / infrastructure / energy / reserve RGB | No CSV; [gallery mapping](../results/optional/atlas_validation/seed0_eval42_20261127/gallery.json), `archive.npz`, `history.npz` | [gallery](../results/optional/atlas_validation/seed0_eval42_20261127/gallery_001.png) | Saved-image export (B), without inference: copy archive to a fresh directory as below, then `.venv-novelty/bin/python illumination_results/res.py --run_dir "$REPRO/atlas" --offline` |
 
 Atlas export writes into its run directory. Protect the archived evidence by first making a fresh copy (copytree refuses an existing destination):
 
 ```bash
-.venv/bin/python -c "import shutil; shutil.copytree('results/optional/atlas_validation/seed0_eval42_20261127', '$REPRO/atlas')"
+.venv-novelty/bin/python -c "import shutil; shutil.copytree('results/optional/atlas_validation/seed0_eval42_20261127', '$REPRO/atlas')"
 .venv-novelty/bin/python illumination_results/res.py --run_dir "$REPRO/atlas" --offline
 ```
 
@@ -770,16 +818,18 @@ Both current RGB paths normalize across the full spatial plane including empty c
 
 The prompt is exactly **`branching colonies`**, with no template. CLIP uses `openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`, normalized cosine (`-ASAL target loss`); SigLIP uses `google/siglip-base-patch16-224@7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed`, raw `logits_per_image[:,0]` without sigmoid. CLIP loads RGB float32 /255 with its existing normalization; SigLIP uses the pinned slow processor (224 bicubic, rescale /255, mean/std 0.5), CPU float32 eager attention and text padding to 64. Keep these score scales separate. Average 20 snapshots at completed updates 50–1000 within each run; compare matched seeds, not independent frames.
 
-Use [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py) for pinned two-model scoring. It checks cached weight hashes against the frozen protocol. Defaults use `.venv-novelty/bin/python` with `~/.cache/huggingface` for CLIP and `.venv/bin/python` with `data/model_cache/siglip-validation` for SigLIP; override paths explicitly when moving machines. Workers run offline. The older `score_food_movement_batch_vision.py` remains a compatibility entry point for optional single-model/occupancy runs and records unavailable models as skipped; it is not the pinned evidence pipeline. No new dependencies were added during cleanup.
+Use [score_food_movement_followup_vision.py](../scripts/score_food_movement_followup_vision.py) for pinned two-model scoring. It checks cached weight hashes against the frozen protocol. Defaults use `.venv-novelty/bin/python` with `~/.cache/huggingface` for CLIP and `.venv-novelty/bin/python` with `data/model_cache/siglip-validation` for SigLIP; override paths explicitly when moving machines. Workers run offline. The older `score_food_movement_batch_vision.py` remains a compatibility entry point for optional single-model/occupancy runs and records unavailable models as skipped; it is not the pinned evidence pipeline. No new dependencies were added during cleanup.
 
 ## Reproduce analysis from saved evidence
 
+The following full report commands are **C**, requiring the matching original raw runs or complete historical trees described under [Reproduction inputs](#reproduction-inputs). They are not fresh-checkout compact-only commands. Use the committed reports for **A**, or the sampling/plotting/archive-export routes for **B**.
+
 ```bash
-.venv/bin/python scripts/analyze_food_movement_batch.py \
+.venv-novelty/bin/python scripts/analyze_food_movement_batch.py \
   --batch-dir results/week14/food_movement_batch --output-dir .cache/reproduction/exploratory_report
-.venv/bin/python scripts/analyze_food_movement_followup.py \
+.venv-novelty/bin/python scripts/analyze_food_movement_followup.py \
   --output-dir .cache/reproduction/followup_report
-.venv/bin/python scripts/analyze_rendering_sensitivity.py \
+.venv-novelty/bin/python scripts/analyze_rendering_sensitivity.py \
   --input-dir results/week14/rendering_sensitivity --output-dir .cache/reproduction/rendering_analysis
 ```
 
@@ -791,21 +841,21 @@ Check `df -h .` before execution; allow about 0.244 GB per simulation (~4.9 GB f
 
 ```bash
 # Score saved states into a new directory, preserving prompt/models/preprocessing.
-.venv/bin/python scripts/score_food_movement_followup_vision.py \
+.venv-novelty/bin/python scripts/score_food_movement_followup_vision.py \
   --batch-dir results/week14/food_movement_batch --output-dir .cache/reproduction/exploratory_scores
-.venv/bin/python scripts/score_food_movement_followup_vision.py \
+.venv-novelty/bin/python scripts/score_food_movement_followup_vision.py \
   --batch-dir results/week14/food_movement_followup/confirmation --output-dir .cache/reproduction/confirmation_scores
 
 # Rendering intervention: streams images; creates protocol before inference.
-env MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python \
+env MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-novelty/bin/python \
   scripts/score_rendering_sensitivity.py run --output-dir .cache/reproduction/rendering
-.venv/bin/python scripts/analyze_rendering_sensitivity.py --input-dir .cache/reproduction/rendering --output-dir .cache/reproduction/rendering_analysis
+.venv-novelty/bin/python scripts/analyze_rendering_sensitivity.py --input-dir .cache/reproduction/rendering --output-dir .cache/reproduction/rendering_analysis
 
 # Future simulation reproductions, serial/headless CPU (not needed for analysis).
-env -u DISPLAY -u WAYLAND_DISPLAY MPLBACKEND=Agg .venv/bin/python scripts/run_food_movement_batch.py \
+env -u DISPLAY -u WAYLAND_DISPLAY MPLBACKEND=Agg .venv-novelty/bin/python scripts/run_food_movement_batch.py \
   --output-dir .cache/reproduction/exploratory
 
-env -u DISPLAY -u WAYLAND_DISPLAY MPLBACKEND=Agg .venv/bin/python scripts/run_food_movement_batch.py \
+env -u DISPLAY -u WAYLAND_DISPLAY MPLBACKEND=Agg .venv-novelty/bin/python scripts/run_food_movement_batch.py \
   --output-dir .cache/reproduction/confirmation --conditions fixed faster --seeds 1106 1107 1108 1109 1110
 ```
 
@@ -814,7 +864,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY MPLBACKEND=Agg .venv/bin/python scripts/run_fo
 ## Checks without simulations or model inference
 
 ```bash
-env MPLBACKEND=Agg .venv/bin/python -m unittest \
+env MPLBACKEND=Agg .venv-novelty/bin/python -m unittest \
   tests.test_food_movement_safety tests.test_rendering_sensitivity \
   tests.test_food_presentation tests.test_food_movement \
   tests.test_food_movement_batch.FoodMovementBatchTests.test_protocol_400_preflight_and_non_treatment_lock \
@@ -833,12 +883,12 @@ The [default config](../configs/coralai_pilot.default.json), [config schema](../
 Each pilot `result.json` records effective config, success/failure, completed steps, relative artifact paths, provenance, optional CLIP/entropy evaluation, and structured errors. The runner saves a final checkpoint even when the interval is zero; evaluation starts null and runs separately. The [pilot validator](../scripts/validate_coralai_pilot.py) checks metadata, checkpoint presence without unpickling controllers, finite 14-channel states/integer IDs, completed-update/log alignment, exact rendered pixels, and entropy within 1e-9. `--baseline <result.json> --parameter <name>` rejects unrelated setting changes (except output.root), validates both runs, compares entropy/stored CLIP loss and provenance. Negative candidate-minus-baseline target loss means improved prompt alignment. These checks do not rerun simulations or CLIP. Legacy validation requires `jsonschema==4.23.0` in addition to Torch/NumPy/Pillow; the minimal batch environment does not include it. Preserve older checkpoint labels where loop-index timing differs.
 
 ```bash
-.venv/bin/python scripts/validate_coralai_contract.py config configs/coralai_pilot.default.json
-.venv/bin/python scripts/validate_coralai_contract.py result examples/coralai_pilot_result.json
+.venv-novelty/bin/python scripts/validate_coralai_contract.py config configs/coralai_pilot.default.json
+.venv-novelty/bin/python scripts/validate_coralai_contract.py result examples/coralai_pilot_result.json
 # In an existing environment with jsonschema and Torch:
 python -m unittest tests.test_coralai_contract tests.test_coralai_pilot_validation
 # Replace RUN_ID and use a new output file:
-.venv/bin/python scripts/validate_coralai_pilot.py data/raw/pilot/RUN_ID/result.json \
+.venv-novelty/bin/python scripts/validate_coralai_pilot.py data/raw/pilot/RUN_ID/result.json \
   --output .cache/reproduction/pilot_validation.json
 ```
 
