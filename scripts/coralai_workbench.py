@@ -10,7 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import uuid
-from scripts.coralai_portability import resolve_interpreter
+from scripts.coralai_portability import git_provenance, resolve_interpreter
 from external.coralai.coralai.process_control import launch_owned, stop_owned, release_process
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -264,9 +264,10 @@ class Workbench:
             frozen = save_design(design, self.job / 'environment')
             self.effective['env_options']['food_design'] = frozen
         atomic_json(self.job / "config.json", self.effective)
+        git = git_provenance(ROOT)
         atomic_json(self.job / "launch.json", {"execution_id": identity, "purpose": "GUI exploratory execution",
                     "owner_pid": os.getpid(),
-                    "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                    "git_head": git["head"], "git": git,
                     "preset_provenance": self.provenance,
                     "interface_source_sha256": {p.relative_to(ROOT).as_posix(): digest(p) for p in
                         [Path(__file__), ROOT / "scripts/coralai_gui.py", CORAL / "experiments/coral_dev/workbench.py",

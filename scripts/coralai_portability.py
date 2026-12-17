@@ -3,9 +3,42 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def git_provenance(root=ROOT, *, patch_path=None):
+    """Identify this checkout only; source hashes remain authoritative in archives.
+
+    Requiring metadata at the supplied project root prevents a source copy inside
+    another checkout from acquiring that ancestor's revision. Never create Git
+    metadata or substitute a release revision for an unavailable commit.
+    """
+    root = Path(root).resolve()
+    missing = dict(kind='unversioned', head=None, branch=None,
+                   tracked_diff_sha256=None, working_tree_patch_available=False)
+    if not (root / '.git').exists():
+        return dict(missing, reason='No .git metadata at the project root')
+    environment = {k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, env=environment,
+                                       stderr=subprocess.PIPE, timeout=10)
+    try:
+        if Path(os.fsdecode(git('rev-parse', '--show-toplevel')).strip()).resolve() != root:
+            return dict(missing, reason='Git top level differs from the project root')
+        head = git('rev-parse', '--verify', 'HEAD').decode('ascii').strip()
+        branch = git('branch', '--show-current').decode('utf-8').strip()
+        difference = git('diff', '--binary', 'HEAD')
+    except (OSError, subprocess.SubprocessError, UnicodeError) as error:
+        return dict(missing, reason=f'Git metadata unavailable ({type(error).__name__})')
+    if patch_path is not None:
+        Path(patch_path).write_bytes(difference)
+    return dict(kind='git', head=head, branch=branch,
+                tracked_diff_sha256=hashlib.sha256(difference).hexdigest(),
+                working_tree_patch_available=patch_path is not None,
+                tracked_files_dirty=bool(difference))
 
 
 def resolve_interpreter(override=None):

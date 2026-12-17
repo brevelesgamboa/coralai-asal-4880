@@ -18,6 +18,69 @@ from external.coralai.coralai import process_control as control
 
 
 class PortabilityTests(unittest.TestCase):
+    def test_git_identity_uses_this_checkout_and_captures_tracked_patch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'working-tree.patch'
+            record = host.git_provenance(patch_path=path)
+            # Archive distributions legitimately have no Git metadata.
+            if not (host.ROOT/'.git').exists():
+                self.assertEqual(record['kind'], 'unversioned')
+                self.assertFalse(path.exists())
+                return
+            expected = subprocess.check_output(['git','rev-parse','HEAD'],cwd=host.ROOT,text=True).strip()
+            self.assertEqual(record['head'], expected)
+            self.assertEqual(record['kind'], 'git')
+            self.assertEqual(record['tracked_diff_sha256'], __import__('hashlib').sha256(path.read_bytes()).hexdigest())
+
+    def test_source_copy_never_inherits_ancestor_git_identity(self):
+        # This temporary folder deliberately sits under the real checkout.
+        with tempfile.TemporaryDirectory(dir=host.ROOT/'.cache') as tmp, \
+                patch.object(host.subprocess,'check_output',side_effect=AssertionError('No ancestor Git lookup')):
+            path = Path(tmp)/'working-tree.patch'
+            record = host.git_provenance(tmp,patch_path=path)
+            self.assertEqual(record['kind'], 'unversioned')
+            self.assertIsNone(record['head'])
+            self.assertIsNone(record['tracked_diff_sha256'])
+            self.assertFalse(record['working_tree_patch_available'])
+            self.assertFalse(path.exists())
+
+    def test_missing_git_and_foreign_top_level_remain_unversioned(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root/'.git').write_text('unavailable metadata fixture')
+            for error in (FileNotFoundError('git'), subprocess.CalledProcessError(128,['git']), subprocess.TimeoutExpired(['git'],10)):
+                with patch.object(host.subprocess,'check_output',side_effect=error):
+                    self.assertIsNone(host.git_provenance(root)['head'])
+            with patch.object(host.subprocess,'check_output',return_value=os.fsencode(root.parent)):
+                self.assertEqual(host.git_provenance(root)['kind'], 'unversioned')
+
+    def test_archive_execution_writers_keep_source_and_simulator_identities(self):
+        from scripts import coralai_search, coralai_temporal, coralai_illuminate
+        import main_illuminate
+        missing = dict(kind='unversioned',head=None,branch=None,
+            tracked_diff_sha256=None,working_tree_patch_available=False,reason='Archive fixture')
+        with tempfile.TemporaryDirectory() as tmp:
+            for name,module in [('supervised',coralai_search),('temporal',coralai_temporal),('original_atlas',coralai_illuminate)]:
+                output = Path(tmp)/name;output.mkdir()
+                with patch.object(module,'git_provenance',return_value=missing), \
+                        patch.object(sys,'argv',['main_opt.py','--save_dir',str(output)]):
+                    if module is coralai_search:module.provenance(output)
+                    elif module is coralai_temporal:module.provenance(SimpleNamespace(),output,{'protected':'identity'})
+                    else:record = module.source_record(output)
+                if module is not coralai_illuminate:record=json.loads((output/'execution.json').read_text())
+                self.assertEqual(record['git'], missing)
+                self.assertIsNone(record.get('git_head',record.get('source_commit')))
+                self.assertEqual(record['source_sha256']['scripts/coralai_portability.py'],
+                    __import__('hashlib').sha256(Path(host.__file__).read_bytes()).hexdigest())
+                if module is coralai_illuminate:self.assertTrue(record['simulator_provenance']['source_sha256'])
+                if module is coralai_temporal:
+                    self.assertFalse((output/'working-tree.patch').exists())
+                    self.assertEqual(record['protected_starting_files_sha256'],{'protected':'identity'})
+                    self.assertTrue((output/'reproduction.json').is_file())
+            with patch.object(main_illuminate,'git_provenance',return_value=missing):
+                record=main_illuminate.source_provenance(['main_illuminate.py'])
+            self.assertIsNone(record['source_revision'])
+            self.assertTrue(record['source_sha256']['main_illuminate.py'])
+
     def test_interpreter_default_and_explicit_windows_paths(self):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(host.resolve_interpreter(), sys.executable)
@@ -172,6 +235,22 @@ class PortabilityTests(unittest.TestCase):
 
 
 class WorkerTests(unittest.TestCase):
+    def test_unversioned_interactive_launch_keeps_fingerprints(self):
+        from scripts.coralai_workbench import Workbench
+        missing = dict(kind='unversioned',head=None,reason='Archive fixture')
+        process = Mock();process.poll.return_value=None
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch('scripts.coralai_workbench.git_provenance',return_value=missing):
+            model=Workbench(storage=tmp,popen=Mock(return_value=process))
+            job=model.start()
+            try:
+                record=json.loads((job/'launch.json').read_text())
+                self.assertIsNone(record['git_head'])
+                self.assertEqual(record['git'],missing)
+                self.assertTrue(record['interface_source_sha256'])
+                self.assertTrue((job/'config.json').is_file())
+            finally:model._log.close()
+
     def test_interactive_start_failure_retains_status_and_closes_log(self):
         from scripts.coralai_workbench import Workbench
         with tempfile.TemporaryDirectory() as tmp:

@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import shlex
 import shutil
-import subprocess
+from scripts.coralai_portability import git_provenance
 import sys
 
 import numpy as np
@@ -116,7 +116,8 @@ def source_record(output):
         destination = output / "source" / path.relative_to(ROOT)
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
-    return {"git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+    git = git_provenance(ROOT)
+    return {"git_head": git["head"], "git": git,
             "source_sha256": sources, "simulator_provenance": simulator,
             "command": shlex.join([sys.executable, *sys.argv]), "cwd": str(ROOT),
             "python": sys.executable}

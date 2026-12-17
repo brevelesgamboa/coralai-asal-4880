@@ -25,7 +25,22 @@ Reuse existing environments; no dependency upgrade is required for these entry p
 .venv-novelty/bin/python main_opt.py --help
 ```
 
-For an explicitly requested new CPU environment, use Python 3.11, install `torch==2.7.1+cpu` from the PyTorch CPU index, then install `-r configs/food_movement_requirements.txt`. Search setup is [scripts/setup_novelty_env.sh](../scripts/setup_novelty_env.sh); it installs the locked environment and downloads pinned model weights, so run it only when setup is intended. Prefer `HF_HUB_OFFLINE=1` for an already cached search environment. The root `requirements.txt` is the broader ASAL environment, not the minimal CPU batch specification. In a new worktree, point commands at an existing interpreter or link the ignored environment directories.
+For a fresh complete CPU workbench/search environment, use CPython 3.11 with Tcl/Tk and a fresh destination. The following dependency sequence passed installation and `pip check` on Linux x86_64 with CPython 3.11.18, Torch 2.7.1+cpu, Taichi 1.7.4 and CPU JAX 0.4.38. Verification used a separate ignored environment under `.cache/submission_check/pass4/`; existing environments were preserved.
+
+```bash
+python3.11 -m venv .venv-novelty
+.venv-novelty/bin/python -m pip install torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
+.venv-novelty/bin/python -m pip install --only-binary=:all: -r configs/asal_novelty_pilot/requirements.lock.txt
+.venv-novelty/bin/python -m pip install --no-deps ./external/coralai ./external/coralai/coralai/dependencies/PyTorch-NEAT
+.venv-novelty/bin/python -m pip check
+.venv-novelty/bin/python -m scripts.coralai_gui --tab results
+```
+
+The lock is the complete CPU setup specification; [food_movement_requirements.txt](../configs/food_movement_requirements.txt) records the smaller simulation/analysis subset. The root `requirements.txt` describes the broader upstream ASAL environment. [setup_novelty_env.sh](../scripts/setup_novelty_env.sh) is the existing Linux x86_64 convenience setup, including a standalone Python runtime and pinned CLIP download. It is unnecessary when the environment is already prepared.
+
+Browsing saved images/tables, food editing and bundle transport, comparison/export, and original simulation do not load model weights. CSV tables use the Python standard library. Model-backed search needs the six CLIP assets listed in [setup_windows.py](../scripts/setup_windows.py), at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`; the Flax weight SHA-256 is `2a2994d89bebd77abba5a554789dd9152a7e25467b79d88f6bd237d2dec5051c`. Existing weights passed verification, with no model download. Set `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 JAX_PLATFORMS=cpu` for cached CPU search; GUI jobs set these automatically. PNG/GIF previews and exports use Pillow. MP4 creation/decoding needs FFmpeg; dense-reversal rendering and `verify_food_results.py --decode` also require `ffprobe` on PATH. Both system commands and the installed `imageio-ffmpeg` executable were available on the tested Linux host.
+
+Source copies without `.git` can start new original Run/Search jobs and write provenance. They record `git.kind: unversioned`, null commit fields and an explicit reason, retain source/configuration/physics/model/execution identities, and do not create a Git patch. They never borrow a surrounding checkout's revision. Git checkouts record the actual HEAD and tracked diff identity. Historical replay still requires matching recorded fingerprints; removing Git metadata does not bypass compatibility checks. A disposable source copy passed one 48x48, seed-303, 40-update interactive run and one temporal search with two fresh references plus four proposals, all at 200 updates. Other search dispatch paths used fixtures. Full packaged-archive acceptance remains pending.
 
 Saved-data analyzers share [analysis_stats.py](../scripts/analysis_stats.py) for ranks and correlations and [food_movement_records.py](../scripts/food_movement_records.py) for capture schedules and run identity. The single-model `score_food_movement_batch_vision.py` remains a compatibility wrapper; use the pinned follow-up scoring workflow for the reported CLIP/SigLIP comparison. Archived source copies and compatibility CLIs remain available for historical workflows.
 

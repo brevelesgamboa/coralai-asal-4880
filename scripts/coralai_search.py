@@ -27,6 +27,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.coralai_rendering import GENOME_RGB, render_scoring_state, renderer_metadata
+from scripts.coralai_portability import git_provenance
 RUNNER = ROOT / "external/coralai/experiments/coral_dev/headless_coral.py"
 LEGACY_SPACE = "legacy_radiation_decay_v1"
 MOVEMENT_SPACE = "temporal_movement_v1"
@@ -195,9 +196,10 @@ def provenance(output):
                Path("external/coralai/experiments/coral_dev/experiment.py"),
                Path("external/coralai/experiments/coral_dev/evolution.py"),
                Path("external/coralai/coralai/evolver.py")]
+    git = git_provenance(ROOT)
     record = {"command": shlex.join([sys.executable, *sys.argv]), "cwd": str(Path.cwd()),
               "python": sys.executable, "platform": platform.platform(),
-              "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+              "git_head": git["head"], "git": git,
               "versions": {name: version(name) for name in
                            ("jax", "jaxlib", "evosax", "flax", "transformers", "numpy", "pillow", "torch", "taichi")},
               "source_sha256": {path.as_posix(): sha256(ROOT / path) for path in sources},

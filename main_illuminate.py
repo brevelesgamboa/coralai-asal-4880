@@ -9,8 +9,7 @@ import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
-from scripts.coralai_portability import peak_rss_mib
-import subprocess
+from scripts.coralai_portability import git_provenance, peak_rss_mib
 import sys
 import time
 
@@ -351,6 +350,15 @@ def publish_progress(args, stage, evaluated, iterations):
     temporary.replace(path)
 
 
+def source_provenance(sources):
+    git = git_provenance(ROOT)
+    return {'source_revision': git['head'], 'git': git,
+            'source_sha256': {p: sha256(ROOT/p) for p in sources},
+            'command': [sys.executable, *sys.argv], 'cwd': str(ROOT),
+            'versions': {p:version(p) for p in ('jax','jaxlib','flax','evosax','transformers','numpy','Pillow')},
+            'backend': jax.default_backend(), 'devices': [str(d) for d in jax.devices()]}
+
+
 def main(args):
     started = time.perf_counter()
     output = args.save_dir.resolve()
@@ -365,7 +373,7 @@ def main(args):
     raw_substrate.rollout_steps = args.rollout_steps
     model, fm_record = create_model(args.foundation_model, args.clip_model_path, args.clip_revision, args.offline)
     from substrates.coralai_new import IMPLEMENTATION_VERSION
-    sources = (*WORLD_SOURCES, 'main_illuminate.py', 'illumination_results/res.py', 'asal_metrics.py')
+    sources = (*WORLD_SOURCES, 'main_illuminate.py', 'illumination_results/res.py', 'asal_metrics.py', 'scripts/coralai_portability.py')
     metadata = {'schema_version': SCHEMA_VERSION, 'status': 'running',
         'arguments': {k: str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
         'evaluation': {'protocol': 'fixed world; independent optimizer RNG', 'optimizer_seed': args.seed,
@@ -381,11 +389,7 @@ def main(args):
             'controller': 'Coralai: per-genome 54-input MLP, tanh hidden layer, 10 outputs; offsets plus saved base tensors; center then heading-relative perimeter inputs.',
             'renderer': f'Coralai: genome palette, infrastructure brightness, energy glow, reserve background; HWC RGB bilinear resize to {args.render_size} (CLIP scored at 224).'},
         'foundation_model': fm_record, 'world_source_sha256': world_fingerprint(),
-        'provenance': {'source_revision': subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-            'source_sha256': {p: sha256(ROOT/p) for p in sources},
-            'command': [sys.executable, *sys.argv], 'cwd': str(ROOT),
-            'versions': {p:version(p) for p in ('jax','jaxlib','flax','evosax','transformers','numpy','Pillow')},
-            'backend': jax.default_backend(), 'devices': [str(d) for d in jax.devices()]},
+        'provenance': source_provenance(sources),
         'storage': 'archive.npz: complete controller offsets + base tensors, float32 embeddings, uint8 previews and float-image hashes; no pretrained CLIP weights.',
         'initial_parameters': 'candidate 0: zero offsets; other candidates: independent Gaussian offsets with mutation sigma',
         'limitations': ['Distinct JAX implementation, not simulator equivalence or NEAT evolution.',

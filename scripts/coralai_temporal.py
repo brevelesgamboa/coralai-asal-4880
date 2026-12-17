@@ -31,6 +31,7 @@ from substrates.coralai import render_checkpoint, render_state
 sys.path[:0] = [str(ROOT / "external/coralai"), str(ROOT / "external/coralai/coralai/dependencies/PyTorch-NEAT")]
 from coralai.provenance import comparable_configuration, simulator_fingerprint
 from scripts.coralai_environment_bundle import snapshot_environment
+from scripts.coralai_portability import git_provenance
 from external.coralai.experiments.coral_dev.food_design import environment_identity, validate_config
 
 
@@ -385,10 +386,10 @@ def provenance(args, output, starting_hashes):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
             hashes[relative] = sha256(source)
-    (output / "working-tree.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary", "HEAD"], cwd=ROOT))
+    git = git_provenance(ROOT, patch_path=output / "working-tree.patch")
     environment = {key: os.environ.get(key) for key in ("JAX_PLATFORMS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "TI_CPU_MAX_NUM_THREADS", "TI_OFFLINE_CACHE_FILE_PATH", "MPLCONFIGDIR", "HF_HUB_OFFLINE")}
-    save_json(output / "execution.json", {"source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "branch": subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip(), "command": shlex.join([sys.executable, *sys.argv]), "environment": environment, "python": sys.version, "versions": {p: version(p) for p in ("torch", "taichi", "neat-python", "numpy", "Pillow", "jax", "jaxlib", "evosax", "flax", "transformers", "matplotlib", "jsonschema")}, "source_sha256": hashes, "protected_starting_files_sha256": starting_hashes,
-        "restore": "Restore source_commit, working-tree.patch and source/. Set up the CPU environment for your platform, then use python reproduce.py --repo REPOSITORY --output FRESH_DIRECTORY. reproduction.json records portable argv. Cached references require matching content/config/scoring/sampling manifests. Parallel numerical execution can change trajectories."})
+    save_json(output / "execution.json", {"source_commit": git["head"], "branch": git["branch"], "git": git, "command": shlex.join([sys.executable, *sys.argv]), "environment": environment, "python": sys.version, "versions": {p: version(p) for p in ("torch", "taichi", "neat-python", "numpy", "Pillow", "jax", "jaxlib", "evosax", "flax", "transformers", "matplotlib", "jsonschema")}, "source_sha256": hashes, "protected_starting_files_sha256": starting_hashes,
+        "restore": "Restore the recorded source hashes using source/ and the original source distribution. For Git executions, restore source_commit and working-tree.patch when available; unversioned executions have no asserted commit or Git patch. Set up the CPU environment for your platform, then use python reproduce.py --repo REPOSITORY --output FRESH_DIRECTORY. reproduction.json records portable argv. Cached references require matching content/config/scoring/sampling manifests. Parallel numerical execution can change trajectories."})
     (output / "requirements-used.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True))
     from scripts.coralai_portability import write_reproduction
     write_reproduction(output, ['main_opt.py', *sys.argv[1:]], environment)
