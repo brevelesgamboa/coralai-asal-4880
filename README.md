@@ -1,8 +1,10 @@
 # Coralai + ASAL
 
-> **BEFORE FINAL SUBMISSION: ADD THE OFFICIAL COURSE DESIGNATION, CAL POLY, FULL TEAM ROSTER, AND INSTRUCTOR.**
+CSC 4880 Final Project, Cal Poly.
 
-> **BEFORE FINAL SUBMISSION: ADD THE FINAL REPORT LINK AND VERIFY THAT ITS CLAIMS, FIGURES, AND REPRODUCTION INSTRUCTIONS MATCH THIS REPOSITORY.**
+**Team:** Trotter Mclemore, Emilio Elias Meza, Bryan Moises Reveles Gamboa.
+
+**Instructor:** Rodrigo Canaan.
 
 ## Purpose and capabilities
 
@@ -88,4 +90,4 @@ Major tools include PyTorch, Taichi, NEAT-Python, [vendored PyTorch-NEAT](extern
 
 Linux x86_64 CPU installation and Tk workflows passed checks with CPython 3.11.18, Torch 2.7.1+cpu, Taichi 1.7.4 and JAX 0.4.38, including one bounded original run and search. Desktop interaction checks used programmatic events, not physical keyboard acceptance. **Windows 11 is prepared but not natively accepted**; macOS and project GPU execution are unverified.
 
-CPU atomic scheduling can change trajectories. Trail checkpoint continuation is rejected because historical checkpoints omit food reserves. Legacy image-only galleries lack replay provenance. Image scores, visible filaments, diversity and sampled persistence do not establish behavioral diversity, ancestry, adaptation or increasing complexity. Full packaged-archive acceptance and unfinished-report review remain outstanding.
+CPU atomic scheduling can change trajectories. Trail checkpoint continuation is rejected because historical checkpoints omit food reserves. Legacy image-only galleries lack replay provenance. Image scores, visible filaments, diversity and sampled persistence do not establish behavioral diversity, ancestry, adaptation or increasing complexity.

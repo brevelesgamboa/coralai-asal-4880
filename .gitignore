@@ -205,3 +205,6 @@ results/week14_benchmark/
 
 # Persistent user-facing workbench visual exports.
 /data/exports/coralai/
+
+# Local project report.
+/docs/final_report.pdf
